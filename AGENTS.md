@@ -42,7 +42,7 @@ Claude Code / Codex / OpenCode / Antigravity 四個 agent，不用再維護四�
 - 2026-10-28：#07 實測保留旋律換曲風——YuE2 cover（官方內建）中文會被唱成粵語、旋律不逐音照譜，ACE-Step 1.5 參考音訊旋律跑掉；結論是生成模型做不到逐音照譜，新增 `models/yue2.md`、`models/ace-step.md`（guide v0.19）
 - 2026-10-29：#07 修正上一條結論——YuE2 前段照得不錯，當初的「旋律跑掉」可能只是後段錯位，能否逐音照譜改為**未確定**，ACE-Step 1.5 參考音訊 cover 也改為未確定；中文被唱成粵語仍確定（guide v0.20）
 
-- 2026-11-01：#06 參考上游 `agent-connect-lazy-pack` 加入資源名稱自動產生與可中斷續跑（guide v0.5）；上游無授權條款，文字與腳本皆重寫，名稱完全不用 Email（`cf-` 加隨機數字），以免帳號名稱進公開網址與 repo
+- 2026-11-01：#06 參考上游 `agent-connect-lazy-pack` 加入資源名稱自動產生與可中斷續跑（guide v0.5）；上游無授權條款，文字與腳本皆重寫，名稱完全不用 Email（`cf-` 加隨機數字），以免帳號名稱進公開網址與 repo- 2026-11-23：新增 #09 連接 Suno——官方遠端 MCP（`https://api.suno.com/mcp`、瀏覽器登入），Claude Code 實測註冊與 `account-usage`；生成、Codex／OpenCode／Antigravity 未實測
 
 ## 目標與路線圖
 
@@ -93,7 +93,8 @@ agent-setup-guide/
 │   ├── 05-生圖.md
 │   ├── 06-連接-Cloudflare.md
 │   ├── 07-連接-ComfyUI.md
-│   └── 08-連接-Blender.md
+│   ├── 08-連接-Blender.md
+│   └── 09-連接-Suno.md
 ├── skills/              agent 執行的精簡步驟，一主題一份
 │   ├── 00-env-setup/SKILL.md
 │   ├── 01-gemini-notebook/SKILL.md
@@ -104,6 +105,7 @@ agent-setup-guide/
 │   ├── 06-cloudflare/SKILL.md ＋ references/（D1、自動部署路線 B，隨技能安裝）、scripts/resource-name.mjs（資源名稱）
 │   ├── 07-comfyui/SKILL.md ＋ models/（各模型筆記）、references/（平台專屬，如 Windows on ARM），隨技能安裝
 │   ├── 08-blender/SKILL.md ＋ scripts/、templates/、references/（官方 MCP＋背景 runner）
+│   ├── 09-suno/SKILL.md     Suno 官方遠端 MCP（api.suno.com/mcp）
 │   └── install-all/SKILL.md
 └── scripts/
     ├── install.ps1      讀 agents.json，裝到各 agent 的正確目錄
@@ -174,6 +176,9 @@ agent-setup-guide/
   agent 的非互動環境會讓 `d1 migrations apply --remote` 自動跳過 Wrangler 的確認，同意必須由技能本文要求 agent 先問。
   D1 的執行細節放在 `skills/06-cloudflare/references/d1.md`，但建立與正式遷移這兩個同意點仍要在 `SKILL.md` 步驟 11 與〈安全規則〉點名。
   改動這段前先確認這個取捨還成立。
+
+- **#09 Suno 會扣使用者的 Suno 點數**：每次生成、翻唱、延長、混搭、分軌、轉 MIDI 前都要說明次數與成本並取得同意；
+  `max_mode` 只在使用者點名時開；下載回 `requires_credit` 先問。這些同意點必須留在 `SKILL.md` 本文。
 
 ## 三個檔案的職責（依「時效性」分家，不是依「詳細程度」）
 

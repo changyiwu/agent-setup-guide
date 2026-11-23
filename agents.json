@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-09-21",
+  "updated": "2026-11-23",
   "description": "四個 AI Agent 的懶人包差異表。這是整個 repo 唯一記錄 agent 差異的地方，其餘文件一律通用。",
 
   "skillDiscovery": {
@@ -135,6 +135,15 @@
       "guide": "guides/08-連接-Blender.md",
       "skillDir": "skills/08-blender",
       "status": "v0.3（Windows Blender 5.2.2：官方 MCP 已註冊；背景 runner 已測）"
+    },
+    {
+      "no": "09",
+      "slug": "suno",
+      "skillName": "setup-suno",
+      "title": "連接 Suno",
+      "guide": "guides/09-連接-Suno.md",
+      "skillDir": "skills/09-suno",
+      "status": "初版（Claude Code 已實測連線，生成未實測）"
     },
     {
       "no": "--",

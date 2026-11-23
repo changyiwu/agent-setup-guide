@@ -1,6 +1,6 @@
 ---
 name: setup-all
-description: 一次安裝並執行全部九個懶人包技能（環境建置、Gemini Notebook、GitHub、Obsidian、Firebase、生圖、Cloudflare、ComfyUI、Blender）。說「全部安裝」「裝完所有懶人包」「一次安裝全部」時載入。
+description: 一次安裝並執行全部十個懶人包技能（環境建置、Gemini Notebook、GitHub、Obsidian、Firebase、生圖、Cloudflare、ComfyUI、Blender、Suno）。說「全部安裝」「裝完所有懶人包」「一次安裝全部」時載入。
 ---
 
 # 一次安裝全部
@@ -12,7 +12,7 @@ description: 一次安裝並執行全部九個懶人包技能（環境建置、G
 > 💡 只要完成基礎環境、暫時不處理 GitHub 帳號的話，**不要用「全部安裝」** ——
 > 只安裝並執行 `setup-env` 即可。
 
-## 九個項目
+## 十個項目
 
 | 編號 | 技能 | 內容 | 前置需求 |
 |------|------|------|---------|
@@ -25,6 +25,7 @@ description: 一次安裝並執行全部九個懶人包技能（環境建置、G
 | 06 | `setup-cloudflare` | Wrangler 登入、部署靜態網站到 Cloudflare Workers，可選加 D1 資料庫與 API | Node.js 20+、Cloudflare 帳號 |
 | 07 | `comfyui` | 用 comfy-cli 操作本機 ComfyUI：改參數、送出、取回生成結果 | uv、已安裝的 ComfyUI、NVIDIA 顯卡 8GB 以上（Windows on ARM 未驗證） |
 | 08 | `blender` | 用本機 Blender 與 bpy 建模、渲染及匯出 3D 場景 | uv、已安裝的 Blender 4.2 以上 |
+| 09 | `setup-suno` | Suno 官方 MCP：生成歌曲、翻唱、分軌、轉 MIDI、下載（扣 Suno 點數） | suno.com 帳號 |
 
 安裝後的名稱**四個 agent 相同**，就是上表的名稱。
 
@@ -40,7 +41,7 @@ description: 一次安裝並執行全部九個懶人包技能（環境建置、G
 
    先看會做什麼而不寫入：加 `-ListOnly`。更新既有安裝：加 `-Force`（預設不覆蓋）。
 
-4. **逐項確認是否要執行 00–08**。已安裝且驗證正常的外部工具可以跳過執行，
+4. **逐項確認是否要執行 00–09**。已安裝且驗證正常的外部工具可以跳過執行，
    但對應的 Skill 本身仍須保留在全域目錄。
 5. **驗收**：確認 `<全域技能目錄>/<上表名稱>/SKILL.md` 存在，
    且 frontmatter `name` 與資料夾名稱一致。
