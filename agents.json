@@ -146,6 +146,15 @@
       "status": "初版（Claude Code 已實測連線，生成未實測）"
     },
     {
+      "no": "10",
+      "slug": "elevenlabs",
+      "skillName": "setup-elevenlabs",
+      "title": "連接 ElevenLabs",
+      "guide": "guides/10-連接-ElevenLabs.md",
+      "skillDir": "skills/10-elevenlabs",
+      "status": "初版（依官方文件，四家 OAuth 待實測）"
+    },
+    {
       "no": "--",
       "slug": "install-all",
       "skillName": "setup-all",

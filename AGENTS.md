@@ -94,7 +94,8 @@ agent-setup-guide/
 │   ├── 06-連接-Cloudflare.md
 │   ├── 07-連接-ComfyUI.md
 │   ├── 08-連接-Blender.md
-│   └── 09-連接-Suno.md
+│   ├── 09-連接-Suno.md
+│   └── 10-連接-ElevenLabs.md
 ├── skills/              agent 執行的精簡步驟，一主題一份
 │   ├── 00-env-setup/SKILL.md
 │   ├── 01-gemini-notebook/SKILL.md
@@ -106,6 +107,7 @@ agent-setup-guide/
 │   ├── 07-comfyui/SKILL.md ＋ models/（各模型筆記）、references/（平台專屬，如 Windows on ARM），隨技能安裝
 │   ├── 08-blender/SKILL.md ＋ scripts/、templates/、references/（官方 MCP＋背景 runner）
 │   ├── 09-suno/SKILL.md     Suno 官方遠端 MCP（api.suno.com/mcp）
+│   ├── 10-elevenlabs/SKILL.md  ElevenLabs 官方遠端 MCP（api.elevenlabs.io/v1/mcp）
 │   └── install-all/SKILL.md
 └── scripts/
     ├── install.ps1      讀 agents.json，裝到各 agent 的正確目錄
