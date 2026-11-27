@@ -58,11 +58,10 @@ powershell -ExecutionPolicy Bypass -File "scripts/install.ps1" -Agent claude -To
 | 08 | 連接 Blender 做 3D 建模 | [教學](guides/08-連接-Blender.md) | `skills/08-blender` |
 | 09 | 連接 Suno | [教學](guides/09-連接-Suno.md) | `skills/09-suno` |
 | 10 | 連接 ElevenLabs | [教學](guides/10-連接-ElevenLabs.md) | `skills/10-elevenlabs` |
-| — | 一次安裝全部 | — | `skills/install-all` |
 
 > 六個原始主題全部搬移完成，2026-08-18 新增 #06 Cloudflare、2026-09-10 新增 #07 ComfyUI、
 > 2026-09-21 新增 #08 Blender，2026-09-22 升級為 Blender Lab 官方 MCP＋背景 runner 雙軌，2026-11-23 新增 #09 Suno。
-> 2026-11-27 新增 #10 ElevenLabs，目前有 11 份教學與 12 份技能。
+> 2026-11-27 新增 #10 ElevenLabs，目前有 11 份教學與 11 份技能。
 
 ---
 
@@ -98,7 +97,7 @@ agent-setup-guide/
 
 技能名稱四個 agent 相同：`setup-github`、`setup-obsidian`、
 `setup-firebase`、`draw`、`setup-env`、`setup-gemini-notebook`、`setup-cloudflare`、
-`comfyui`、`blender`、`setup-suno`、`setup-elevenlabs`、`setup-all`。
+`comfyui`、`blender`、`setup-suno`、`setup-elevenlabs`。
 
 > **重點是「四家同名」，不是「有沒有前綴」。** OpenCode 會同時掃描 `~/.claude/skills`
 > 與 `~/.agents/skills`，所以用**各自**的前綴（`claude-github`／`codex-github`／

@@ -161,7 +161,7 @@ foreach ($topic in $Topics) {
     }
 }
 
-# 章號重複（install-all 這類沒有章號的項目不參與比對）
+# 章號重複（只比對兩位數章號）
 $NumberedTopics = @($Topics | Where-Object { $_.no -and $_.no -match '^\d{2}$' })
 foreach ($group in ($NumberedTopics | Group-Object no | Where-Object { $_.Count -gt 1 })) {
     Add-Failure "章號重複：$($group.Name) -> $(($group.Group | ForEach-Object { $_.slug }) -join ', ')"

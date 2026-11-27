@@ -48,7 +48,7 @@ Claude Code / Codex / OpenCode / Antigravity 四個 agent，不用再維護四�
 
 - [x] 階段一：建立差異表（`agents.json`）、寫作規範（`TEMPLATE.md`）、安裝腳本（`scripts/install.ps1`）
 - [x] 階段二：#02 GitHub 試作並驗證四個 agent 都能正確安裝
-- [x] 階段三：搬移其餘五個主題（#00 環境建置、#01 Gemini Notebook、#03 Obsidian、#04 Firebase、#05 生圖）＋ install-all
+- [x] 階段三：搬移其餘五個主題（#00 環境建置、#01 Gemini Notebook、#03 Obsidian、#04 Firebase、#05 生圖），並加入批次安裝入口
 - [x] 階段四：**一次切換上線** —— 四個 agent 各裝 7 個技能，並清除舊 repo 留下的 24 個各自前綴技能
 - [x] 階段五：查證四家官方文件，確立命名規則（見「技能命名規則」）並回寫 `agents.json` 的 `skillDiscovery`
 - [x] 階段六：`agent-setup-antigravity` 編號對齊其他三份（03 Obsidian／04 Firebase／05 生圖）
@@ -68,7 +68,7 @@ Claude Code / Codex / OpenCode / Antigravity 四個 agent，不用再維護四�
    `name` 決定安裝名並逐檔比對 hash，安裝時改寫會讓來源（`github`）與副本（`setup-github`）
    對不起來而報錯。`install.ps1` 現在只**驗證** `name == skillName`，不改寫、原樣複製。
 
-2026-10-20 全 `agents/` 改名時，安裝名由統一的 `agent-<slug>` 改為：連接／安裝類 `setup-<slug>`（`setup-env`、`setup-all`）、
+2026-10-20 全 `agents/` 改名時，安裝名由統一的 `agent-<slug>` 改為：連接／安裝類 `setup-<slug>`（`setup-env`、`setup-github`）、
 日常工具類不帶前綴（`draw`、`comfyui`、`blender`）。名稱不再能由 slug 推出，所以 `agents.json` 改為每個 topic 各自寫 `skillName`。
 
 ## 資料夾結構
@@ -107,8 +107,7 @@ agent-setup-guide/
 │   ├── 07-comfyui/SKILL.md ＋ models/（各模型筆記）、references/（平台專屬，如 Windows on ARM），隨技能安裝
 │   ├── 08-blender/SKILL.md ＋ scripts/、templates/、references/（官方 MCP＋背景 runner）
 │   ├── 09-suno/SKILL.md     Suno 官方遠端 MCP（api.suno.com/mcp）
-│   ├── 10-elevenlabs/SKILL.md  ElevenLabs 官方遠端 MCP（api.elevenlabs.io/v1/mcp）
-│   └── install-all/SKILL.md
+│   └── 10-elevenlabs/SKILL.md  ElevenLabs 官方遠端 MCP（api.elevenlabs.io/v1/mcp）
 └── scripts/
     ├── install.ps1      讀 agents.json，裝到各 agent 的正確目錄
     └── validate.ps1     讀 agents.json，驗證結構、命名、編碼與三處清單一致（-Strict 連警告都當失敗）

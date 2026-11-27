@@ -43,7 +43,6 @@
 | 08 | `skills/08-blender` | `blender` | 用 Blender Lab 官方 MCP 即時建模，並以 bpy runner 批次重現 | uv、已安裝的 Blender 5.1 以上 |
 | 09 | `skills/09-suno` | `setup-suno` | Suno 官方 MCP：生成歌曲、翻唱、分軌、轉 MIDI、下載 | suno.com 帳號 |
 | 10 | `skills/10-elevenlabs` | `setup-elevenlabs` | ElevenLabs 官方 MCP，支援配音、音效、轉錄與 ElevenAgents 管理 | ElevenLabs 帳號 |
-| — | `skills/install-all` | `setup-all` | 一次安裝全部 | 無 |
 
 以 Claude Code 為例，02 安裝後就是 `~/.claude/skills/setup-github/SKILL.md`。
 

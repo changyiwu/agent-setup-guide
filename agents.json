@@ -153,15 +153,6 @@
       "guide": "guides/10-連接-ElevenLabs.md",
       "skillDir": "skills/10-elevenlabs",
       "status": "初版（依官方文件，四家 OAuth 待實測）"
-    },
-    {
-      "no": "--",
-      "slug": "install-all",
-      "skillName": "setup-all",
-      "title": "一次安裝全部",
-      "guide": null,
-      "skillDir": "skills/install-all",
-      "status": "已完成"
     }
   ],
 
