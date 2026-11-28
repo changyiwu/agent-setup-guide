@@ -2,7 +2,7 @@
 title: 'AI Agent 懶人包 #10：連接 ElevenLabs'
 date: '2026-11-28'
 type: 懶人包
-version: v0.4
+version: v0.5
 status: 實測中（Antigravity 2.0 MCP OAuth 與 REST API 唯讀／逐字時間碼已實測；其餘三家待實測）
 tags:
   - 懶人包
@@ -15,7 +15,7 @@ tags:
 
 # AI Agent 懶人包 #10：連接 ElevenLabs
 
-> v0.4｜2026-11-28｜Claude Code、Codex、OpenCode、Antigravity 2.0 桌面 App
+> v0.5｜2026-11-28｜Claude Code、Codex、OpenCode、Antigravity 2.0 桌面 App
 
 ## 這份懶人包會幫你做什麼？
 
@@ -24,7 +24,9 @@ tags:
 
 ## 路線選擇：官方 MCP vs REST API
 
-| 項目 | 路線 A：官方遠端 MCP（預設） | 路線 B：REST API + `elevenlabs_api.py`（選用） |
+**需要逐字時間碼時，優先走路線 B。** 新配音用 `/with-timestamps` 隨音檔直接取得並保存逐字元時間碼。已有音檔和定稿時用強制對齊，只有音檔時用字元級轉錄。
+
+| 項目 | 路線 A：官方遠端 MCP（日常預設） | 路線 B：REST API + `elevenlabs_api.py`（逐字時間碼優先） |
 |---|---|---|
 | 登入方式 | 🖐️ 瀏覽器 OAuth（免 API Key） | 🖐️ `ELEVENLABS_API_KEY`（存 `~/.elevenlabs.env`） |
 | 配音拿逐字時間碼 | ❌ `creative_generate_speech` 不回傳 `alignment` | ✅ `/with-timestamps` 直接回傳逐字元時間碼（中文即逐字） |
@@ -188,3 +190,4 @@ API Key：<已設定／未設定／不適用（不可顯示內容）>
 | 2026-11-28 | v0.2 | 補入 Antigravity 2.0 OAuth 與唯讀驗收實測結果（並確認 MCP 不帶 TTS `alignment`、STT 僅詞級 `words`）；新增路線 B（REST API＋`scripts/elevenlabs_api.py`＋`references/api.md`），支援 `~/.elevenlabs.env`、`/with-timestamps`、`scribe_v3` `character` 粒度與強制對齊。 |
 | 2026-11-28 | v0.3 | 實測 `elevenlabs_api.py check` 與 `voices` 唯讀驗收通過（Creator 方案）；補入 Scoped Key 所需權限名稱及缺權限時實測回傳 `HTTP 401 missing_permissions`。 |
 | 2026-11-28 | v0.4 | 實測繁體中文 `tts`（`eleven_v4`）、`stt`（`scribe_v3` `character`）與 `align` 逐字時間碼；記錄 `eleven_v4` 數字＋空白吸附、`scribe_v3` 輸出簡體、Forced Alignment 最乾淨及 Windows `--text-file` 建議。 |
+| 2026-11-28 | v0.5 | 明定逐字時間碼優先走 REST API，新配音同步保存音檔與原生時間碼。 |

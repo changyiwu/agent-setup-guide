@@ -42,7 +42,7 @@
 | 07 | `skills/07-comfyui` | `comfyui` | 用 comfy-cli 操作本機 ComfyUI：改參數、送出、取回生成結果 | uv、已安裝的 ComfyUI、NVIDIA 顯卡 8GB 以上 |
 | 08 | `skills/08-blender` | `blender` | 用 Blender Lab 官方 MCP 即時建模，並以 bpy runner 批次重現 | uv、已安裝的 Blender 5.1 以上 |
 | 09 | `skills/09-suno` | `setup-suno` | Suno 官方 MCP：生成歌曲、翻唱、分軌、轉 MIDI、下載 | suno.com 帳號 |
-| 10 | `skills/10-elevenlabs` | `setup-elevenlabs` | ElevenLabs 官方 MCP（OAuth）＋ REST API（API Key，含逐字時間碼與強制對齊），附 `elevenlabs_api.py` | ElevenLabs 帳號（走 API 路線需另備 API Key 與 Python 3.10+） |
+| 10 | `skills/10-elevenlabs` | `setup-elevenlabs` | ElevenLabs 官方 MCP（OAuth）與 REST API（API Key）。逐字時間碼優先用 API，附 `elevenlabs_api.py` | ElevenLabs 帳號（走 API 路線需另備 API Key 與 Python 3.10+） |
 
 以 Claude Code 為例，02 安裝後就是 `~/.claude/skills/setup-github/SKILL.md`。
 

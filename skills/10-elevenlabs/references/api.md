@@ -1,6 +1,6 @@
 # ElevenLabs REST API 連線與逐字時間碼
 
-本檔隨 `setup-elevenlabs` 安裝，由 `SKILL.md` 路線 B 指向。**預設請用路線 A（官方 MCP）；僅在使用者要求連接 API，或需要 MCP 未開放的逐字元時間碼、強制對齊與自動化腳本時，才依本檔執行。**
+本檔隨 `setup-elevenlabs` 安裝，由 `SKILL.md` 路線 B 指向。**需要逐字元時間碼時優先使用 REST API。** 新配音用 `tts` 同時取得音檔與原生時間碼，已有音檔和定稿用 `align`，只有音檔用 `stt --granularity character`。日常配音或 Flow 可走路線 A（官方 MCP）。
 
 標 ⚠️ 的步驟每次扣點前都要**當下**取得同意。
 
@@ -87,7 +87,7 @@ python "<技能目錄>/scripts/elevenlabs_api.py" align --file "<音訊路徑>" 
 
 ### 4. 音樂歌詞詞級時間碼（Music API）
 
-若需音樂歌詞對齊，MCP 的 `eleven_music_v2_5` 尚未暴露時間碼開關；需直接呼叫 `POST /v1/music/detailed`（或 `/stream`）並帶 `"with_timestamps": true`，會於詳細 JSON metadata 回傳詞級 `words_timestamps`。
+若需音樂歌詞對齊，MCP 的 `eleven_music_v2_5` 尚未暴露時間碼開關；直接呼叫 `POST /v1/music/detailed` 並帶 `"with_timestamps": true`，從同一次回應保存音檔與詞級 `words_timestamps`。
 
 ## 常見錯誤排查
 

@@ -11,8 +11,10 @@ description: 連接 ElevenLabs 官方遠端 MCP（OAuth 免金鑰）與 REST API
 
 | 路線 | 適合情境 | 需要 API Key？ |
 |---|---|---|
-| **A：官方遠端 MCP（預設）** | 日常配音、轉錄（僅詞級 `words`）、Flow 多步驟串接、ElevenAgents 管理 | ❌ 免 Key，瀏覽器 OAuth |
-| **B：REST API（選用）** | 明確要求連接 API、配音同步拿逐字元時間碼（`/with-timestamps`）、STT 強制 `character` 粒度、`/v1/forced-alignment`、腳本自動化 | ✅ 需 `ELEVENLABS_API_KEY` |
+| **A：官方遠端 MCP（日常預設）** | 日常配音、轉錄（僅詞級 `words`）、Flow 多步驟串接、ElevenAgents 管理 | ❌ 免 Key，瀏覽器 OAuth |
+| **B：REST API（逐字時間碼優先）** | 明確要求連接 API、配音同步拿逐字元時間碼（`/with-timestamps`）、STT 強制 `character` 粒度、`/v1/forced-alignment`、腳本自動化 | ✅ 需 `ELEVENLABS_API_KEY` |
+
+**需要逐字時間碼時，優先走路線 B。** 新配音用 `tts` 呼叫 `/with-timestamps`，同一次取得並保存音檔與逐字元時間碼。已有音檔和定稿用 `align`，只有音檔則用 `stt --granularity character`。先讀 [API 操作說明](references/api.md)。
 
 ## 附屬檔
 

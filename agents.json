@@ -152,7 +152,7 @@
       "title": "連接 ElevenLabs",
       "guide": "guides/10-連接-ElevenLabs.md",
       "skillDir": "skills/10-elevenlabs",
-      "status": "實測中（Antigravity 2.0 MCP OAuth 與 API 唯讀／逐字時間碼已實測；其餘三家待實測）"
+      "status": "實測中（Antigravity 2.0 MCP OAuth 與 API 唯讀／逐字時間碼已實測；其餘三家待實測）。逐字時間碼優先用 API。"
     }
   ],
 
