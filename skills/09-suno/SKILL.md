@@ -1,6 +1,6 @@
 ---
 name: setup-suno
-description: 連接 Suno 官方 MCP，讓 agent 生成歌曲、翻唱、延長、分軌、轉 MIDI，並管理與下載 Suno 歌曲庫。說「連接 Suno」「用 Suno 做歌」「Suno 生成音樂」時載入。
+description: 連接 Suno 官方 MCP，讓 agent 生成歌曲、翻唱、延長、分軌、轉 MIDI、分析節拍與歌詞時間碼，並管理與下載 Suno 歌曲庫。說「連接 Suno」「用 Suno 做歌」「Suno 生成音樂」時載入。
 ---
 
 # 連接 Suno
@@ -45,6 +45,8 @@ description: 連接 Suno 官方 MCP，讓 agent 生成歌曲、翻唱、延長�
 | 分軌 | `audio-stems-create`：`two`（人聲＋伴奏）10 點、`twelve` 50 點 | 扣點數 |
 | 轉 MIDI | `audio-midi`，10 點（已轉過的免費），需 Studio 方案 | 扣點數 |
 | 照使用者的 MIDI 演奏 | `midi-upload-create` → 上傳 → `midi-upload-complete` → `audio-create` 帶 `midi_upload_id`（模型 `v6-wild`） | 扣點數 |
+| 分析音訊（BPM／調性／拍號／拍點／分段） | `audio-analysis` | 免費 |
+| 取得歌詞時間碼（逐字／詞起迄秒數） | `audio-lyrics-alignment` | 免費 |
 | 歌曲庫、搜尋、播放清單、工作區 | `library-list`／`library-search`／`playlists-*`／`workspaces-*` | 免費 |
 | 下載 | `audio-download`（`mp3`／`wav`） | 可能扣下載額度 |
 
@@ -52,6 +54,8 @@ description: 連接 Suno 官方 MCP，讓 agent 生成歌曲、翻唱、延長�
 - **下載**：先不帶 `confirm` 呼叫；回 `requires_credit` 就問使用者，同意後才帶 `confirm: true`。
   回 `processing` 就再呼叫一次 `audio-download`（不要改用 `audio-wait`）。
   拿到的 `url` 存到專案 `output/suno/`，檔名用歌名。
+- **時間碼與分析**：生成的歌與下載的 WAV／MP3 不直接帶逐字時間碼，需另呼叫 `audio-lyrics-alignment`。
+  回傳依詞／音節切分（不一定嚴格一字一筆），且不會指出唱錯字或漏字，字幕與咬字仍需人工試聽核對。
 - **重試要帶 `idempotency_key`**：同一個 key 不會重複扣點；網路錯誤後直接重送不帶 key 可能付兩次。
 - **歌詞與提示詞**：`description` 裡不可放歌曲 id 或連結，用歌名指稱參考歌曲。
 
