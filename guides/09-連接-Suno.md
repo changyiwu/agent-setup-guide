@@ -13,7 +13,7 @@ tags:
 
 # AI Agent 懶人包 #09：連接 Suno
 
-> 版本：v0.3｜更新日期：2026-11-28｜主要適用：Claude Code、Antigravity 2.0（已實測連線與分析）；Codex、OpenCode 待實測
+> 版本：v0.4｜更新日期：2026-11-28｜主要適用：Claude Code、Antigravity 2.0（已實測連線與分析）；Codex、OpenCode 待實測
 
 ## 這份懶人包會幫你做什麼？
 
@@ -141,6 +141,8 @@ Get-Process -Name claude* | Select-Object -ExpandProperty Path -Unique
 
 **時間碼補充**：`audio-retrieve` 只回傳純文字 `metadata.lyrics`，下載的 WAV 不含歌詞與時間碼、MP3 也只含純文字 `USLT`（無同步 `SYLT`），要時間碼需呼叫 `audio-lyrics-alignment`。在 3 首中文饒舌歌實測中，字元序列與歌詞一致、起點與本地 `Qwen3-ForcedAligner` 中位差 49–59 ms 且不被前奏和聲（yeah）拉歪，也已濾除方括號標籤；但仍有三點限制：(1) 約 4–6% 為 2–3 字詞塊且夾帶 `\n`／標點；(2) 跨段空檔前偶發尾字吸附到下一段開頭（0 秒或數十毫秒）；(3) 模型唱錯字時仍回傳 `success: true`、`p_align: 1`，**只能輔助或替代強制對齊，不能取代 ASR 聽寫或人耳試聽來抓唱錯／漏字**。
 
+**需要每個漢字的起迄時，先取官方時間碼，再補有問題的區間。** 歌曲完成後，直接用歌曲 ID 呼叫 `audio-lyrics-alignment`（0 點，無需先下載音檔），並保存原始 JSON。沿用可用的官方單字時間。遇到多字詞塊、缺碼或時間明顯異常的字，用實際採用的音訊與核對過的歌詞跑 `Qwen3-ForcedAligner`，補入對應字的時間，再檢查前後順序、重疊和實際起音。依字數均分只適合估算。Whisper／faster-whisper 可輔助聽寫或核對起音，字幕採用前要確認每個字都有各自的時間。官方資料無法使用或音檔已剪接時，對實際採用的音檔重跑強制對齊。
+
 **重試要帶 `idempotency_key`**：同一個 key 在 24 小時內重送只會拿回原本的結果，不會重複扣點。
 
 ## 依你的 Agent
@@ -195,3 +197,4 @@ Suno 官方說明另列了 Gemini、ChatGPT、Cursor 的做法，見
 | 2026-11-23 | v0.1 | 初版：依 Suno 官方說明與 MCP 工具描述撰寫；Claude Code 實測註冊、登入與 `account-usage` |
 | 2026-11-28 | v0.2 | 依外部實測資料補入免費分析工具 `audio-analysis` 與 `audio-lyrics-alignment`，並註記下載檔不含逐字時間碼（中文歌待實測） |
 | 2026-11-28 | v0.3 | Antigravity 2.0 實測連線與 `account-usage`、`audio-retrieve`、`audio-analysis`、`audio-lyrics-alignment`；補入中文歌對齊實測（粒度、段尾吸附、唱錯字仍回 `p_align: 1`） |
+| 2026-11-28 | v0.4 | 明定逐字時間碼優先採用 Suno 官方對齊，多字詞塊或異常區間用 Qwen 強制對齊補齊，Whisper 用於輔助核對 |

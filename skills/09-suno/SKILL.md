@@ -54,10 +54,12 @@ description: 連接 Suno 官方 MCP，讓 agent 生成歌曲、翻唱、延長�
 - **下載**：先不帶 `confirm` 呼叫；回 `requires_credit` 就問使用者，同意後才帶 `confirm: true`。
   回 `processing` 就再呼叫一次 `audio-download`（不要改用 `audio-wait`）。
   拿到的 `url` 存到專案 `output/suno/`，檔名用歌名。
-- **時間碼與分析**：生成的歌、`audio-retrieve` 與下載的 WAV／MP3 都不帶逐字時間碼，要另呼叫 `audio-lyrics-alignment`；
+- **逐字時間碼**：Suno 歌曲優先用歌曲 ID 呼叫官方 `audio-lyrics-alignment`（0 點，無需先下載音檔），並保存原始 JSON。
+  生成結果、`audio-retrieve` 和下載的 WAV／MP3 都不帶這份時間碼。
   首次讀取未對齊的歌會先回 `processing`（實測中文歌數秒內完成，最長可到 10 分鐘，回 `unavailable` 即停）。
   回傳已去掉方括號標籤但仍帶換行與標點，中文實測約 4–6% 為 2–3 字詞塊、跨段空檔前偶發尾字吸附到下一段開頭（時長 0 或極短），
   且模型唱錯字時仍回 `success: true`、`p_align: 1`，**不可用來檢查咬字或取代 ASR 聽寫／人工試聽**。
+  需要每字獨立起迄時，沿用可用的官方單字時間，用 `Qwen3-ForcedAligner` 對齊實際音訊與確認過的歌詞，補多字詞塊、缺碼或異常字的區間，再核對前後起迄與實際起音。均分詞塊只能估算。Whisper／faster-whisper 可輔助聽寫與核對起音，仍要確認是否細到單字。
 - **重試要帶 `idempotency_key`**：同一個 key 不會重複扣點；網路錯誤後直接重送不帶 key 可能付兩次。
 - **歌詞與提示詞**：`description` 裡不可放歌曲 id 或連結，用歌名指稱參考歌曲。
 

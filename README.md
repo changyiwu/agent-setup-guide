@@ -56,7 +56,7 @@ powershell -ExecutionPolicy Bypass -File "scripts/install.ps1" -Agent claude -To
 | 06 | 連接 Cloudflare | [教學](guides/06-連接-Cloudflare.md) | `skills/06-cloudflare` |
 | 07 | 連接 ComfyUI | [教學](guides/07-連接-ComfyUI.md) | `skills/07-comfyui` |
 | 08 | 連接 Blender 做 3D 建模 | [教學](guides/08-連接-Blender.md) | `skills/08-blender` |
-| 09 | 連接 Suno | [教學](guides/09-連接-Suno.md) | `skills/09-suno` |
+| 09 | 連接 Suno | [教學](guides/09-連接-Suno.md) | `skills/09-suno`（歌詞時間碼優先用官方 MCP） |
 | 10 | 連接 ElevenLabs | [教學](guides/10-連接-ElevenLabs.md) | `skills/10-elevenlabs`（含 `elevenlabs_api.py`，逐字時間碼優先用 API） |
 
 > 六個原始主題全部搬移完成，2026-08-18 新增 #06 Cloudflare、2026-09-10 新增 #07 ComfyUI、

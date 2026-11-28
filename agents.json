@@ -143,7 +143,7 @@
       "title": "連接 Suno",
       "guide": "guides/09-連接-Suno.md",
       "skillDir": "skills/09-suno",
-      "status": "實測中（Claude Code／Antigravity 已實測連線與唯讀分析，生成未實測）"
+      "status": "實測中（Claude Code／Antigravity 已實測連線與唯讀分析，生成未實測）。歌詞時間碼優先用官方 MCP。"
     },
     {
       "no": "10",
