@@ -2,8 +2,8 @@
 title: 'AI Agent 懶人包 #09：連接 Suno'
 date: '2026-11-28'
 type: 懶人包
-version: v0.2
-status: 初版（Claude Code 已實測連線與唯讀查詢，生成與分析工具待實測）
+version: v0.3
+status: 實測中（Claude Code／Antigravity 2.0 已實測連線與唯讀分析工具；生成與 Codex／OpenCode 待實測）
 tags:
   - 懶人包
   - Suno
@@ -13,7 +13,7 @@ tags:
 
 # AI Agent 懶人包 #09：連接 Suno
 
-> 版本：v0.2｜更新日期：2026-11-28｜主要適用：Claude Code（已實測連線）；Codex、OpenCode、Antigravity 待實測
+> 版本：v0.3｜更新日期：2026-11-28｜主要適用：Claude Code、Antigravity 2.0（已實測連線與分析）；Codex、OpenCode 待實測
 
 ## 這份懶人包會幫你做什麼？
 
@@ -97,10 +97,10 @@ Get-Process -Name claude* | Select-Object -ExpandProperty Path -Unique
 | Claude Code | 在 session 輸入 `/mcp`，選 `suno` |
 | Codex | `codex mcp login suno` |
 | OpenCode | `opencode mcp auth suno` |
-| Antigravity | App 內 MCP 設定頁 |
+| Antigravity | Customizations → Installed → MCP Servers → `suno` 旁的 Authenticate |
 
 會開瀏覽器到 Suno，由你本人登入並核准連線。**為什麼要手動**：這是 OAuth 授權，agent 的執行環境不是互動式終端，
-也不該經手你的帳號密碼。完成後**開新 session**，工具清單才會出現 `suno` 的工具（約 58 個）。
+也不該經手你的帳號密碼。完成後**開新 session**，工具清單才會出現 `suno` 的工具（約 60 個）。
 
 ## 步驟三：唯讀驗證
 
@@ -136,10 +136,10 @@ Get-Process -Name claude* | Select-Object -ExpandProperty Path -Unique
 | 進階滑桿 | `controls`（`weirdness`、`style_influence`、`variety`…） | 需 `controls.advanced` |
 | 語音、音效、聲音 | `speech-create`、`sounds-create`、`voices-*` | |
 | 封面圖、影片 | `image-create`、`video-create`、`visuals-*` | 扣 visuals 點數 |
-| 音訊分析 | `audio-analysis` | 免費（0 點數）；從音訊實測 BPM、調性、拍號、分段（`sections`）、拍點時間戳與標籤（待實測） |
-| 歌詞時間碼 | `audio-lyrics-alignment` | 免費（0 點數）；取得字／詞起迄時間碼。WAV／MP3 不直接帶時間碼；粒度依詞切分，中文歌待實測 |
+| 音訊分析 | `audio-analysis` | 免費（0 點數）；從音訊實測 BPM、調性、拍號、分段（`sections`）、拍點與小節拍位（`bar_position`）、標籤（已實測） |
+| 歌詞時間碼 | `audio-lyrics-alignment` | 免費（0 點數）；取得字／詞起迄時間碼。首度讀取先回 `processing`，實測中文歌數秒內完成（最長可到 10 分鐘，回 `unavailable` 即停） |
 
-**時間碼補充**：下載下來的 WAV 檔不含歌詞與時間碼，MP3 也只含純文字 `USLT`（無同步 `SYLT` 標籤），需要時間碼時才呼叫 `audio-lyrics-alignment`。它依詞／音節切分（不保證嚴格一字一筆），也不會指出模型是否唱錯字或漏字，仍須搭配試聽核對。
+**時間碼補充**：`audio-retrieve` 只回傳純文字 `metadata.lyrics`，下載的 WAV 不含歌詞與時間碼、MP3 也只含純文字 `USLT`（無同步 `SYLT`），要時間碼需呼叫 `audio-lyrics-alignment`。在 3 首中文饒舌歌實測中，字元序列與歌詞一致、起點與本地 `Qwen3-ForcedAligner` 中位差 49–59 ms 且不被前奏和聲（yeah）拉歪，也已濾除方括號標籤；但仍有三點限制：(1) 約 4–6% 為 2–3 字詞塊且夾帶 `\n`／標點；(2) 跨段空檔前偶發尾字吸附到下一段開頭（0 秒或數十毫秒）；(3) 模型唱錯字時仍回傳 `success: true`、`p_align: 1`，**只能輔助或替代強制對齊，不能取代 ASR 聽寫或人耳試聽來抓唱錯／漏字**。
 
 **重試要帶 `idempotency_key`**：同一個 key 在 24 小時內重送只會拿回原本的結果，不會重複扣點。
 
@@ -151,7 +151,7 @@ Get-Process -Name claude* | Select-Object -ExpandProperty Path -Unique
 | Claude 桌面版／網頁版（一般對話） | 自訂 → 連接器 → ＋ → 新增自訂連接器，名稱 `Suno`、填網址 | 按「連接」 | 未測 |
 | Codex | `codex mcp add suno --url https://api.suno.com/mcp`，或 GUI 設定 → Integrations & MCP | `codex mcp login suno` | 未測 |
 | OpenCode | `opencode.json`：`"mcp": {"suno": {"type": "remote", "url": "https://api.suno.com/mcp", "enabled": true}}` | `opencode mcp auth suno` | 未測 |
-| Antigravity 2.0 桌面 App | `~/.gemini/config/mcp_config.json`：`"mcpServers": {"suno": {"serverUrl": "https://api.suno.com/mcp"}}` | App 內 MCP 設定 | 未測，欄位名待確認 |
+| Antigravity 2.0 桌面 App | `~/.gemini/config/mcp_config.json`：`"mcpServers": {"suno": {"serverUrl": "https://api.suno.com/mcp"}}` | Customizations → Installed → MCP Servers → Authenticate | ✅ 2026-11-28（連線、`account-usage`、唯讀查詢／分析工具） |
 
 Suno 官方說明另列了 Gemini、ChatGPT、Cursor 的做法，見
 [How do I connect Suno MCP to an AI assistant?](https://help.suno.com/en/articles/14551425)。
@@ -194,3 +194,4 @@ Suno 官方說明另列了 Gemini、ChatGPT、Cursor 的做法，見
 |---|---|---|
 | 2026-11-23 | v0.1 | 初版：依 Suno 官方說明與 MCP 工具描述撰寫；Claude Code 實測註冊、登入與 `account-usage` |
 | 2026-11-28 | v0.2 | 依外部實測資料補入免費分析工具 `audio-analysis` 與 `audio-lyrics-alignment`，並註記下載檔不含逐字時間碼（中文歌待實測） |
+| 2026-11-28 | v0.3 | Antigravity 2.0 實測連線與 `account-usage`、`audio-retrieve`、`audio-analysis`、`audio-lyrics-alignment`；補入中文歌對齊實測（粒度、段尾吸附、唱錯字仍回 `p_align: 1`） |

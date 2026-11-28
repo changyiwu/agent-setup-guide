@@ -21,13 +21,13 @@ description: 連接 Suno 官方 MCP，讓 agent 生成歌曲、翻唱、延長�
 | Claude Code | `claude mcp add --transport http --scope user suno https://api.suno.com/mcp` | 🖐️ 在 session 內 `/mcp` → `suno` |
 | Codex | `codex mcp add suno --url https://api.suno.com/mcp` | 🖐️ `codex mcp login suno` |
 | OpenCode | `opencode.json` 的 `mcp` 加 `"suno": {"type": "remote", "url": "https://api.suno.com/mcp", "enabled": true}` | 🖐️ `opencode mcp auth suno` |
-| Antigravity | `~/.gemini/config/mcp_config.json` 的 `mcpServers` 加 `"suno": {"serverUrl": "https://api.suno.com/mcp"}` | 🖐️ App 內 MCP 設定頁 |
+| Antigravity | `~/.gemini/config/mcp_config.json` 的 `mcpServers` 加 `"suno": {"serverUrl": "https://api.suno.com/mcp"}` | 🖐️ Customizations → Installed → MCP Servers → Authenticate |
 
    - **Claude 桌面版的 Code 分頁沒有 `claude` 在 PATH**：Windows 用
      `Get-Process claude | Select-Object -ExpandProperty Path -Unique` 找附帶的 `...\claude-code\<版本>\...\claude.exe` 完整路徑執行。
      省略 `--scope user` 只對目前專案生效（local）。
    - Codex 在桌面 App 也可用 App 附帶的 `~/.codex/.sandbox-bin/codex.exe`；GUI：設定 → Integrations & MCP。
-   - Antigravity 與 OpenCode 的寫法未實測，失敗時查各自官方文件的「remote MCP」欄位名，不要猜其他路徑。
+   - OpenCode 的寫法未實測，失敗時查官方文件的「remote MCP」欄位名，不要猜其他路徑；Antigravity 的 `serverUrl` 寫法已實測通過。
 4. **🖐️ 登入**：上表的登入動作會開瀏覽器，**由使用者本人登入 suno.com 並核准**。不要求使用者貼 token 或 cookie。
    做完後多數 agent 要**開新 session** 工具才會出現。
 5. **驗證（唯讀、不花點數）**：呼叫 `account-usage`，回報方案、`credits_remaining`、`download_credits_remaining`、
@@ -54,8 +54,10 @@ description: 連接 Suno 官方 MCP，讓 agent 生成歌曲、翻唱、延長�
 - **下載**：先不帶 `confirm` 呼叫；回 `requires_credit` 就問使用者，同意後才帶 `confirm: true`。
   回 `processing` 就再呼叫一次 `audio-download`（不要改用 `audio-wait`）。
   拿到的 `url` 存到專案 `output/suno/`，檔名用歌名。
-- **時間碼與分析**：生成的歌與下載的 WAV／MP3 不直接帶逐字時間碼，需另呼叫 `audio-lyrics-alignment`。
-  回傳依詞／音節切分（不一定嚴格一字一筆），且不會指出唱錯字或漏字，字幕與咬字仍需人工試聽核對。
+- **時間碼與分析**：生成的歌、`audio-retrieve` 與下載的 WAV／MP3 都不帶逐字時間碼，要另呼叫 `audio-lyrics-alignment`；
+  首次讀取未對齊的歌會先回 `processing`（實測中文歌數秒內完成，最長可到 10 分鐘，回 `unavailable` 即停）。
+  回傳已去掉方括號標籤但仍帶換行與標點，中文實測約 4–6% 為 2–3 字詞塊、跨段空檔前偶發尾字吸附到下一段開頭（時長 0 或極短），
+  且模型唱錯字時仍回 `success: true`、`p_align: 1`，**不可用來檢查咬字或取代 ASR 聽寫／人工試聽**。
 - **重試要帶 `idempotency_key`**：同一個 key 不會重複扣點；網路錯誤後直接重送不帶 key 可能付兩次。
 - **歌詞與提示詞**：`description` 裡不可放歌曲 id 或連結，用歌名指稱參考歌曲。
 

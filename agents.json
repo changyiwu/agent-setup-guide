@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-23",
+  "updated": "2026-11-28",
   "description": "四個 AI Agent 的懶人包差異表。這是整個 repo 唯一記錄 agent 差異的地方，其餘文件一律通用。",
 
   "skillDiscovery": {
@@ -143,7 +143,7 @@
       "title": "連接 Suno",
       "guide": "guides/09-連接-Suno.md",
       "skillDir": "skills/09-suno",
-      "status": "初版（Claude Code 已實測連線，生成未實測）"
+      "status": "實測中（Claude Code／Antigravity 已實測連線與唯讀分析，生成未實測）"
     },
     {
       "no": "10",
