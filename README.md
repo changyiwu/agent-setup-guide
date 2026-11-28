@@ -57,11 +57,11 @@ powershell -ExecutionPolicy Bypass -File "scripts/install.ps1" -Agent claude -To
 | 07 | 連接 ComfyUI | [教學](guides/07-連接-ComfyUI.md) | `skills/07-comfyui` |
 | 08 | 連接 Blender 做 3D 建模 | [教學](guides/08-連接-Blender.md) | `skills/08-blender` |
 | 09 | 連接 Suno | [教學](guides/09-連接-Suno.md) | `skills/09-suno` |
-| 10 | 連接 ElevenLabs | [教學](guides/10-連接-ElevenLabs.md) | `skills/10-elevenlabs` |
+| 10 | 連接 ElevenLabs | [教學](guides/10-連接-ElevenLabs.md) | `skills/10-elevenlabs`（含 `elevenlabs_api.py`） |
 
 > 六個原始主題全部搬移完成，2026-08-18 新增 #06 Cloudflare、2026-09-10 新增 #07 ComfyUI、
 > 2026-09-21 新增 #08 Blender，2026-09-22 升級為 Blender Lab 官方 MCP＋背景 runner 雙軌，2026-11-23 新增 #09 Suno。
-> 2026-11-27 新增 #10 ElevenLabs，目前有 11 份教學與 11 份技能。
+> 2026-11-27 新增 #10 ElevenLabs（2026-11-28 補入 API Key 路線與逐字時間碼腳本），目前有 11 份教學與 11 份技能。
 
 ---
 

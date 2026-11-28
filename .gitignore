@@ -1,7 +1,10 @@
 desktop.ini
 *.tmp
 ~$*
+__pycache__/
+*.pyc
 .env
+.elevenlabs.env
 *.key
 credentials.*
 
