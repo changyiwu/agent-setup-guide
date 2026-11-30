@@ -19,30 +19,9 @@ description: 用官方 comfy-cli 操作本機 ComfyUI：套用範本或使用者
 ## 步驟
 
 1. **檢查環境**：`uv --version`；確認 `http://127.0.0.1:8188/system_stats` 有回應。連不上 → 問使用者選哪一種：
-   - 🖐️ 使用者自己開啟 ComfyUI Desktop。新版 Desktop 實測用 8188 埠；
-     用其他埠時設 `COMFY_LOCAL_URL=http://127.0.0.1:<埠>`。
-   - **不開 Desktop 視窗，由 agent 在背景以 API 模式啟動**（Windows 的 Desktop 安裝）。路徑依這台讀，不要照抄：
-     `%APPDATA%\Comfy Desktop\installations.json` 取 `sourceId` 不是 `cloud` 那筆的 `installPath`、`id`；
-     同資料夾 `settings.json` 的 `inputDir`、`outputDir`；模型路徑設定檔是 `instance-model-paths\<id>.yaml`。
-     Python **一定要用 `ComfyUI\.venv\Scripts\python.exe`**（直接跑 `standalone-env\python.exe` 沒有 torch）。Desktop 開著時不要啟動。
-
-     **Windows（PowerShell）**
-
-     ```powershell
-     $p = Start-Process "<installPath>\ComfyUI\.venv\Scripts\python.exe" -WorkingDirectory "<installPath>\ComfyUI" -WindowStyle Hidden -PassThru -ArgumentList "main.py --listen 127.0.0.1 --port 8188 --disable-auto-launch --extra-model-paths-config `"<yaml>`" --output-directory `"<outputDir>`" --input-directory `"<inputDir>`""
-     ```
-
-     **macOS / Linux**
-
-     ```bash
-     cd "<installPath>/ComfyUI" && nohup .venv/bin/python main.py --listen 127.0.0.1 --port 8188 --disable-auto-launch --extra-model-paths-config "<yaml>" --output-directory "<outputDir>" --input-directory "<inputDir>" >/tmp/comfyui.log 2>&1 & echo $!
-     ```
-
-     venv 直譯器在 `.venv/bin/python`；`%APPDATA%` 對應 `~/Library/Application Support/Comfy Desktop/`（**未在 mac 實測**）。
-
-     **必須用 `Start-Process`**（`&` 會佔住指令到逾時、拿不到 PID）；含空白的路徑要用 `` `" `` 包住。
-     輪詢 `system_stats` 有回應再繼續（實測 6 秒到 71 秒不等，要給足時間）。
-     只綁 `127.0.0.1`；**刻意不帶** Desktop 的 `launchArgs`（`--enable-manager`）。記下 `$p.Id`，停止方式見「復原」。
+   - 🖐️ 使用者自己開啟 ComfyUI Desktop（新版實測用 8188 埠；用其他埠時設 `COMFY_LOCAL_URL=http://127.0.0.1:<埠>`）。
+   - **不開 Desktop 視窗，由 agent 在背景以 API 模式啟動**：**先讀 `references/background-launch.md`**，照它找路徑與啟動。
+     不論讀到哪裡都遵守：Desktop 開著時不要啟動、只綁 `127.0.0.1`、記下 PID（停止方式也在同檔）。
 2. **安裝 comfy-cli**（先詢問）：`uv tool install comfy-cli`，再 `comfy --version`。
    不想安裝時，把後面的 `comfy` 一律換成 `uvx --from comfy-cli comfy`（兩種方式都實測過，1.20.0）。
    **不要**執行 `comfy install`／`launch`／`update`／`stop`——Desktop 自己管理安裝與更新。
@@ -62,29 +41,18 @@ description: 用官方 comfy-cli 操作本機 ComfyUI：套用範本或使用者
    - 使用者自己的：🖐️ 請使用者在 ComfyUI 把工作流程存成 JSON（UI 或 API 格式都可以）。
      或直接取使用者在 ComfyUI 生過的 PNG：它的 `prompt` 文字區塊就是完整的 API 格式工作流程
      （`json.loads(Image.open(p).info["prompt"])`；ComfyUI 的 `.venv` 裡就有 Pillow）。工作流程檔放專案的 `comfyui/`。
-6. **補模型**（`verdict` 為 `missing-models` 時）：列出檔名、資料夾、大小、來源，**取得同意才下載**。
-   - 大小：對 `templates check` 給的 `url` 發 HEAD 請求讀 `X-Linked-Size`；Hugging Face 的
-     `X-Linked-ETag` 就是 SHA256，下載後拿來比對。
-   - 位置：`system-stats` 的 `argv` 裡 `--extra-model-paths-config` 指向一個 yaml，取其中
-     `base_path` 加上資料夾名（Desktop 通常是 `%LOCALAPPDATA%\Comfy-Desktop\ComfyUI-Shared\models`）。
-   - 先存成 `<檔名>.part`，大小與 SHA256 都相符才改名，避免 ComfyUI 讀到下載一半的檔。
-     大檔放背景下載；Windows 上 `.part` 途中顯示 0 bytes 不代表卡住，看下載輸出判斷。
-   - 不要用 `comfy model download`：它依賴 comfy-cli 自己的工作區，未驗證在 Desktop 下會寫到哪裡。
-   - 完成後 `comfy --json model list-folder <資料夾>` 確認 ComfyUI 看得到。
+6. **補模型**（`verdict` 為 `missing-models` 時）：⚠️ 列出檔名、資料夾、大小、來源，**取得同意才下載**。
+   同意後讀 `references/model-download.md`，照它查大小、找位置、以 `.part` 下載並比對 SHA256（不要用 `comfy model download`）。
 7. **改參數**：`comfy --json workflow slots <檔>` 列出可調欄位，**地址照抄**（例如 `57.text`、
    `57.seed`，是節點 id 不是標題）→ `comfy --json workflow set-slot <檔> "57.text=..." "57.seed=42"`。
    `comfy run --set` **不能搭配 `--workflow`**，只適用 comfy-cli 內建的預設流程。
-   **長提示詞（尤其中文）、要改 `slots` 沒列出的欄位，或批次產生多個工作檔時，改用腳本直接改 API 格式 JSON**
-   （長中文放指令列會被引號與 cp950 弄壞）：改 `inputs.text`、`inputs.seed`、`EmptySD3LatentImage` 的 `width`／`height`、
-   `SaveImage` 的 `filename_prefix`（帶名稱與 seed，步驟 9 才對得回每一張），UTF-8 一個工作存一個檔、中文直接寫字面；
-   子圖裡的節點 id 形如 `105:126`，依 `_meta.title` 找比猜 id 可靠；批次時抽一個檔跑步驟 8。
+   **長提示詞（尤其中文）、`slots` 沒列出的欄位、批次產生多個工作檔**：改用腳本直接改 API 格式 JSON（指令列會被引號與 cp950 弄壞），見 `references/scripted-runs.md`。
 8. **送出前預檢**：`comfy --json run --workflow <檔> --print-prompt`（不會送出），把回傳的
    `data.prompt` 存成 `<檔>.api.json`，再 `comfy --json workflow validate --workflow <檔>.api.json`
    （只吃 API 格式，而且一定要帶 `--workflow`）。`valid` 不是 true 就停下回報。
    **不可盲目套用 `suggestions`**：缺 VAE 時它會建議換成 `pixel_space`，那不是修正，是換成別的東西。
-   Windows 上 `--json` 輸出是 cp950（路徑含中文時），解析要用 cp950 解碼。**`--print-prompt` 輸出空字串、exit 0**
-   代表 comfy-cli 讀不了這個範本（0.36.0 的 `video_minimax_h3_i2v` 就是），或要加範本沒有的節點時：改寫 API 格式 JSON，
-   `validate` 通過後 `POST http://127.0.0.1:<埠>/prompt`（body `{"prompt": <API JSON>}`），用 `/history/<prompt_id>` 追結果。
+   Windows 上 `--json` 輸出是 cp950（路徑含中文時），解析要用 cp950 解碼。**`--print-prompt` 輸出空字串、exit 0**，或要加範本沒有的節點時，
+   照 `references/scripted-runs.md` 改寫 API 格式 JSON、`validate` 通過後直接 `POST /prompt`。
 9. **送出與取回**：
 
    ```
@@ -95,20 +63,13 @@ description: 用官方 comfy-cli 操作本機 ComfyUI：套用範本或使用者
 
    `jobs watch` 逾時或 agent 的指令時限到了，**工作仍在 ComfyUI 上跑**：重跑 `jobs watch` 接回，
    **不要重新送出**。影片與音樂單次常超過 2 分鐘，送出後放背景輪詢。各模型參考速度見〈模型筆記〉。
-   **一次排很多張時不必逐個 `jobs watch`／`download`**（只限本機 ComfyUI）：送完後在背景輪詢 `http://127.0.0.1:<埠>/queue`，
-   `queue_running`、`queue_pending` 都空了，就直接讀輸出資料夾（`system-stats` 的 `--output-directory`）依 `filename_prefix` 找檔。
-   佇列清空不代表都成功：每個 `run` 要回 `ok: true`，輸出檔數要等於送出數，少的用 `jobs watch <prompt_id>` 查錯。
-   **使用者要比較速度時**：每步秒數、模型佔用（`… MB Staged`）、原生運算格式（`Native ops`）看 `GET /internal/logs/raw` 的
-   `entries[].m`（緩衝有筆數上限，長工作邊跑邊存）；單一工作耗時用 `GET /history/<prompt_id>` 裡 `execution_start` 與
-   `execution_success` 的 timestamp 相減。提示詞編碼被快取時總耗時會偏短，比較版本看每步秒數。
+   **一次排很多個工作、或使用者要比較速度時**，讀 `references/scripted-runs.md`（看佇列批次取回、讀 log 與 `/history` 計時）。
 10. **呈現結果**：圖片直接開給使用者看，並回報完整路徑。影片、音樂在輸出資料夾的子資料夾（依 `filename_prefix`，例如 `video\`、`audio\`）。
     影片用 ComfyUI `.venv` 的 python 以 PyAV 抽幀：`c = av.open(p)`、`[f.to_image() for f in c.decode(video=0)]`，
     取首、1/3、2/3、末幀用 Pillow 拼成一張再看。**agent 聽不到聲音**（影片音軌與音樂），請使用者自己聽。
-11. **產出物內嵌完整工作流程**：PNG 在 `tEXt` 的 `prompt`、MP4 與 **mp3** 在容器 metadata 的 `prompt`
-    （`ffprobe -v error -show_entries format_tags -of json <檔>`），含提示詞全文、模型檔名與 seed，音樂連**歌詞全文**都在。
-    好處是拖回 ComfyUI 就能還原（步驟 5 靠的就是它），**但對外發布等於連提示詞一起送出**。
-    使用者說要發布（社群、給別人）時**主動提醒一次**，同意後才清，且**另存新檔、不要覆蓋原檔**：
-    影片與 mp3 `ffmpeg -i <輸入> -map_metadata -1 -c copy <輸出>`（不重新編碼）；圖片用 Pillow 重存一份不帶 `info` 的 PNG 或轉 JPG。
+11. **產出物內嵌完整工作流程**：PNG、MP4、**mp3** 都帶提示詞全文、模型檔名與 seed，音樂連**歌詞全文**都在。
+    好處是拖回 ComfyUI 就能還原（步驟 5 靠的就是它），**但對外發布等於連提示詞一起送出**。使用者說要發布（社群、給別人）時
+    **主動提醒一次**，同意後才照 `references/publish-cleanup.md` 清，且**另存新檔、不要覆蓋原檔**。
 
 ## 模型筆記
 
@@ -120,7 +81,17 @@ description: 用官方 comfy-cli 操作本機 ComfyUI：套用範本或使用者
 | `models/minimax-music3.md` | `audio_minimax_music_3` | 檔案、欄位地址、風格描述要點（更高、更有力）、實測數據 |
 | `models/yue2.md`、`models/ace-step.md` | `audio_yue2_music_cover`、`audio_ace_step_1_5_*` | 保留旋律換曲風（cover）：適用範圍、檔案、欄位、中文被唱成粵語的對策、實測。**要求逐音照譜、照詞唱時先讀**（兩者能否照譜都未確定；YuE2 中文確定被唱成粵語） |
 
-實測出新模型的設定或數據時，新增一份 `models/<模型>.md` 並補進這張表，不要寫進本檔。平台專屬：`references/windows-arm.md`（Windows on ARM／RTX Spark）——Desktop ARM64 版、統一記憶體的 VRAM 判讀與啟動參數、智慧型應用程式控制。
+實測出新模型的設定或數據時，新增一份 `models/<模型>.md` 並補進這張表，不要寫進本檔。
+
+## 附屬檔（流程分支，新的分支放 `references/` 並補進此表）
+
+| 檔案（相對於本技能資料夾） | 什麼時候讀 |
+|---|---|
+| `references/background-launch.md` | 步驟 1 選由 agent 背景啟動；〈復原〉停止背景 ComfyUI |
+| `references/model-download.md` | 步驟 6 使用者同意下載缺少的模型後 |
+| `references/scripted-runs.md` | 步驟 7 長提示詞或批次改檔、步驟 8 comfy-cli 送不出、步驟 9 大量排隊或比較速度 |
+| `references/publish-cleanup.md` | 步驟 11 使用者同意發布前清除內嵌工作流程後 |
+| `references/windows-arm.md` | Windows on ARM／RTX Spark：Desktop ARM64 版、統一記憶體的 VRAM 判讀、智慧型應用程式控制 |
 
 ## 安全規則
 
@@ -139,9 +110,8 @@ description: 用官方 comfy-cli 操作本機 ComfyUI：套用範本或使用者
 
 `uv tool uninstall comfy-cli` 移除工具；Windows 上的設定與工作狀態檔在 `%LOCALAPPDATA%\comfy-cli\`，
 使用者同意後才刪。下載的模型、ComfyUI output 資料夾裡的產出，都由使用者確認後再刪。
-agent 在背景啟動的 ComfyUI：Windows `Stop-Process -Id $p.Id`，再確認 `Get-NetTCPConnection -LocalPort 8188 -State Listen` 已無結果；macOS / Linux `kill <PID>`，再確認 `lsof -nP -iTCP:8188 -sTCP:LISTEN` 已無結果。
-`$p.Id` 是 `.venv` 的啟動器，監聽的是它帶起的子行程，實測停啟動器會一起結束；仍在監聽時，
-先確認 `OwningProcess` 的 `ParentProcessId` 是 `$p.Id` 才停，不是就不要動（可能是 Desktop 的）。
+agent 在背景啟動的 ComfyUI：照 `references/background-launch.md`〈停止〉以記下的 PID 停止並確認 8188 已無監聽；
+**只停自己啟動的那一個**，監聽者的父行程不是記下的 PID 就不要動（可能是 Desktop 的）。
 
 ## 回報
 

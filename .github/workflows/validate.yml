@@ -24,4 +24,5 @@ jobs:
 
       - name: 驗證結構、命名、編碼與文件一致性
         shell: powershell
-        run: .\scripts\validate.ps1
+        # -Strict：警告也算失敗（SKILL.md 超過 120 行目標、檔尾缺換行、缺 python／node 等都會擋下）
+        run: .\scripts\validate.ps1 -Strict

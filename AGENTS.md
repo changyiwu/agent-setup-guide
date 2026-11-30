@@ -46,6 +46,7 @@ Claude Code / Codex / OpenCode / Antigravity 四個 agent，不用再維護四�
 - 2026-11-23：新增 #09 連接 Suno——官方遠端 MCP（`https://api.suno.com/mcp`、瀏覽器登入），Claude Code 實測註冊與 `account-usage`；生成、Codex／OpenCode／Antigravity 未實測
 - 2026-11-27：新增 #10 連接 ElevenLabs——官方遠端 MCP（`https://api.elevenlabs.io/v1/mcp`、OAuth）；11-28 加入 REST API 路線（API Key、`scripts/elevenlabs_api.py`），逐字時間碼優先用 API（guide v0.4）
 - 2026-11-30：`install.ps1 -Force` 改為先刪整個目標技能資料夾再複製（不留已刪除的附屬檔）；`validate.ps1` 改以 `git ls-files` 列檔並檢查 `skillName` 必填、合法、不重複
+- 2026-11-30：#05、#06、#07 的 `SKILL.md` 把只在特定情況才走的分支搬到 `references/`，三份都降到 120 行內（#07 150 → 120）；CI 改跑 `validate.ps1 -Strict`，之後超過 120 行目標就會被擋下
 
 ## 目標與路線圖
 
@@ -107,7 +108,7 @@ agent-setup-guide/
 │   ├── 04-firebase/SKILL.md
 │   ├── 05-draw/SKILL.md ＋ draw.py、references/（路線 C：Codex CLI 代為生圖）
 │   ├── 06-cloudflare/SKILL.md ＋ references/（D1、自動部署比較與路線 A、路線 B，隨技能安裝）、scripts/resource-name.mjs（資源名稱）
-│   ├── 07-comfyui/SKILL.md ＋ models/（各模型筆記）、references/（平台專屬，如 Windows on ARM），隨技能安裝
+│   ├── 07-comfyui/SKILL.md ＋ models/（各模型筆記）、references/（背景啟動、補模型、腳本與批次、發布前清除、Windows on ARM），隨技能安裝
 │   ├── 08-blender/SKILL.md ＋ scripts/、templates/、references/（官方 MCP＋背景 runner）
 │   ├── 09-suno/SKILL.md     Suno 官方遠端 MCP（api.suno.com/mcp）
 │   └── 10-elevenlabs/SKILL.md ＋ references/（REST API）、scripts/elevenlabs_api.py（ElevenLabs 官方遠端 MCP＋REST API）
@@ -210,7 +211,8 @@ agent-setup-guide/
   改寫 `agents.json` 的 `detectDir`/`skillsDir` 指向假目錄再跑），不要直接動真實技能目錄
 - **改動 repo 後跑 `scripts/validate.ps1`**（新增主題、改 `SKILL.md`、改 `agents.json` 都算）。
   CI 每次 push 與 PR 都會跑同一支，本機先跑可省一輪來回。腳本一切讀 `agents.json`，
-  不硬編碼任何主題名或 agent 名，**新增主題不必改它**；`-Strict` 會把警告也當失敗
+  不硬編碼任何主題名或 agent 名，**新增主題不必改它**；`-Strict` 會把警告也當失敗，**CI 跑的就是 `-Strict`**，本機也用它驗。
+  `SKILL.md` 超過 120 行時把只在特定情況才走的分支搬到 `references/`（見 `TEMPLATE.md`〈附屬檔〉），不要放任警告
 - **`scripts/*.ps1` 必須保留 UTF-8 BOM**（`validate.ps1` 會擋下沒 BOM 的）。它們宣告 `#Requires -Version 5.1`，
   好讓沒裝 PowerShell 7 的電腦也能直接跑；但 Windows PowerShell 5.1 讀「無 BOM 的 UTF-8」
   會當成 ANSI，檔內中文全部亂碼、解析階段就失敗。用編輯器另存時要確認 BOM 沒被拿掉
