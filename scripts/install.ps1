@@ -17,7 +17,8 @@
     要安裝的主題，可傳 slug（github）或帶編號的資料夾名（02-github）。省略＝全部。
 
 .PARAMETER Force
-    目標已存在時覆蓋。預設不覆蓋，只回報「已存在」。
+    目標已存在時覆蓋：先刪除整個目標技能資料夾再原樣複製，來源已刪除的附屬檔不會殘留。
+    預設不覆蓋，只回報「已存在」。
 
 .PARAMETER ListOnly
     只列出將要做什麼，不實際寫入。
@@ -135,6 +136,15 @@ foreach ($key in $agentKeys) {
     foreach ($topicDef in $topics) {
         $srcDir = Join-Path $RepoRoot $topicDef.skillDir
         $skillName = $topicDef.skillName
+
+        # skillName 空白或含路徑字元時 destDir 會變成技能目錄本身或其外，-Force 的整夾刪除會誤刪，先擋下
+        if (-not $skillName -or $skillName -notmatch '^[a-z0-9-]{1,64}$') {
+            $results.Add([pscustomobject]@{
+                Agent = $agentDef.displayName; Skill = "$skillName"
+                Status = '失敗'; Path = $skillsDir; Note = "agents.json 的 skillName 不合法：'$skillName'（$($topicDef.skillDir)）"
+            })
+            continue
+        }
         $destDir = Join-Path $skillsDir $skillName
 
         if (-not (Test-Path -LiteralPath $srcDir)) {
@@ -192,6 +202,10 @@ foreach ($key in $agentKeys) {
         }
 
         try {
+            # 覆蓋時先整夾刪除：只複製上去會讓來源已刪除或改名的附屬檔（models/、references/）留在副本裡
+            if ($exists) {
+                Remove-Item -LiteralPath $destDir -Recurse -Force
+            }
             New-Item -ItemType Directory -Path $destDir -Force | Out-Null
 
             # 全部原樣複製（含 SKILL.md），副本與原始檔逐位元組相同

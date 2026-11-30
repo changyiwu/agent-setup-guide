@@ -42,7 +42,10 @@ Claude Code / Codex / OpenCode / Antigravity 四個 agent，不用再維護四�
 - 2026-10-28：#07 實測保留旋律換曲風——YuE2 cover（官方內建）中文會被唱成粵語、旋律不逐音照譜，ACE-Step 1.5 參考音訊旋律跑掉；結論是生成模型做不到逐音照譜，新增 `models/yue2.md`、`models/ace-step.md`（guide v0.19）
 - 2026-10-29：#07 修正上一條結論——YuE2 前段照得不錯，當初的「旋律跑掉」可能只是後段錯位，能否逐音照譜改為**未確定**，ACE-Step 1.5 參考音訊 cover 也改為未確定；中文被唱成粵語仍確定（guide v0.20）
 
-- 2026-11-01：#06 參考上游 `agent-connect-lazy-pack` 加入資源名稱自動產生與可中斷續跑（guide v0.5）；上游無授權條款，文字與腳本皆重寫，名稱完全不用 Email（`cf-` 加隨機數字），以免帳號名稱進公開網址與 repo- 2026-11-23：新增 #09 連接 Suno——官方遠端 MCP（`https://api.suno.com/mcp`、瀏覽器登入），Claude Code 實測註冊與 `account-usage`；生成、Codex／OpenCode／Antigravity 未實測
+- 2026-11-01：#06 參考上游 `agent-connect-lazy-pack` 加入資源名稱自動產生與可中斷續跑（guide v0.5）；上游無授權條款，文字與腳本皆重寫，名稱完全不用 Email（`cf-` 加隨機數字），以免帳號名稱進公開網址與 repo
+- 2026-11-23：新增 #09 連接 Suno——官方遠端 MCP（`https://api.suno.com/mcp`、瀏覽器登入），Claude Code 實測註冊與 `account-usage`；生成、Codex／OpenCode／Antigravity 未實測
+- 2026-11-27：新增 #10 連接 ElevenLabs——官方遠端 MCP（`https://api.elevenlabs.io/v1/mcp`、OAuth）；11-28 加入 REST API 路線（API Key、`scripts/elevenlabs_api.py`），逐字時間碼優先用 API（guide v0.4）
+- 2026-11-30：`install.ps1 -Force` 改為先刪整個目標技能資料夾再複製（不留已刪除的附屬檔）；`validate.ps1` 改以 `git ls-files` 列檔並檢查 `skillName` 必填、合法、不重複
 
 ## 目標與路線圖
 
@@ -107,7 +110,7 @@ agent-setup-guide/
 │   ├── 07-comfyui/SKILL.md ＋ models/（各模型筆記）、references/（平台專屬，如 Windows on ARM），隨技能安裝
 │   ├── 08-blender/SKILL.md ＋ scripts/、templates/、references/（官方 MCP＋背景 runner）
 │   ├── 09-suno/SKILL.md     Suno 官方遠端 MCP（api.suno.com/mcp）
-│   └── 10-elevenlabs/SKILL.md  ElevenLabs 官方遠端 MCP（api.elevenlabs.io/v1/mcp）
+│   └── 10-elevenlabs/SKILL.md ＋ references/（REST API）、scripts/elevenlabs_api.py（ElevenLabs 官方遠端 MCP＋REST API）
 └── scripts/
     ├── install.ps1      讀 agents.json，裝到各 agent 的正確目錄
     └── validate.ps1     讀 agents.json，驗證結構、命名、編碼與三處清單一致（-Strict 連警告都當失敗）
@@ -180,6 +183,10 @@ agent-setup-guide/
 
 - **#09 Suno 會扣使用者的 Suno 點數**：每次生成、翻唱、延長、混搭、分軌、轉 MIDI 前都要說明次數與成本並取得同意；
   `max_mode` 只在使用者點名時開；下載回 `requires_credit` 先問。這些同意點必須留在 `SKILL.md` 本文。
+
+- **#10 ElevenLabs 會扣使用者的點數／字元額度**：MCP 與 REST API 兩條路線的生成、轉錄、強制對齊前，都要說明操作、模型、
+  份數／字數與計費方式並取得本次同意；驗收只用不扣點的查詢（`account_get_usage`、`elevenlabs_api.py check`）。
+  API Key 由使用者自己寫進本機設定檔，不得請使用者貼進對話。這些同意點必須留在 `SKILL.md` 本文。
 
 ## 三個檔案的職責（依「時效性」分家，不是依「詳細程度」）
 

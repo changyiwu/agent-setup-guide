@@ -11,6 +11,7 @@
 
     檢查項目：
       1. agents.json 可解析、每個 topic 都有合法的 skillName 且不重複
+         （第 9 節起的逐檔檢查以 git ls-files 列檔，不掃 .gitignore 排除的 output/ 等）
       2. topics 與 guides/、skills/ 雙向對齊（沒有孤兒檔、沒有缺檔、章號不重複）
       3. 三處清單同步（agents.json topics / README.md / INSTALL.md）
       4. SKILL.md 的 frontmatter：name == skillName、格式合法、description 不得提特定 agent
@@ -123,6 +124,20 @@ if ($Topics.Count -lt 1) {
     Add-Failure 'agents.json 的 topics 是空的'
 }
 
+# skillName 必填、格式合法、不可重複（重複的話安裝時會互相覆蓋）
+foreach ($topic in $Topics) {
+    $hasSkillName = ($topic.PSObject.Properties.Name -contains 'skillName') -and $topic.skillName
+    if (-not $hasSkillName) {
+        Add-Failure "topics 有一筆缺少 skillName（no=$($topic.no)、slug=$($topic.slug)）"
+    } elseif ($topic.skillName -notmatch '^[a-z0-9-]{1,64}$') {
+        Add-Failure "topic skillName 不合法（只能小寫英數與連字號、1-64 字元）：$($topic.skillName)"
+    }
+}
+$NamedTopics = @($Topics | Where-Object { ($_.PSObject.Properties.Name -contains 'skillName') -and $_.skillName })
+foreach ($group in ($NamedTopics | Group-Object skillName | Where-Object { $_.Count -gt 1 })) {
+    Add-Failure "skillName 重複：$($group.Name) -> $(($group.Group | ForEach-Object { $_.slug }) -join ', ')"
+}
+
 # ============================================================
 # 2. topics 與 guides/、skills/ 雙向對齊
 # ============================================================
@@ -211,7 +226,8 @@ if (Test-Path -LiteralPath $InstallPath) {
         if (-not $InstallText.Contains($topic.skillDir)) {
             Add-Failure "INSTALL.md 的清單缺少技能來源路徑：$($topic.skillDir)"
         }
-        $installName = $topic.skillName
+        $installName = if ($topic.PSObject.Properties.Name -contains 'skillName') { $topic.skillName } else { $null }
+        if (-not $installName) { continue }  # 缺 skillName 已在第 1 節回報
         if (-not $InstallText.Contains($installName)) {
             Add-Failure "INSTALL.md 的清單缺少安裝名：$installName"
         }
@@ -243,7 +259,7 @@ foreach ($topic in $Topics) {
         continue
     }
 
-    $expectedName = $topic.skillName
+    $expectedName = if ($topic.PSObject.Properties.Name -contains 'skillName') { $topic.skillName } else { $null }
     $nameMatch = [regex]::Match($frontmatter, '(?m)^\s*name\s*:\s*(?<name>.+?)\s*$')
     if (-not $nameMatch.Success) {
         Add-Failure "SKILL.md 的 frontmatter 沒有 name：$rel"
@@ -252,7 +268,7 @@ foreach ($topic in $Topics) {
         if ($actualName -notmatch '^[a-z0-9-]{1,64}$') {
             Add-Failure "SKILL.md 的 name 不合法（只能小寫英數與連字號、1-64 字元）：$rel -> $actualName"
         }
-        if ($actualName -ne $expectedName) {
+        if ($expectedName -and $actualName -ne $expectedName) {
             Add-Failure "SKILL.md 的 name 與 agents.json 不一致：$rel -> $actualName，應為 $expectedName"
         }
     }
@@ -327,21 +343,50 @@ if (Test-Path -LiteralPath $ScriptsDir) {
 # ============================================================
 $TextExtensions = @('.md', '.ps1', '.psd1', '.py', '.json', '.yml', '.yaml')
 $SpecialTextNames = @('.gitignore', '.gitattributes', 'LICENSE', '.platform-ok')
-$ExcludedDirs = @('.git', 'node_modules', '.venv', '__pycache__', 'comfyui')
+$ExcludedDirs = @('.git', 'node_modules', '.venv', '__pycache__', 'comfyui', 'output')
 
 $SelfRelative = Get-RelativePath $PSCommandPath
 
-$TextFiles = Get-ChildItem -LiteralPath $Root -Recurse -File | Where-Object {
-    $relPath = Get-RelativePath $_.FullName
-    $segments = @($relPath.Split('/'))
-    $inExcluded = $false
-    if ($segments.Count -gt 1) {
-        foreach ($segment in $segments[0..($segments.Count - 2)]) {
-            if ($ExcludedDirs -contains $segment) { $inExcluded = $true; break }
+# 優先用 git 列檔（已追蹤＋未追蹤但沒被 .gitignore 排除），本機與 CI 看到的範圍才一致；
+# 不會掃到 output/、comfyui/ 這類不進 git 的實驗產物。沒有 git 時退回走訪目錄＋排除清單。
+$CandidateFiles = $null
+$Git = Get-Command 'git' -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+if ($Git -and (Test-Path -LiteralPath (Join-Path $Root '.git'))) {
+    $previousEncoding = [Console]::OutputEncoding
+    $previousPreference = $ErrorActionPreference
+    try {
+        # 檔名含中文（guides/），要以 UTF-8 解讀 git 輸出；-z 避免 git 對非 ASCII 檔名加引號跳脫
+        [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+        $ErrorActionPreference = 'Continue'
+        $gitOutput = & $Git.Source -C $Root -c core.quotepath=false ls-files -z --cached --others --exclude-standard 2>$null
+        if ($LASTEXITCODE -eq 0) {
+            $CandidateFiles = @(
+                ($gitOutput -join '') -split "`0" | Where-Object { $_ } | Sort-Object -Unique | ForEach-Object {
+                    $full = Resolve-RepoPath $_
+                    # 已追蹤但在工作目錄刪掉的檔案也會被列出，略過
+                    if (Test-Path -LiteralPath $full -PathType Leaf) { Get-Item -LiteralPath $full -Force }
+                }
+            )
         }
+    } finally {
+        [Console]::OutputEncoding = $previousEncoding
+        $ErrorActionPreference = $previousPreference
     }
-    (-not $inExcluded) -and ($_.Extension -in $TextExtensions -or $_.Name -in $SpecialTextNames)
 }
+if ($null -eq $CandidateFiles) {
+    $CandidateFiles = @(Get-ChildItem -LiteralPath $Root -Recurse -File | Where-Object {
+        $segments = @((Get-RelativePath $_.FullName).Split('/'))
+        $inExcluded = $false
+        if ($segments.Count -gt 1) {
+            foreach ($segment in $segments[0..($segments.Count - 2)]) {
+                if ($ExcludedDirs -contains $segment) { $inExcluded = $true; break }
+            }
+        }
+        -not $inExcluded
+    })
+}
+
+$TextFiles = @($CandidateFiles | Where-Object { $_.Extension -in $TextExtensions -or $_.Name -in $SpecialTextNames })
 
 $SecretPattern = '(sk-[A-Za-z0-9_-]{20,}|AIza[0-9A-Za-z_-]{20,}|gh[pousr]_[A-Za-z0-9_]{20,}|github_pat_[A-Za-z0-9_]{20,}|-----BEGIN [A-Z ]+PRIVATE KEY-----)'
 
@@ -353,7 +398,8 @@ foreach ($file in $TextFiles) {
     if ($text.Contains([char]0xFFFD)) {
         Add-Failure "發現 Unicode 取代字元（檔案編碼可能不是 UTF-8）：$rel"
     }
-    if ($text -match '(?m)[\t ]+$') {
+    # (?m)$ 只在 \n 前成立，CRLF 檔的行尾是 \r，要一併容許才抓得到
+    if ($text -match '(?m)[\t ]+\r?$') {
         Add-Failure "發現行尾空白：$rel"
     }
     if ($text -match '(\r?\n){2,}$') {
