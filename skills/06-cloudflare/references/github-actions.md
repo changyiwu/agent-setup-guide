@@ -1,7 +1,7 @@
 # 自動部署路線 B：GitHub Actions
 
 本檔隨 `setup-cloudflare` 安裝，由 `SKILL.md` 步驟 10 指向。**使用者選了路線 B，或要從 B 換回 A 時才讀。**
-兩條路線的取捨表在 `SKILL.md`；踩坑背景見 `guides/06-連接-Cloudflare.md` 步驟九。
+兩條路線的取捨表在 `references/auto-deploy.md`；踩坑背景見 `guides/06-連接-Cloudflare.md` 步驟九。
 
 **與路線 A 不可並存**——同時接會讓每次 push 觸發兩次部署、互相覆蓋。
 
@@ -26,5 +26,5 @@
 ## 從 B 換回 A
 
 順序反了會有一段空窗期，Cloudflare 站更新不了：
-先接好 A（`SKILL.md` 步驟 10 路線 A）→ 確認自動部署成功一次 → 刪掉 workflow 檔 → 最後才刪 token 與 secret。
+先接好 A（`references/auto-deploy.md`〈路線 A〉）→ 確認自動部署成功一次 → 刪掉 workflow 檔 → 最後才刪 token 與 secret。
 token 與 secret 由使用者自己在後台與 GitHub 刪除。

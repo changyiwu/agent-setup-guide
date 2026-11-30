@@ -105,8 +105,8 @@ agent-setup-guide/
 │   ├── 02-github/SKILL.md
 │   ├── 03-obsidian/SKILL.md
 │   ├── 04-firebase/SKILL.md
-│   ├── 05-draw/SKILL.md ＋ draw.py
-│   ├── 06-cloudflare/SKILL.md ＋ references/（D1、自動部署路線 B，隨技能安裝）、scripts/resource-name.mjs（資源名稱）
+│   ├── 05-draw/SKILL.md ＋ draw.py、references/（路線 C：Codex CLI 代為生圖）
+│   ├── 06-cloudflare/SKILL.md ＋ references/（D1、自動部署比較與路線 A、路線 B，隨技能安裝）、scripts/resource-name.mjs（資源名稱）
 │   ├── 07-comfyui/SKILL.md ＋ models/（各模型筆記）、references/（平台專屬，如 Windows on ARM），隨技能安裝
 │   ├── 08-blender/SKILL.md ＋ scripts/、templates/、references/（官方 MCP＋背景 runner）
 │   ├── 09-suno/SKILL.md     Suno 官方遠端 MCP（api.suno.com/mcp）

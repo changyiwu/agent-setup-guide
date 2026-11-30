@@ -64,28 +64,11 @@ MCP 讓 agent 在對話中查帳號、文件與資源清單，沒有部署工具
    快取標頭都正確後再上線。
 9. **（選用）首次部署**：**會公開到網路上**，先確認帳號已有子網域（步驟 4）、目標帳號、Worker 名稱、待發布內容與測試結果，並取得使用者對本次發布的明確授權。
    先 `npm run build`；已授權時由 agent 執行 `npx wrangler deploy`，成功後核對部署版本與網站。使用者若想自行操作，提供同一指令。
-10. **（選用）接自動部署**：**先問使用者要哪一條路線**，兩條都可行、取捨不同。
-    **兩條不可並存**——同時接會讓每次 push 觸發兩次部署、互相覆蓋。
-
-    | | A. 後台 Connect（預設） | B. GitHub Actions |
-    |---|---|---|
-    | 使用者要做的 | 在後台授權 GitHub App（每個新站都要點一次） | 貼一次 `CLOUDFLARE_API_TOKEN` secret |
-    | agent 能代做的 | 連結授權由使用者；其後可代 push 並查核 | 除了貼 secret 以外全部 |
-    | 設定放哪 | 後台，改動都要進去點 | repo 裡的 yml，進版控、可 review |
-    | 能否部署前擋測試 | 能，建置指令先跑測試 | **能**（測試沒過就不上線） |
-    | 長期憑證 | 無 | 有一顆 API Token |
-
-    **沒有密碼管理器的人建議選 A**：B 的 token 只會完整顯示一次，沒存下來的話，
-    下一個 repo 要再用就得重產一顆。（但已經設好的 B 不必為此拆掉——token 存在
-    GitHub 的加密 secret store 裡，使用者不需要再看到它，只有「要用到第二個 repo」
-    才會需要重產。）
-
-    **路線 A：後台 Connect**
-    🖐️ 使用者在後台 → 該 Worker → Settings → Build → Connect 連結 Git repo，
-    build 指令填建置指令、deploy 指令用預設值、production branch 選主要分支。
-    連接成功後，push 到 production branch 會觸發 Cloudflare 建置與部署。發布時由 agent 在使用者授權後 push，核對建置結果與正式網址；同一批變更不要再執行本機 `wrangler deploy`。
-
-    **路線 B：GitHub Actions**——選了才讀 `references/github-actions.md`，照它的步驟做。
+10. **（選用）接自動部署**：**先問使用者要哪一條路線**——A. 後台 Connect（預設）或 B. GitHub Actions；
+    **兩條不可並存**（每次 push 會觸發兩次部署、互相覆蓋）。問之前先讀 `references/auto-deploy.md`，把比較表給使用者看。
+    **路線 A**：🖐️ 使用者在後台連結 Git repo（設定值見同檔）；之後由 agent 在使用者授權本次發布後 push 並核對建置結果，
+    同一批變更不要再執行本機 `wrangler deploy`。
+    **路線 B**：選了才讀 `references/github-actions.md`，照它的步驟做。
     🖐️ API Token 由使用者自己在後台建立，`gh secret set CLOUDFLARE_API_TOKEN` 也由**使用者自己**執行並貼上；
     agent 不得代跑、不得要求把 token 貼進對話。**從 B 換回 A** 的順序也在同一份檔。
 11. **（選用）加上 D1 資料庫與 API**：預設是純靜態站，**只在使用者要求存資料時才做，不主動提議**。
@@ -95,13 +78,12 @@ MCP 讓 agent 在對話中查帳號、文件與資源清單，沒有部署工具
 
 ## 附屬檔
 
-| 檔案 | 什麼時候讀 |
+| 檔案（相對於本技能資料夾） | 什麼時候讀 |
 |---|---|
+| `references/auto-deploy.md` | 步驟 10 問使用者選路線前（比較表），以及走路線 A 時 |
 | `references/github-actions.md` | 使用者在步驟 10 選了路線 B，或要從 B 換回 A |
 | `references/d1.md` | 使用者要求存資料（步驟 11），或 D1 出錯要還原、不要資料庫了 |
 | `scripts/resource-name.mjs` | 步驟 3.5 執行，不用先讀 |
-
-路徑相對於本技能資料夾。
 
 ## 安全規則
 

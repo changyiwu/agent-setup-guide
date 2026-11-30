@@ -13,7 +13,7 @@
       1. agents.json 可解析、每個 topic 都有合法的 skillName 且不重複
          （第 9 節起的逐檔檢查以 git ls-files 列檔，不掃 .gitignore 排除的 output/ 等）
       2. topics 與 guides/、skills/ 雙向對齊（沒有孤兒檔、沒有缺檔、章號不重複）
-      3. 三處清單同步（agents.json topics / README.md / INSTALL.md）
+      3. 三處清單同步（agents.json topics / README.md / INSTALL.md；INSTALL.md 逐列比對來源路徑與安裝名）
       4. SKILL.md 的 frontmatter：name == skillName、格式合法、description 不得提特定 agent
       5. SKILL.md 行數（目標 120／上限 150，見 TEMPLATE.md）
       6. 附屬檔規則：不可命名 SKILL.md、不可有 frontmatter
@@ -22,7 +22,7 @@
       9. 文字衛生：Unicode 取代字元、行尾空白、檔尾多餘空行
      10. 疑似金鑰／token 外洩
      11. Markdown 相對連結有效、json 範例區塊可解析
-     12. PowerShell 語法可解析、Python 可解析且 --help 正常
+     12. PowerShell 語法可解析、Python 可解析且 --help 正常、JavaScript（.js／.mjs／.cjs）node --check 通過
      13. install.ps1 -Agent all -ListOnly 冒煙測試
 
 .PARAMETER Strict
@@ -220,16 +220,20 @@ if (Test-Path -LiteralPath $ReadmePath) {
 }
 
 if (Test-Path -LiteralPath $InstallPath) {
-    $InstallText = Get-Content -LiteralPath $InstallPath -Raw -Encoding UTF8
+    # 逐列比對：來源路徑與安裝名必須寫在清單表格的同一列（各自用反引號包住），
+    # 只比對全文是否出現會讓 draw、comfyui 這類常見字在任何地方出現都算通過
+    $InstallRows = @(Get-Content -LiteralPath $InstallPath -Encoding UTF8 | Where-Object { $_.TrimStart().StartsWith('|') })
     foreach ($topic in $Topics) {
         if (-not $topic.skillDir) { continue }
-        if (-not $InstallText.Contains($topic.skillDir)) {
-            Add-Failure "INSTALL.md 的清單缺少技能來源路徑：$($topic.skillDir)"
+        $rows = @($InstallRows | Where-Object { $_.Contains("``$($topic.skillDir)``") })
+        if ($rows.Count -eq 0) {
+            Add-Failure "INSTALL.md 的清單表格缺少技能來源路徑：$($topic.skillDir)"
+            continue
         }
         $installName = if ($topic.PSObject.Properties.Name -contains 'skillName') { $topic.skillName } else { $null }
         if (-not $installName) { continue }  # 缺 skillName 已在第 1 節回報
-        if (-not $InstallText.Contains($installName)) {
-            Add-Failure "INSTALL.md 的清單缺少安裝名：$installName"
+        if (-not @($rows | Where-Object { $_.Contains("``$installName``") }).Count) {
+            Add-Failure "INSTALL.md 清單表格中 $($topic.skillDir) 那一列的安裝名不是 $installName"
         }
     }
 }
@@ -341,7 +345,7 @@ if (Test-Path -LiteralPath $ScriptsDir) {
 # ============================================================
 # 9-11. 逐檔檢查：文字衛生、敏感資料、連結、JSON 範例
 # ============================================================
-$TextExtensions = @('.md', '.ps1', '.psd1', '.py', '.json', '.yml', '.yaml')
+$TextExtensions = @('.md', '.ps1', '.psd1', '.py', '.json', '.yml', '.yaml', '.js', '.mjs', '.cjs')
 $SpecialTextNames = @('.gitignore', '.gitattributes', 'LICENSE', '.platform-ok')
 $ExcludedDirs = @('.git', 'node_modules', '.venv', '__pycache__', 'comfyui', 'output')
 
@@ -484,6 +488,30 @@ if ($PythonFiles.Count -gt 0) {
             if ($LASTEXITCODE -ne 0) {
                 Add-Failure "Python 腳本 --help 失敗：$pyRel"
             }
+        }
+    }
+}
+
+$JsFiles = @($TextFiles | Where-Object { $_.Extension -in @('.js', '.mjs', '.cjs') })
+if ($JsFiles.Count -gt 0) {
+    $Node = Get-Command 'node' -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+    if (-not $Node) {
+        Add-Warning '這台電腦找不到 node，略過 JavaScript 語法檢查（CI 上會執行）'
+    } else {
+        # 5.1 在 Stop 模式下會把 node 寫到 stderr 的訊息當成例外，暫時改 Continue 才拿得到 exit code
+        $previous = $ErrorActionPreference
+        $ErrorActionPreference = 'Continue'
+        try {
+            foreach ($js in $JsFiles) {
+                # --check 只解析不執行，不會跑到腳本本身的副作用
+                $nodeOutput = & $Node.Source --check $js.FullName 2>&1
+                if ($LASTEXITCODE -ne 0) {
+                    $firstError = @($nodeOutput | ForEach-Object { "$_" } | Where-Object { $_ -match 'Error' }) | Select-Object -First 1
+                    Add-Failure "JavaScript 語法錯誤：$(Get-RelativePath $js.FullName) -> $firstError"
+                }
+            }
+        } finally {
+            $ErrorActionPreference = $previous
         }
     }
 }

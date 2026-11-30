@@ -30,26 +30,20 @@ description: 生圖技能。當使用者要求「畫一張」、「生一張圖�
 4. 圖片複製到專案的 `output/` 或使用者指定位置，並回報新路徑
    —— **不要只留在暫存目錄**。
 
+## 附屬檔
+
+| 情況 | 讀這個檔（相對於本技能資料夾） |
+|---|---|
+| 走路線 C（Codex CLI 代為生圖） | `references/codex-cli.md`：找 `codex.exe`、確認登入、`exec` 指令與逾時 |
+
 ## 路線 C 流程（Codex CLI 代為生圖）
 
-1. **找 `codex.exe`**（依序，找到即停；版本資料夾會隨更新改名，不可寫死）：
-   - Windows Codex App 實際使用的：`~/.codex/config.toml` 裡的 `CODEX_CLI_PATH`（`%LOCALAPPDATA%\OpenAI\Codex\bin\<雜湊>\codex.exe`）
-   - Windows Codex App 安裝目錄：`Join-Path (Get-AppxPackage OpenAI.Codex).InstallLocation 'app\resources\codex.exe'`
-   - App 附帶的舊副本：`~/.codex/.sandbox-bin/codex.exe`（版本可能落後）
-   - 獨立安裝的 CLI：`Get-Command codex`（macOS／Linux：`which codex`）
-2. **確認可用**：`& $cx login status` 要顯示 `Logged in using ChatGPT`；
-   `& $cx features list` 裡 `image_generation` 要是 `true`。任一不符就回報現況，改問是否走路線 B。
-3. **執行**（在輸出資料夾跑，預設是專案的 `output/`，要求它把圖複製進來並回報路徑）：
+**先讀 `references/codex-cli.md` 再動手**，照它找 `codex.exe` 並執行。不論附屬檔讀到哪裡，以下三點一律遵守：
 
-   ```powershell
-   & $cx exec --skip-git-repo-check --cd "<輸出資料夾>" --sandbox workspace-write "用內建生圖工具生成一張圖：<完整提示詞>。生成後把圖片複製到目前工作資料夾，檔名 <名稱>.png，最後只回報檔案的絕對路徑。"
-   ```
-
-   一張約 1 分鐘，逾時至少給 5 分鐘；原圖同時留在 `~/.codex/generated_images/<工作識別碼>/`。
-   不要加 `--dangerously-bypass-approvals-and-sandbox`，`workspace-write` 已足夠複製檔案。
-   回報「沒有可用的內建生圖工具」或只找到要核准的 `canva_generate_image` 時，就是這台的 `exec` 沒有內建生圖
-   （2026-10-27 Codex 0.164.0-alpha、App 26.1021 實測如此）：**不要改用 Canva、不要加核准繞過**，改問是否走路線 B。
-4. **親自開圖檢查**後才回報，不要只信 Codex 的文字回報。
+1. 未顯示 `Logged in using ChatGPT`、或 `image_generation` 不是 `true` 時，回報現況並改問是否走路線 B。
+2. 只用 `--sandbox workspace-write`，**不加** `--dangerously-bypass-approvals-and-sandbox`；
+   只找到要核准的 `canva_generate_image` 時**不要改用 Canva、不要加核准繞過**，改問是否走路線 B。
+3. **親自開圖檢查**後才回報，不要只信 Codex 的文字回報。
 
 ## 路線 B 流程
 
@@ -70,9 +64,8 @@ uv run --with openai python "<本 Skill 目錄>/draw.py" "<完整提示詞>" --n
 
 沒有 uv 時先 `pip install openai`（macOS/Linux 加 `--break-system-packages`），改用 `python` 直接執行。
 
-各 agent 的安裝位置（名稱都是 `draw`）：`~/.claude/skills/draw/`、
-`~/.agents/skills/draw/`、`~/.config/opencode/skills/draw/`、
-`~/.gemini/config/skills/draw/`。
+各 agent 的安裝位置（名稱都是 `draw`）：`~/.claude/skills/draw/`、`~/.agents/skills/draw/`、
+`~/.config/opencode/skills/draw/`、`~/.gemini/config/skills/draw/`。
 
 ### 參數
 
