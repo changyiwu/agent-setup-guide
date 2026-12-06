@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-30",
+  "updated": "2026-12-06",
   "description": "四個 AI Agent 的懶人包差異表。這是整個 repo 唯一記錄 agent 差異的地方，其餘文件一律通用。",
 
   "skillDiscovery": {
@@ -153,6 +153,15 @@
       "guide": "guides/10-連接-ElevenLabs.md",
       "skillDir": "skills/10-elevenlabs",
       "status": "實測中（Antigravity 2.0 MCP OAuth 與 API 唯讀／逐字時間碼已實測；其餘三家待實測）。逐字時間碼優先用 API。"
+    },
+    {
+      "no": "11",
+      "slug": "flow",
+      "skillName": "setup-flow",
+      "title": "連接 Google Flow",
+      "guide": "guides/11-連接-Google-Flow.md",
+      "skillDir": "skills/11-flow",
+      "status": "實測中（Claude Code 端以 chrome-devtools-mcp 1.15.0 實測連線、上傳與掛素材；生成下載與其餘三家待實測）。"
     }
   ],
 

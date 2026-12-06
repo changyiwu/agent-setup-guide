@@ -58,10 +58,11 @@ powershell -ExecutionPolicy Bypass -File "scripts/install.ps1" -Agent claude -To
 | 08 | 連接 Blender 做 3D 建模 | [教學](guides/08-連接-Blender.md) | `skills/08-blender` |
 | 09 | 連接 Suno | [教學](guides/09-連接-Suno.md) | `skills/09-suno`（歌詞時間碼優先用官方 MCP） |
 | 10 | 連接 ElevenLabs | [教學](guides/10-連接-ElevenLabs.md) | `skills/10-elevenlabs`（含 `elevenlabs_api.py`，逐字時間碼優先用 API） |
+| 11 | 連接 Google Flow | [教學](guides/11-連接-Google-Flow.md) | `skills/11-flow`（官方 chrome-devtools MCP 操作 Flow） |
 
 > 六個原始主題全部搬移完成，2026-08-18 新增 #06 Cloudflare、2026-09-10 新增 #07 ComfyUI、
 > 2026-09-21 新增 #08 Blender，2026-09-22 升級為 Blender Lab 官方 MCP＋背景 runner 雙軌，2026-11-23 新增 #09 Suno。
-> 2026-11-27 新增 #10 ElevenLabs（2026-11-28 補入 API Key 路線與逐字時間碼腳本），目前有 11 份教學與 11 份技能。
+> 2026-11-27 新增 #10 ElevenLabs（2026-11-28 補入 API Key 路線與逐字時間碼腳本），2026-12-06 新增 #11 Google Flow，目前有 12 份教學與 12 份技能。
 
 ---
 
@@ -97,7 +98,7 @@ agent-setup-guide/
 
 技能名稱四個 agent 相同：`setup-github`、`setup-obsidian`、
 `setup-firebase`、`draw`、`setup-env`、`setup-gemini-notebook`、`setup-cloudflare`、
-`comfyui`、`blender`、`setup-suno`、`setup-elevenlabs`。
+`comfyui`、`blender`、`setup-suno`、`setup-elevenlabs`、`setup-flow`。
 
 > **重點是「四家同名」，不是「有沒有前綴」。** OpenCode 會同時掃描 `~/.claude/skills`
 > 與 `~/.agents/skills`，所以用**各自**的前綴（`claude-github`／`codex-github`／
@@ -113,9 +114,9 @@ agent-setup-guide/
 
 ## 目前狀態：已安裝（2026-08-02）
 
-最初六個主題（#00–#05）全部搬移完成，並已切換到四個 agent 的全域目錄；之後陸續新增至 11 個主題（#00–#10）。
+最初六個主題（#00–#05）全部搬移完成，並已切換到四個 agent 的全域目錄；之後陸續新增至 12 個主題（#00–#11）。
 **#06 Cloudflare 於 2026-08-18、#07 ComfyUI 於 2026-09-10、#08 Blender 於 2026-09-21、#09 Suno 於 2026-11-23、
-#10 ElevenLabs 於 2026-11-27 新增。全域技能目錄不在雲端硬碟裡，
+#10 ElevenLabs 於 2026-11-27、#11 Google Flow 於 2026-12-06 新增。全域技能目錄不在雲端硬碟裡，
 每台電腦都要各自跑一次安裝或同步技能**（見下方重新安裝指令）。
 舊 repo 留下的 24 個各自前綴技能（`claude-*`／`codex-*`／`opencode-*`／`antigravity-*`）已清除。
 

@@ -47,6 +47,7 @@ Claude Code / Codex / OpenCode / Antigravity 四個 agent，不用再維護四�
 - 2026-11-27：新增 #10 連接 ElevenLabs——官方遠端 MCP（`https://api.elevenlabs.io/v1/mcp`、OAuth）；11-28 加入 REST API 路線（API Key、`scripts/elevenlabs_api.py`），逐字時間碼優先用 API（guide v0.4）
 - 2026-11-30：`install.ps1 -Force` 改為先刪整個目標技能資料夾再複製（不留已刪除的附屬檔）；`validate.ps1` 改以 `git ls-files` 列檔並檢查 `skillName` 必填、合法、不重複
 - 2026-11-30：#05、#06、#07 的 `SKILL.md` 把只在特定情況才走的分支搬到 `references/`，三份都降到 120 行內（#07 150 → 120）；CI 改跑 `validate.ps1 -Strict`，之後超過 120 行目標就會被擋下
+- 2026-12-06：新增 #11 連接 Google Flow——Flow 沒有公開 API，改用官方 `chrome-devtools-mcp@1.15.0 --autoConnect` 操作使用者的 Chrome；本機實測連線、上傳（`upload_file` 對「上傳」選單項目、只准系統暫存資料夾、同專案第一次跳使用權確認）、用檔名掛素材都沒觸發異常活動；生成下載與 Codex／OpenCode／Antigravity 待實測。做法參考 mathruffian-dot/shanshiba-workflow-flow，由 media-video-specs 的影片流程拆出連接部分
 
 ## 目標與路線圖
 
@@ -99,7 +100,8 @@ agent-setup-guide/
 │   ├── 07-連接-ComfyUI.md
 │   ├── 08-連接-Blender.md
 │   ├── 09-連接-Suno.md
-│   └── 10-連接-ElevenLabs.md
+│   ├── 10-連接-ElevenLabs.md
+│   └── 11-連接-Google-Flow.md
 ├── skills/              agent 執行的精簡步驟，一主題一份
 │   ├── 00-env-setup/SKILL.md
 │   ├── 01-gemini-notebook/SKILL.md
@@ -111,7 +113,8 @@ agent-setup-guide/
 │   ├── 07-comfyui/SKILL.md ＋ models/（各模型筆記）、references/（背景啟動、補模型、腳本與批次、發布前清除、Windows on ARM），隨技能安裝
 │   ├── 08-blender/SKILL.md ＋ scripts/、templates/、references/（官方 MCP＋背景 runner）
 │   ├── 09-suno/SKILL.md     Suno 官方遠端 MCP（api.suno.com/mcp）
-│   └── 10-elevenlabs/SKILL.md ＋ references/（REST API）、scripts/elevenlabs_api.py（ElevenLabs 官方遠端 MCP＋REST API）
+│   ├── 10-elevenlabs/SKILL.md ＋ references/（REST API）、scripts/elevenlabs_api.py（ElevenLabs 官方遠端 MCP＋REST API）
+│   └── 11-flow/SKILL.md     Google Flow（官方 chrome-devtools-mcp 本機 stdio）
 └── scripts/
     ├── install.ps1      讀 agents.json，裝到各 agent 的正確目錄
     └── validate.ps1     讀 agents.json，驗證結構、命名、編碼與三處清單一致（-Strict 連警告都當失敗）
@@ -226,6 +229,9 @@ agent-setup-guide/
 - **判斷 OpenCode 有沒有載到技能，看 `opencode run --format json` 的 tool 事件，不要以模型的回覆為準**——
   預設模型可能是本機小模型，實測會照叫 Skill 工具但回覆完全偏題。`opencode debug skill` 列出掃到的技能與來源路徑
   （同名多路只留一份），`opencode debug agent build` 看實際生效的權限（沒有 `permission` 區塊時走內建的 `"*": allow`）
+- **新裝工具後，已開著的終端機與 agent 要重開**；agent 內可先用
+  `$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')` 臨時刷新
+- **在 Claude 桌面版（MSIX）裡不要 `npm install -g`**：寫入會被導向桌面版自己的 AppData 副本，其他 agent 看不到；改用 `npx` 或完整路徑（例：`C:\Program Files\nodejs\npx.cmd`）
 - **repo 在雲端硬碟，`.git` 本身也跨機同步**：`.git/FETCH_HEAD` 的時間戳可能是別台留下的，
   開工時不可依它跳過 `git fetch`，一律實跑
 - **產出一律放 `output/`**：本專案產生的檔案或資料夾（成品、匯出、報表、生成圖、渲染等）預設放專案根目錄的 `output/`，不另開 `outputs/`、`exports/`、`generated/`、`out/` 之類的資料夾，方便找；`output/` 不進 git。部署工具指定的建置目錄（`dist/`、`build/`）不在此限
