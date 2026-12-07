@@ -1,7 +1,7 @@
 # 路線 C：呼叫 Codex CLI 代為生圖
 
-> `SKILL.md`〈先選路線〉決定走路線 C 後才讀本檔。適用於本身沒有內建生圖的 agent（Claude Code、OpenCode），
-> 且這台電腦裝了 Codex、以 ChatGPT 帳號登入：扣的是 ChatGPT 訂閱額度，不需要 API Key。
+> `SKILL.md`〈先選路線〉決定走路線 C 後才讀本檔。路線 C 是第一順位，四個 agent 都先走這條（包含 Codex 本身），
+> 條件是這台電腦裝了 Codex、以 ChatGPT 帳號登入：扣的是 ChatGPT 訂閱額度，不需要 API Key。
 
 1. **找 `codex.exe`**（依序，找到即停；版本資料夾會隨更新改名，不可寫死）：
    - Windows Codex App 實際使用的：`~/.codex/config.toml` 裡的 `CODEX_CLI_PATH`（`%LOCALAPPDATA%\OpenAI\Codex\bin\<雜湊>\codex.exe`）

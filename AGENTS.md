@@ -48,6 +48,7 @@ Claude Code / Codex / OpenCode / Antigravity 四個 agent，不用再維護四�
 - 2026-11-30：`install.ps1 -Force` 改為先刪整個目標技能資料夾再複製（不留已刪除的附屬檔）；`validate.ps1` 改以 `git ls-files` 列檔並檢查 `skillName` 必填、合法、不重複
 - 2026-11-30：#05、#06、#07 的 `SKILL.md` 把只在特定情況才走的分支搬到 `references/`，三份都降到 120 行內（#07 150 → 120）；CI 改跑 `validate.ps1 -Strict`，之後超過 120 行目標就會被擋下
 - 2026-12-06：新增 #11 連接 Google Flow——Flow 沒有公開 API，改用官方 `chrome-devtools-mcp@1.15.0 --autoConnect` 操作使用者的 Chrome；本機實測連線、上傳（`upload_file` 對「上傳」選單項目、只准系統暫存資料夾、同專案第一次跳使用權確認）、用檔名掛素材都沒觸發異常活動；生成下載與 Codex／OpenCode／Antigravity 待實測。做法參考 mathruffian-dot/shanshiba-workflow-flow，由 media-video-specs 的影片流程拆出連接部分
+- 2026-12-07：#05 生圖路線順序改為 C（Codex CLI）→ B（OpenAI API）→ A（內建），四個 agent 一律適用，前一順位不可用時詢問才切換（guide v1.3）
 
 ## 目標與路線圖
 

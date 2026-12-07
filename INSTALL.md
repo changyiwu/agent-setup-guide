@@ -37,7 +37,7 @@
 | 02 | `skills/02-github` | `setup-github` | Git、GitHub CLI 與登入 | 無 |
 | 03 | `skills/03-obsidian` | `setup-obsidian` | Obsidian vault 連接 | Node.js、vault |
 | 04 | `skills/04-firebase` | `setup-firebase` | Firebase / Firestore MCP | Node.js、Google 帳號 |
-| 05 | `skills/05-draw` | `draw` | 生圖（內建或 gpt-image-2），含 `draw.py` | uv |
+| 05 | `skills/05-draw` | `draw` | 生圖（依序 Codex CLI → gpt-image-2 API → 內建），含 `draw.py` | uv |
 | 06 | `skills/06-cloudflare` | `setup-cloudflare` | Wrangler 登入、部署靜態網站到 Workers，可選加 D1 資料庫與 API | Node.js 20+、Cloudflare 帳號 |
 | 07 | `skills/07-comfyui` | `comfyui` | 用 comfy-cli 操作本機 ComfyUI：改參數、送出、取回生成結果 | uv、已安裝的 ComfyUI、NVIDIA 顯卡 8GB 以上 |
 | 08 | `skills/08-blender` | `blender` | 用 Blender Lab 官方 MCP 即時建模，並以 bpy runner 批次重現 | uv、已安裝的 Blender 5.1 以上 |

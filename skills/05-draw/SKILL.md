@@ -1,6 +1,6 @@
 ---
 name: draw
-description: 生圖技能。當使用者要求「畫一張」、「生一張圖」、「做一張圖」、「產生圖片」、「畫個封面」、「畫插圖」、「畫示意圖」、「畫分鏡」，或要「改這張圖」、「把背景換成 XX」等任何需要 AI 生成或修改圖像的情境時，請一定要使用此技能。優先使用 agent 內建生圖工具；沒有內建能力但本機有已登入、具內建生圖的 agent 命令列程式時，交由它代為生圖；都沒有時，執行本 Skill 同目錄的 draw.py 以 gpt-image-2 生圖，預設 quality low，存到當前專案的 output/。
+description: 生圖技能。當使用者要求「畫一張」、「生一張圖」、「做一張圖」、「產生圖片」、「畫個封面」、「畫插圖」、「畫示意圖」、「畫分鏡」，或要「改這張圖」、「把背景換成 XX」等任何需要 AI 生成或修改圖像的情境時，請一定要使用此技能。優先交由本機已登入、具內建生圖的 agent 命令列程式代為生圖；不可用時執行本 Skill 同目錄的 draw.py 以 gpt-image-2 生圖（預設 quality low）；都不可用才用 agent 內建生圖工具。圖片存到當前專案的 output/。
 ---
 
 # 生圖
@@ -9,26 +9,17 @@ description: 生圖技能。當使用者要求「畫一張」、「生一張圖�
 
 ## 先選路線
 
-1. **路線 A：agent 內建生圖** —— 先確認目前介面**確實存在**可呼叫的內建生圖工具
-   （Codex 有 `imagegen`；Antigravity 2.0 桌面 App 視版本而定，要當場確認）。
-   存在就走這條，不需要 API Key。
-   **找不到就不要假裝有這個能力** —— 回報現況並詢問是否改走路線 B。
-   也不要因為目錄裡有腳本就自動改走 API。
-2. **路線 C：呼叫 Codex CLI 代為生圖** —— 本身沒有內建生圖的 agent（Claude Code、OpenCode），
-   若這台電腦裝了 Codex 且以 ChatGPT 帳號登入，優先走這條：扣的是 ChatGPT 訂閱額度，不需要 API Key。
-3. **路線 B：OpenAI API + 同目錄的 `draw.py`** —— 沒有內建生圖、也沒有可用的 Codex CLI 時才走；
-   其他 agent 在使用者明確指定「用 OpenAI API 生圖」時才走。
+依下列順序，**前一順位可用就走前一順位**（四個 agent 都一樣，包含 Codex 本身）：
+
+1. **路線 C：呼叫 Codex CLI 代為生圖** —— 這台電腦裝了 Codex 且以 ChatGPT 帳號登入、`image_generation` 為 `true` 時走這條：
+   扣的是 ChatGPT 訂閱額度，不需要 API Key。
+2. **路線 B：OpenAI API + 同目錄的 `draw.py`** —— 路線 C 不可用，且已設定 `OPENAI_API_KEY` 時走這條。
+3. **路線 A：agent 內建生圖** —— 上面兩條都不可用時才走。先確認介面**確實存在**內建生圖工具（Codex 有 `imagegen`；
+   Antigravity 2.0 桌面 App 視版本而定，要當場確認），**找不到就不要假裝有這個能力** —— 回報現況。
+
+前一順位不可用時，**回報原因並詢問是否改走下一順位**，不要自動切換（路線 B 會產生 API 費用）；使用者指定路線就照指定。
 
 > ⚠️ 訂閱額度與 OpenAI API Platform 是**分開的兩套帳**。能用內建工具不代表 API 已開通。
-
-## 路線 A 流程
-
-1. 先確認：用途、尺寸比例、主題、畫面內容、風格、色彩、文字、限制、輸出位置。
-2. 用自然語言請內建工具產圖。
-3. **回報完整絕對路徑**。圖片預設存在 agent 的暫存目錄
-   （Codex：`~/.codex/generated_images/<工作識別碼>/`）。
-4. 圖片複製到專案的 `output/` 或使用者指定位置，並回報新路徑
-   —— **不要只留在暫存目錄**。
 
 ## 附屬檔
 
@@ -40,9 +31,9 @@ description: 生圖技能。當使用者要求「畫一張」、「生一張圖�
 
 **先讀 `references/codex-cli.md` 再動手**，照它找 `codex.exe` 並執行。不論附屬檔讀到哪裡，以下三點一律遵守：
 
-1. 未顯示 `Logged in using ChatGPT`、或 `image_generation` 不是 `true` 時，回報現況並改問是否走路線 B。
+1. 未顯示 `Logged in using ChatGPT`、或 `image_generation` 不是 `true` 時，回報現況並改問是否走路線 B（下一順位）。
 2. 只用 `--sandbox workspace-write`，**不加** `--dangerously-bypass-approvals-and-sandbox`；
-   只找到要核准的 `canva_generate_image` 時**不要改用 Canva、不要加核准繞過**，改問是否走路線 B。
+   只找到要核准的 `canva_generate_image` 時**不要改用 Canva、不要加核准繞過**，改問是否走路線 B（下一順位）。
 3. **親自開圖檢查**後才回報，不要只信 Codex 的文字回報。
 
 ## 路線 B 流程
@@ -76,6 +67,15 @@ uv run --with openai python "<本 Skill 目錄>/draw.py" "<完整提示詞>" --n
 輸出：`<name>_<YYYYMMDD_HHMMSS>.png`。
 預設位置：當前專案的 `output/`；使用者指定則用 `--outdir`。
 Key 讀取順序：shell 環境變數 → 當前目錄 `.env` → `~/.openai.env`。
+
+## 路線 A 流程
+
+1. 先確認：用途、尺寸比例、主題、畫面內容、風格、色彩、文字、限制、輸出位置。
+2. 用自然語言請內建工具產圖。
+3. **回報完整絕對路徑**。圖片預設存在 agent 的暫存目錄
+   （Codex：`~/.codex/generated_images/<工作識別碼>/`）。
+4. 圖片複製到專案的 `output/` 或使用者指定位置，並回報新路徑
+   —— **不要只留在暫存目錄**。
 
 ## 品質等級
 
@@ -116,5 +116,5 @@ Key 讀取順序：shell 環境變數 → 當前目錄 `.env` → `~/.openai.env
 
 確認圖片存在、可開啟、尺寸與格式符合需求。**中文文字需人工檢查**，重要文字建議後製。
 
-回報：使用路線（A／B／C；C 另報 `codex.exe` 路徑與版本）、API Key 已設定／未設定（不顯示內容）、`draw.py` 是否存在、
+回報：使用路線（C／B／A；C 另報 `codex.exe` 路徑與版本）、API Key 已設定／未設定（不顯示內容）、`draw.py` 是否存在、
 模型、品質、尺寸、測試結果、**完整輸出檔案路徑**。
