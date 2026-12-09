@@ -1,9 +1,9 @@
 ---
 name: draw
-description: 生圖技能。當使用者要求「畫一張」、「生一張圖」、「做一張圖」、「產生圖片」、「畫個封面」、「畫插圖」、「畫示意圖」、「畫分鏡」，或要「改這張圖」、「把背景換成 XX」等任何需要 AI 生成或修改圖像的情境時，請一定要使用此技能。優先交由本機已登入、具內建生圖的 agent 命令列程式代為生圖；不可用時執行本 Skill 同目錄的 draw.py 以 gpt-image-2 生圖（預設 quality low）；都不可用才用 agent 內建生圖工具。圖片存到當前專案的 output/。
+description: 生圖與封面技能。當使用者要求「畫一張」、「生一張圖」、「做一張圖」、「產生圖片」、「畫個封面」、「畫插圖」、「畫示意圖」、「畫分鏡」，或要「改這張圖」、「把背景換成 XX」等任何需要 AI 生成或修改圖像的情境時，請一定要使用此技能。優先交由本機已登入、具內建生圖的 agent 命令列程式代為生圖；不可用時執行本 Skill 同目錄的 draw.py 以 gpt-image-2 生圖（預設 quality low）；都不可用才用 agent 內建生圖工具。圖片存到當前專案的 output/。也負責把底圖或影片的某一格做成 YouTube 縮圖、Reels 封面與貼文圖（同目錄的 cover.py：裁切、選用疊 6 字內大字、清 metadata）：使用者說「做封面」「做縮圖」「YouTube 封面」「Reels 封面」「幫這支片加封面字」「封面字要華麗一點」時也使用此技能。
 ---
 
-# 生圖
+# 生圖與封面
 
 完整教學見 `guides/05-生圖.md`（含 OpenAI 儲值、Individual 驗證、API Key 取得）。
 
@@ -26,6 +26,7 @@ description: 生圖技能。當使用者要求「畫一張」、「生一張圖�
 | 情況 | 讀這個檔（相對於本技能資料夾） |
 |---|---|
 | 走路線 C（Codex CLI 代為生圖） | `references/codex-cli.md`：找 `codex.exe`、確認登入、`exec` 指令與逾時 |
+| 做封面（裁切、疊字、輸出） | `references/cover.md`：上字方式怎麼選、`cover.py` 參數、錯字檢查關卡 |
 
 ## 路線 C 流程（Codex CLI 代為生圖）
 
@@ -55,8 +56,7 @@ uv run --with openai python "<本 Skill 目錄>/draw.py" "<完整提示詞>" --n
 
 沒有 uv 時先 `pip install openai`（macOS/Linux 加 `--break-system-packages`），改用 `python` 直接執行。
 
-各 agent 的安裝位置（名稱都是 `draw`）：`~/.claude/skills/draw/`、`~/.agents/skills/draw/`、
-`~/.config/opencode/skills/draw/`、`~/.gemini/config/skills/draw/`。
+各 agent 的安裝位置（名稱都是 `draw`）：`~/.claude/skills/draw/`、`~/.agents/skills/draw/`、`~/.config/opencode/skills/draw/`、`~/.gemini/config/skills/draw/`。
 
 ### 參數
 
@@ -74,28 +74,28 @@ Key 讀取順序：shell 環境變數 → 當前目錄 `.env` → `~/.openai.env
 2. 用自然語言請內建工具產圖。
 3. **回報完整絕對路徑**。圖片預設存在 agent 的暫存目錄
    （Codex：`~/.codex/generated_images/<工作識別碼>/`）。
-4. 圖片複製到專案的 `output/` 或使用者指定位置，並回報新路徑
-   —— **不要只留在暫存目錄**。
+4. 圖片複製到專案的 `output/` 或使用者指定位置，並回報新路徑 —— **不要只留在暫存目錄**。
+
+## 做封面
+
+要把底圖或影片做成 YouTube／Reels／貼文封面時，**先讀 `references/cover.md` 再動手**，用同目錄的 `cover.py`（需要 Pillow，影片另需 ffmpeg）。
+需要新底圖就照上面的路線生；字預設後製疊字（`--text`），改用生圖畫字（`--no-text`）時必過錯字檢查關卡。
 
 ## 品質等級
 
-**預設永遠 `low`**：
+**預設永遠 `low`**，不確定就 `low`，**不要自作主張升級**（封面要生圖畫字時至少 `medium`）：
 
 - **low** — 99% 情境。簡報、教學插圖、封面、demo 都夠。
 - **medium** — low 細節明顯不足時才用。
 - **high** — 實體印刷、跨語言文字要零錯才用。
 - **auto** — 不要用，費用不可預測。
 
-不確定就 `low`，**不要自作主張升級**。
-
 ## 代理工具隔離規則
 
-- 本 Skill **只能執行自己目錄下的 `draw.py`**。
-- **不得**搜尋、載入、複製、修改或改用其他 agent 的生圖 Skill
-  （不要因為在別的目錄找到同名的 `draw/` 就改用那一份，尤其是舊 repo 留下的
-  `claude-draw`／`codex-draw`／`opencode-draw`／`antigravity-draw`）。
-- 同目錄缺少 `draw.py` 時，**立即停止生圖並回報安裝不完整**，
-  用 `scripts/install.ps1` 從本 repo 重新安裝。**不得刪除或簡化本 Skill。**
+- 本 Skill **只能執行自己目錄下的 `draw.py` 與 `cover.py`**。
+- **不得**搜尋、載入、複製、修改或改用其他 agent 的生圖 Skill（不要因為在別的目錄找到同名的 `draw/` 就改用那一份，
+  尤其是舊 repo 留下的 `claude-draw`／`codex-draw`／`opencode-draw`／`antigravity-draw`，以及已併入本技能的舊 `cover`）。
+- 同目錄缺少 `draw.py` 或 `cover.py` 時，**立即停止並回報安裝不完整**，用 `scripts/install.ps1` 從本 repo 重新安裝。**不得刪除或簡化本 Skill。**
 
 ## 安全規則
 

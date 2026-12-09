@@ -109,7 +109,7 @@ agent-setup-guide/
 │   ├── 02-github/SKILL.md
 │   ├── 03-obsidian/SKILL.md
 │   ├── 04-firebase/SKILL.md
-│   ├── 05-draw/SKILL.md ＋ draw.py、references/（路線 C：Codex CLI 代為生圖）
+│   ├── 05-draw/SKILL.md ＋ draw.py、cover.py（封面裁切與疊字）、references/（路線 C：Codex CLI 代為生圖；cover.md：做封面）
 │   ├── 06-cloudflare/SKILL.md ＋ references/（D1、自動部署比較與路線 A、路線 B，隨技能安裝）、scripts/resource-name.mjs（資源名稱）
 │   ├── 07-comfyui/SKILL.md ＋ models/（各模型筆記）、references/（背景啟動、補模型、腳本與批次、發布前清除、Windows on ARM），隨技能安裝
 │   ├── 08-blender/SKILL.md ＋ scripts/、templates/、references/（官方 MCP＋背景 runner）
