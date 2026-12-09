@@ -153,15 +153,6 @@
       "guide": "guides/10-連接-ElevenLabs.md",
       "skillDir": "skills/10-elevenlabs",
       "status": "實測中（Antigravity 2.0 MCP OAuth 與 API 唯讀／逐字時間碼已實測；其餘三家待實測）。逐字時間碼優先用 API。"
-    },
-    {
-      "no": "11",
-      "slug": "flow",
-      "skillName": "setup-flow",
-      "title": "連接 Google Flow",
-      "guide": "guides/11-連接-Google-Flow.md",
-      "skillDir": "skills/11-flow",
-      "status": "實測中（Claude Code 端以 chrome-devtools-mcp 1.15.0 實測連線、上傳與掛素材；生成下載與其餘三家待實測）。"
     }
   ],
 
