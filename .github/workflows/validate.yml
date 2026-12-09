@@ -22,6 +22,11 @@ jobs:
         with:
           python-version: '3.13'
 
+      # draw 技能的 cover.py 一啟動就要 Pillow，validate.ps1 對它跑 --help 前要先裝好
+      - name: 安裝 Pillow
+        shell: powershell
+        run: python -m pip install --quiet pillow
+
       - name: 驗證結構、命名、編碼與文件一致性
         shell: powershell
         # -Strict：警告也算失敗（SKILL.md 超過 120 行目標、檔尾缺換行、缺 python／node 等都會擋下）
@@ -29,6 +34,4 @@ jobs:
 
       - name: draw 技能封面功能（cover.py）回歸測試
         shell: powershell
-        run: |
-          python -m pip install --quiet pillow
-          python -m unittest discover -s tests -v
+        run: python -m unittest discover -s tests -v
