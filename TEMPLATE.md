@@ -9,7 +9,7 @@ tags:
 
 # 通用懶人包製作規範
 
-> 每個主題都要有兩份：`guides/<編號>-<標題>.md`（人看）與 `skills/<編號>-<slug>/SKILL.md`（agent 執行）。
+> 每個主題都要有兩份：`guides/<編號>-<標題>.md`（人看）與 `skills/<skillName>/SKILL.md`（agent 執行，資料夾不帶編號）。
 > 兩份都只有一版，不因 agent 分岔。
 
 ---
@@ -19,7 +19,7 @@ tags:
 | 名詞 | 意思 |
 |------|------|
 | **slug** | 主題的英文短代號，只用**小寫英數與連字號**（`github`、`env-setup`、`gemini-notebook`）。定義在 `agents.json` 的 `topics[].slug`，是整個 repo 的名稱本體。 |
-| **編號** | 兩位數的章節序號（`00`–`05`），只用來維持教學順序與 `guides/` ↔ `skills/` 的對應。**不是名稱的一部分**，不會出現在安裝結果裡。 |
+| **編號** | 兩位數的章節序號（`00`–`05`），登記在 `agents.json` 的 `topics[].no`，是主題順序的唯一來源；只出現在 `guides/` 的檔名。**不是名稱的一部分**，`skills/` 的資料夾與安裝結果都不帶編號。 |
 | **skillName（安裝名）** | 定義在 `agents.json` 每個 topic 的 `skillName`，四家共用同一個。連接／安裝類用 `setup-<slug>`，日常工具類直接用 slug（`draw`）。`install.ps1` 只拿它**驗證**來源 name，不改寫。 |
 | **安裝名** | 技能裝到全域目錄後的資料夾名，也是來源 frontmatter 的 `name`。等於該 topic 的 `skillName`。 |
 
@@ -27,7 +27,8 @@ tags:
 
 ```
 agents.json     "slug": "github"        ← 本體
-來源資料夾      skills/02-github/        ← 編號 + slug
+agents.json     "no": "02"              ← 順序只記在這裡
+來源資料夾      skills/setup-github/     ← 等於 skillName，不帶編號
 來源 name       name: setup-github       ← agents.json 的 skillName，直接寫在來源
 安裝後          setup-github             ← 與來源 name 相同（原樣複製）
 ```
@@ -140,7 +141,7 @@ description: <觸發語句>。說「XXX」時載入。
 ## 回報          要回報哪些欄位
 ```
 
-> **「一行指向 guides/」只是給人看的指引，不是執行時的依賴。** 安裝只複製 `skills/<slug>/`，
+> **「一行指向 guides/」只是給人看的指引，不是執行時的依賴。** 安裝只複製 `skills/<skillName>/`，
 > 技能在其他專案載入時讀不到 `guides/`；agent 執行時需要的指令、參數與路徑一律寫在 `SKILL.md` 本文，
 > 不可只寫「見 guide」。
 
@@ -251,7 +252,7 @@ Windows / macOS / Linux 用明確標題區分，或在步驟零要求 agent 判�
 ## 新增一個主題的檢查清單
 
 - [ ] `guides/<編號>-<標題>.md` 已建立，區塊齊全
-- [ ] `skills/<編號>-<slug>/SKILL.md` 已建立，`name` 等於 `agents.json` 的 `skillName`
+- [ ] `skills/<skillName>/SKILL.md` 已建立，資料夾名與 `name` 都等於 `agents.json` 的 `skillName`
 - [ ] `agents.json` 的 `topics` 已加入該主題，`status` 正確
 - [ ] `README.md` 與 `INSTALL.md` 的清單已更新
 - [ ] `scripts/install.ps1 -Agent all -ListOnly` 看得到該主題

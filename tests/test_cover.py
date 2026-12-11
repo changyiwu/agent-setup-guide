@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""draw 技能封面功能（skills/05-draw/cover.py）的回歸測試。
+"""draw 技能封面功能（skills/draw/cover.py）的回歸測試。
 
 需要 Pillow：python -m pip install pillow
 執行：python -m unittest discover -s tests
@@ -15,7 +15,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-COVER = ROOT / "skills" / "05-draw" / "cover.py"
+COVER = ROOT / "skills" / "draw" / "cover.py"
 
 
 def find_any_font() -> Path | None:

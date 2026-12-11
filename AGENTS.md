@@ -32,7 +32,7 @@ Claude Code / Codex / OpenCode / Antigravity 四個 agent，不用再維護四�
 - 2026-09-20：#07 實測 H3 **參考影片**（四組對照，含刪掉機位句的 C／D）——不控制機位、不搬運內容（不必去人）、成本 3.5 倍，只有風格偏移；`ref_video_0` 型別是 IMAGE 要 `LoadVideo → GetVideoComponents` 轉接；「Blender 灰模 previz」是 Seedance 2.5 的玩法不可搬用（guide 步驟九加警告，版號未升）
 - 2026-09-21：新增 #08 Blender 背景 `bpy` runner；2026-09-22 升級 v0.3，以 Blender Lab 官方 MCP 作即時主線、runner 作可重現備援
 - 2026-10-11：#05 生圖新增**路線 C**——沒有內建生圖的 agent（Claude Code、OpenCode）以 `codex exec` 借用 Codex 內建生圖，不需 API Key；Windows MSIX 版 `codex.exe` 不在 PATH，以 `Get-AppxPackage OpenAI.Codex` 現查（guide v1.2）
-- 2026-10-11：#07 補 Windows on ARM（RTX Spark，未實機驗證）注意事項，放 `skills/07-comfyui/references/windows-arm.md`；#07 `SKILL.md` 剛好 150 行，之後新增內容一律放附屬檔
+- 2026-10-11：#07 補 Windows on ARM（RTX Spark，未實機驗證）注意事項，放 `skills/comfyui/references/windows-arm.md`；#07 `SKILL.md` 剛好 150 行，之後新增內容一律放附屬檔
 - 2026-10-12：#07 實測 H3 **動作參考**——Blender 灰模動作片接 `<Video 1>`，兩個 seed 都照做舉手、轉身、蹲下且時間逐格對齊，主體大小位置也跟參考；推翻 09-20「灰模 previz 不可搬用」的警告（只對機位成立），寫入 `models/minimax-h3.md`〈動作參考〉（guide v0.15）
 - 2026-10-12：#07 補測 H3 動作參考三項——人物照＋灰模動作片可同時用（指定的人做指定的動作）；灰模片的**運鏡會跟且壓過文字**；動作句不提 `<Video 1>` 時參考片幾乎無效但照樣慢 3.5 倍（guide v0.16）
 - 2026-10-13：#07 測完 H3 動作參考剩下三項——同一句裡又照參考片又寫別的動作會兩邊各做一半（局部替換要指名哪一段）；手指會逐根照做，但人偶臉上的色塊五官會被貼到真人臉上，改成同色浮雕即可；10 秒照做、每步 3.2 倍（guide v0.17）
@@ -49,6 +49,7 @@ Claude Code / Codex / OpenCode / Antigravity 四個 agent，不用再維護四�
 - 2026-11-30：#05、#06、#07 的 `SKILL.md` 把只在特定情況才走的分支搬到 `references/`，三份都降到 120 行內（#07 150 → 120）；CI 改跑 `validate.ps1 -Strict`，之後超過 120 行目標就會被擋下
 - 2026-12-06：新增 #11 連接 Google Flow——Flow 沒有公開 API，改用官方 `chrome-devtools-mcp@1.15.0 --autoConnect` 操作使用者的 Chrome；本機實測連線、上傳（`upload_file` 對「上傳」選單項目、只准系統暫存資料夾、同專案第一次跳使用權確認）、用檔名掛素材都沒觸發異常活動；生成下載與 Codex／OpenCode／Antigravity 待實測。做法參考 mathruffian-dot/shanshiba-workflow-flow，由 media-video-specs 的影片流程拆出連接部分
 - 2026-12-09：移除 #11 Google Flow（`setup-flow` 技能與教學），主題回到 #00–#10；內容留在 git 歷史（`0aef7e7`）
+- 2026-12-11：`skills/` 的資料夾由 `<編號>-<slug>` 改為等於 `skillName`（`skills/02-github` → `skills/setup-github`），順序只記在 `agents.json` 的 `no`；`validate.ps1` 加檢查
 - 2026-12-07：#05 生圖路線順序改為 C（Codex CLI）→ B（OpenAI API）→ A（內建），四個 agent 一律適用，前一順位不可用時詢問才切換（guide v1.3）
 
 ## 目標與路線圖
@@ -103,18 +104,18 @@ agent-setup-guide/
 │   ├── 08-連接-Blender.md
 │   ├── 09-連接-Suno.md
 │   └── 10-連接-ElevenLabs.md
-├── skills/              agent 執行的精簡步驟，一主題一份
-│   ├── 00-env-setup/SKILL.md
-│   ├── 01-gemini-notebook/SKILL.md
-│   ├── 02-github/SKILL.md
-│   ├── 03-obsidian/SKILL.md
-│   ├── 04-firebase/SKILL.md
-│   ├── 05-draw/SKILL.md ＋ draw.py、cover.py（封面裁切與疊字）、references/（路線 C：Codex CLI 代為生圖；cover.md：做封面）
-│   ├── 06-cloudflare/SKILL.md ＋ references/（D1、自動部署比較與路線 A、路線 B，隨技能安裝）、scripts/resource-name.mjs（資源名稱）
-│   ├── 07-comfyui/SKILL.md ＋ models/（各模型筆記）、references/（背景啟動、補模型、腳本與批次、發布前清除、Windows on ARM），隨技能安裝
-│   ├── 08-blender/SKILL.md ＋ scripts/、templates/、references/（官方 MCP＋背景 runner）
-│   ├── 09-suno/SKILL.md     Suno 官方遠端 MCP（api.suno.com/mcp）
-│   └── 10-elevenlabs/SKILL.md ＋ references/（REST API）、scripts/elevenlabs_api.py（ElevenLabs 官方遠端 MCP＋REST API）
+├── skills/              agent 執行的精簡步驟，一主題一份（資料夾名＝安裝名，以下照章號 00–10 列出）
+│   ├── setup-env/SKILL.md
+│   ├── setup-gemini-notebook/SKILL.md
+│   ├── setup-github/SKILL.md
+│   ├── setup-obsidian/SKILL.md
+│   ├── setup-firebase/SKILL.md
+│   ├── draw/SKILL.md ＋ draw.py、cover.py（封面裁切與疊字）、references/（路線 C：Codex CLI 代為生圖；cover.md：做封面）
+│   ├── setup-cloudflare/SKILL.md ＋ references/（D1、自動部署比較與路線 A、路線 B，隨技能安裝）、scripts/resource-name.mjs（資源名稱）
+│   ├── comfyui/SKILL.md ＋ models/（各模型筆記）、references/（背景啟動、補模型、腳本與批次、發布前清除、Windows on ARM），隨技能安裝
+│   ├── blender/SKILL.md ＋ scripts/、templates/、references/（官方 MCP＋背景 runner）
+│   ├── setup-suno/SKILL.md     Suno 官方遠端 MCP（api.suno.com/mcp）
+│   └── setup-elevenlabs/SKILL.md ＋ references/（REST API）、scripts/elevenlabs_api.py（ElevenLabs 官方遠端 MCP＋REST API）
 └── scripts/
     ├── install.ps1      讀 agents.json，裝到各 agent 的正確目錄
     └── validate.ps1     讀 agents.json，驗證結構、命名、編碼與三處清單一致（-Strict 連警告都當失敗）
@@ -154,9 +155,11 @@ agent-setup-guide/
   與安裝後的資料夾名一致（OpenCode 硬性要求）。`install.ps1` 只驗證不改寫。
   description 也不要提到特定 agent 名稱。
   **名稱必須四家相同** —— 改成各自的 `claude-`／`codex-` 前綴會讓 OpenCode 同時看到三份同主題技能。
+- **`skills/` 的資料夾名一律等於 `skillName`，不帶編號**（`skills/setup-github`）。主題順序只記在 `agents.json`
+  每個 topic 的 `no`（陣列也照 `no` 排）；`guides/` 的檔名仍帶編號。新增主題時給下一個 `no`，不要在資料夾名加編號。
 - **根目錄不可出現 `SKILL.md`** —— `npx skills` 會把整個 repo 當成單一 Skill，
   導致 `skills/` 底下的項目列不出來。入口固定用 `INSTALL.md`。
-- **執行必需的指令與參數一律寫在 `SKILL.md` 本文**，不可只寫「見 guide」。安裝只複製 `skills/<slug>/`，
+- **執行必需的指令與參數一律寫在 `SKILL.md` 本文**，不可只寫「見 guide」。安裝只複製 `skills/<skillName>/`，
   技能在其他專案載入時讀不到 `guides/`；guide 只放背景、原因與常見問題。
 - **新增或修改主題後**，同步更新 `agents.json` 的 `topics`、`README.md`、`INSTALL.md` 三處清單。
 - 合併既有內容時**取聯集**，四份來源都要讀完再動筆，不要挑一份當基底。
@@ -168,7 +171,7 @@ agent-setup-guide/
 - **技能目錄會被其他 session 或 `skill-sync` 同時改動**。要回報目錄狀態就**當場重列一次**，不要引用記憶或 `handoff.md` 的舊紀錄。
 - **#04 Firebase 的預設是「完全不碰線上安全規則」**（採 Claude 版最新做法）；Codex 舊版的規則部署流程已降級為需明確同意的進階章節。改動這段前先確認這個取捨還成立。
 - **#07 ComfyUI 一律走官方 `comfy-cli`，不走 MCP，也不執行 `comfy skills install`**（它會寫入 `~/.claude/` 與家目錄的 `AGENTS.md`，繞過本 repo 的安裝規則）。需要官方深入資料時用 `comfy skills show` 臨時讀。改動這段前先確認這個取捨還成立。
-- **#07 的模型專屬內容（版本選擇、欄位地址、提示詞要點、實測數據）寫在 `skills/07-comfyui/models/<模型>.md`**，
+- **#07 的模型專屬內容（版本選擇、欄位地址、提示詞要點、實測數據）寫在 `skills/comfyui/models/<模型>.md`**，
   `SKILL.md` 只留通用流程與〈模型筆記〉索引表。新增模型就新增一份筆記並補進索引表，不要再寫進 `SKILL.md` 本文。
   筆記隨技能安裝（`install.ps1`、`skill-sync` 都遞迴複製），可以放執行必需的內容；給人看的原因與量測方式仍放 guide。
   這是 `TEMPLATE.md`〈附屬檔〉通則的一例（#06 的 `references/` 同理）。
@@ -182,7 +185,7 @@ agent-setup-guide/
   **建立資源與改資料表結構走 Wrangler，Cloudflare MCP 只用來查看**——兩者各自授權、帳號可能不同，
   且結構不走遷移檔會讓本機與正式對不起來（並非 MCP 會繞過同意點，這個說法是錯的）。
   agent 的非互動環境會讓 `d1 migrations apply --remote` 自動跳過 Wrangler 的確認，同意必須由技能本文要求 agent 先問。
-  D1 的執行細節放在 `skills/06-cloudflare/references/d1.md`，但建立與正式遷移這兩個同意點仍要在 `SKILL.md` 步驟 11 與〈安全規則〉點名。
+  D1 的執行細節放在 `skills/setup-cloudflare/references/d1.md`，但建立與正式遷移這兩個同意點仍要在 `SKILL.md` 步驟 11 與〈安全規則〉點名。
   改動這段前先確認這個取捨還成立。
 
 - **#09 Suno 會扣使用者的 Suno 點數**：每次生成、翻唱、延長、混搭、分軌、轉 MIDI 前都要說明次數與成本並取得同意；

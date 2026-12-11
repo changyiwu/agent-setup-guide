@@ -166,6 +166,10 @@ foreach ($topic in $Topics) {
         continue
     }
     $ExpectedSkillDirs += $topic.skillDir
+    # 來源資料夾名必須等於安裝名（不帶編號）；順序只記在 topics 的 no
+    if ($topic.skillName -and $topic.skillDir -cne "skills/$($topic.skillName)") {
+        Add-Failure "topics[$slug].skillDir 應為 skills/$($topic.skillName)（資料夾名要等於 skillName），目前是：$($topic.skillDir)"
+    }
     $skillDirPath = Resolve-RepoPath $topic.skillDir
     if (-not (Test-Path -LiteralPath $skillDirPath)) {
         Add-Failure "topics[$slug].skillDir 不存在：$($topic.skillDir)"

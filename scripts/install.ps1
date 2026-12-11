@@ -6,7 +6,7 @@
     把 agent-setup-guide 的通用 Skills 安裝到指定 AI Agent 的全域技能目錄。
 
 .DESCRIPTION
-    來源只有一份（skills/<編號-slug>/），frontmatter 的 name 就是安裝名（agents.json topics 的 skillName）。
+    來源只有一份（skills/<skillName>/，資料夾名就是安裝名），frontmatter 的 name 就是安裝名（agents.json topics 的 skillName）。
     本腳本原封不動複製到各 agent 的全域目錄，只驗證 name 等於 agents.json 的 skillName，
     不改寫任何內容 —— 這樣副本與原始檔逐位元組相同，skill-sync 的 hash 比對才會過。
 
@@ -14,7 +14,7 @@
     claude / codex / opencode / antigravity / all
 
 .PARAMETER Topic
-    要安裝的主題，可傳 slug（github）或帶編號的資料夾名（02-github）。省略＝全部。
+    要安裝的主題，可傳 slug（github）、安裝名（setup-github）或章號（02）。省略＝全部。
 
 .PARAMETER Force
     目標已存在時覆蓋：先刪除整個目標技能資料夾再原樣複製，來源已刪除的附屬檔不會殘留。
@@ -104,9 +104,9 @@ $allTopics = @($Config.topics | Where-Object { $_.skillDir })
 if ($Topic) {
     $selected = foreach ($t in $Topic) {
         $match = $allTopics | Where-Object {
-            $_.slug -eq $t -or (Split-Path -Leaf $_.skillDir) -eq $t -or $_.no -eq $t
+            $_.slug -eq $t -or $_.skillName -eq $t -or (Split-Path -Leaf $_.skillDir) -eq $t -or $_.no -eq $t
         }
-        if (-not $match) { throw "未知的主題：$t（可用：$($allTopics.slug -join ', ')）" }
+        if (-not $match) { throw "未知的主題：$t（可用：$($allTopics.skillName -join ', ')）" }
         $match
     }
     $topics = @($selected)

@@ -47,17 +47,17 @@ powershell -ExecutionPolicy Bypass -File "scripts/install.ps1" -Agent claude -To
 
 | 編號 | 主題 | 教學 | 技能 |
 |------|------|------|------|
-| 00 | 環境建置 | [教學](guides/00-環境建置.md) | `skills/00-env-setup` |
-| 01 | 連接 Gemini Notebook | [教學](guides/01-連接-Gemini-Notebook.md) | `skills/01-gemini-notebook` |
-| 02 | 連接 GitHub | [教學](guides/02-連接-GitHub.md) | `skills/02-github` |
-| 03 | 連接 Obsidian 第二大腦 | [教學](guides/03-連接-Obsidian.md) | `skills/03-obsidian` |
-| 04 | 連接 Firebase 資料庫 | [教學](guides/04-連接-Firebase.md) | `skills/04-firebase` |
-| 05 | 生圖 | [教學](guides/05-生圖.md) | `skills/05-draw`（含 `draw.py`、封面用的 `cover.py`） |
-| 06 | 連接 Cloudflare | [教學](guides/06-連接-Cloudflare.md) | `skills/06-cloudflare` |
-| 07 | 連接 ComfyUI | [教學](guides/07-連接-ComfyUI.md) | `skills/07-comfyui` |
-| 08 | 連接 Blender 做 3D 建模 | [教學](guides/08-連接-Blender.md) | `skills/08-blender` |
-| 09 | 連接 Suno | [教學](guides/09-連接-Suno.md) | `skills/09-suno`（歌詞時間碼優先用官方 MCP） |
-| 10 | 連接 ElevenLabs | [教學](guides/10-連接-ElevenLabs.md) | `skills/10-elevenlabs`（含 `elevenlabs_api.py`，逐字時間碼優先用 API） |
+| 00 | 環境建置 | [教學](guides/00-環境建置.md) | `skills/setup-env` |
+| 01 | 連接 Gemini Notebook | [教學](guides/01-連接-Gemini-Notebook.md) | `skills/setup-gemini-notebook` |
+| 02 | 連接 GitHub | [教學](guides/02-連接-GitHub.md) | `skills/setup-github` |
+| 03 | 連接 Obsidian 第二大腦 | [教學](guides/03-連接-Obsidian.md) | `skills/setup-obsidian` |
+| 04 | 連接 Firebase 資料庫 | [教學](guides/04-連接-Firebase.md) | `skills/setup-firebase` |
+| 05 | 生圖 | [教學](guides/05-生圖.md) | `skills/draw`（含 `draw.py`、封面用的 `cover.py`） |
+| 06 | 連接 Cloudflare | [教學](guides/06-連接-Cloudflare.md) | `skills/setup-cloudflare` |
+| 07 | 連接 ComfyUI | [教學](guides/07-連接-ComfyUI.md) | `skills/comfyui` |
+| 08 | 連接 Blender 做 3D 建模 | [教學](guides/08-連接-Blender.md) | `skills/blender` |
+| 09 | 連接 Suno | [教學](guides/09-連接-Suno.md) | `skills/setup-suno`（歌詞時間碼優先用官方 MCP） |
+| 10 | 連接 ElevenLabs | [教學](guides/10-連接-ElevenLabs.md) | `skills/setup-elevenlabs`（含 `elevenlabs_api.py`，逐字時間碼優先用 API） |
 
 > 六個原始主題全部搬移完成，2026-08-18 新增 #06 Cloudflare、2026-09-10 新增 #07 ComfyUI、
 > 2026-09-21 新增 #08 Blender，2026-09-22 升級為 Blender Lab 官方 MCP＋背景 runner 雙軌，2026-11-23 新增 #09 Suno。
