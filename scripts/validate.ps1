@@ -350,7 +350,7 @@ if (Test-Path -LiteralPath $ScriptsDir) {
 # 9-11. 逐檔檢查：文字衛生、敏感資料、連結、JSON 範例
 # ============================================================
 $TextExtensions = @('.md', '.ps1', '.psd1', '.py', '.json', '.yml', '.yaml', '.js', '.mjs', '.cjs')
-$SpecialTextNames = @('.gitignore', '.gitattributes', 'LICENSE', '.platform-ok')
+$SpecialTextNames = @('.gitignore', '.gitattributes', 'LICENSE')
 $ExcludedDirs = @('.git', 'node_modules', '.venv', '__pycache__', 'comfyui', 'output')
 
 $SelfRelative = Get-RelativePath $PSCommandPath
