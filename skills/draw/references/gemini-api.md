@@ -36,7 +36,7 @@ uv run --with google-genai python "<本 Skill 目錄>/gemini.py" "<完整提示�
 | `--size` | `1K` | `2K`、`4K`；大寫 K。**預設永遠 `1K`，不要自作主張升級** |
 | `--n` | `1` | 1–8，每張各送一次請求、各自計費 |
 | `--edit` | — | 來源圖片（png／jpg／webp），可重複指定多張，用來改圖或合成 |
-| `--name`／`--outdir` | `image`／專案 `output/` | 輸出 `<name>_<YYYYMMDD_HHMMSS>.png` |
+| `--name`／`--outdir` | `image`／專案 `output/` | 輸出 `<name>_<YYYYMMDD_HHMMSS>.jpg`（v1 API 只回 JPEG，不能指定 PNG） |
 
 Key 讀取順序：shell 環境變數 → 當前目錄 `.env` → `~/.gemini.env`。只讀 `GEMINI_API_KEY`，不讀 `GOOGLE_API_KEY`。
 
@@ -67,4 +67,5 @@ Key 讀取順序：shell 環境變數 → 當前目錄 `.env` → `~/.gemini.env
 
 - 所有輸出都帶 Google 的 SynthID 隱形浮水印。
 - 中文字同樣可能寫錯，重要文字照 `SKILL.md` 建議後製。
-- 2026-12-11 只實測到金鑰錯誤的回應；真實生圖、改圖尚未實測。
+- 2026-12-11 實測：預設參數（`gemini-nano-banana-3`、1:1、1K）生一張水彩插畫，輸出 1024×1024 JPEG，畫面與提示詞相符；改圖（`--edit`）尚未實測。
+- v1 API 的 `response_format.mime_type` 只收 `image/jpeg`，指定 `image/png` 會回 400（要 v1beta 才有），所以 `gemini.py` 不指定格式。

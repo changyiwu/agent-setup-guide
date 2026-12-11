@@ -13,7 +13,8 @@
   3. 使用者 home 的 ~/.gemini.env（全域備援）
 
 輸出：
-  預設放在「當前工作目錄/output/」，檔名 <name>_<YYYYMMDD_HHMMSS>.png
+  預設放在「當前工作目錄/output/」，檔名 <name>_<YYYYMMDD_HHMMSS>.jpg
+  （v1 API 只回 JPEG；副檔名依回傳的格式決定）
 """
 
 import os
@@ -67,18 +68,26 @@ def build_input(prompt, edit_paths):
     return parts
 
 
+EXT_BY_MIME = {"image/jpeg": ".jpg", "image/png": ".png", "image/webp": ".webp"}
+
+
+def _as_image(obj):
+    mime = getattr(obj, "mime_type", None) or "image/jpeg"
+    return base64.b64decode(obj.data), EXT_BY_MIME.get(mime, ".jpg")
+
+
 def extract_images(interaction):
-    """回傳回應裡所有圖片的位元組；先看 output_image，沒有再翻 steps。"""
+    """回傳 [(位元組, 副檔名)]；先看 output_image，沒有再翻 steps。"""
     img = getattr(interaction, "output_image", None)
     if img is not None and getattr(img, "data", None):
-        return [base64.b64decode(img.data)]
+        return [_as_image(img)]
     found = []
     for step in getattr(interaction, "steps", None) or []:
         if getattr(step, "type", None) != "model_output":
             continue
         for block in getattr(step, "content", None) or []:
             if getattr(block, "type", None) == "image" and getattr(block, "data", None):
-                found.append(base64.b64decode(block.data))
+                found.append(_as_image(block))
     return found
 
 
@@ -133,8 +142,8 @@ def main():
             interaction = client.interactions.create(
                 model=args.model,
                 input=request_input,
-                response_format={"type": "image", "mime_type": "image/png",
-                                 "aspect_ratio": args.aspect, "image_size": args.size},
+                response_format={"type": "image", "aspect_ratio": args.aspect,
+                                 "image_size": args.size},
             )
         except Exception as e:  # SDK 的生圖錯誤類別分散在多個模組，統一摘要
             print(f"錯誤：API 回應 {describe_error(e)}", file=sys.stderr)
@@ -144,10 +153,10 @@ def main():
             print(f"錯誤：第 {i + 1} 次請求沒有回傳圖片（狀態：{getattr(interaction, 'status', '?')}，"
                   f"可能被安全過濾擋下，換個描述再試）", file=sys.stderr)
             sys.exit(1)
-        for j, data in enumerate(images):
+        for data, ext in images:
             idx = len(saved) + 1
             suffix = f"_{idx}" if args.n > 1 or len(images) > 1 else ""
-            out_path = outdir / f"{args.name}_{stamp}{suffix}.png"
+            out_path = outdir / f"{args.name}_{stamp}{suffix}{ext}"
             out_path.write_bytes(data)
             saved.append(out_path)
             print(f"  [OK] {out_path}")

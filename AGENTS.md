@@ -51,7 +51,7 @@ Claude Code / Codex / OpenCode / Antigravity 四個 agent，不用再維護四�
 - 2026-12-09：移除 #11 Google Flow（`setup-flow` 技能與教學），主題回到 #00–#10；內容留在 git 歷史（`0aef7e7`）
 - 2026-12-11：`skills/` 的資料夾由 `<編號>-<slug>` 改為等於 `skillName`（`skills/02-github` → `skills/setup-github`），順序只記在 `agents.json` 的 `no`；`validate.ps1` 加檢查
 - 2026-12-07：#05 生圖路線順序改為 C（Codex CLI）→ B（OpenAI API）→ A（內建），四個 agent 一律適用，前一順位不可用時詢問才切換（guide v1.3）
-- 2026-12-11：#05 新增**路線 D：Google Gemini API（Nano Banana）**——`skills/draw/gemini.py` 走 google-genai 的 Interactions API、預設 `gemini-nano-banana-3`＋1K，金鑰放 `~/.gemini.env`（`GEMINI_API_KEY`）；順序改為 C → B → D → A，點名 Gemini／Nano Banana 直接走 D；真實生圖尚未實測（guide v1.5）
+- 2026-12-11：#05 新增**路線 D：Google Gemini API（Nano Banana）**——`skills/draw/gemini.py` 走 google-genai 的 Interactions API、預設 `gemini-nano-banana-3`＋1K，金鑰放 `~/.gemini.env`（`GEMINI_API_KEY`）；順序改為 C → B → D → A，點名 Gemini／Nano Banana 直接走 D；v1 API 只回 JPEG，生圖已實測、改圖未實測（guide v1.5）
 
 ## 目標與路線圖
 
