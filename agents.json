@@ -200,7 +200,7 @@
       "nativeInstall": "scripts/install.ps1 -Agent antigravity -Topic <slug>（本 repo 沒有 Antigravity 專用安裝腳本；舊 repo 的 install-skills.ps1 不在此）",
       "notes": [
         "舊 repo 已於 2026-08-02 重新編號對齊（03 Obsidian / 04 Firebase / 05 生圖），仍無 00 環境建置（App 本體與登入由 App 自行處理）。",
-        "05 生圖依 C（Codex CLI）→ B（OpenAI API）→ D（Gemini API）→ A（內建）順序；是否內建生圖隨 App 版本而異，走路線 A 前要當場確認。",
+        "05 生圖依 B（OpenAI API）→ D（Gemini API）→ A（Antigravity CLI `agy`）→ C（Codex CLI）順序，四個 agent 相同；路線 A 只把 `agy` 當生圖工具呼叫，不代表本 repo 支援把技能裝進 Antigravity CLI。",
         "預設只做唯讀驗收，建立／刪除遠端資源需另外取得授權。"
       ]
     }

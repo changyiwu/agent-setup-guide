@@ -52,6 +52,7 @@ Claude Code / Codex / OpenCode / Antigravity 四個 agent，不用再維護四�
 - 2026-12-11：`skills/` 的資料夾由 `<編號>-<slug>` 改為等於 `skillName`（`skills/02-github` → `skills/setup-github`），順序只記在 `agents.json` 的 `no`；`validate.ps1` 加檢查
 - 2026-12-07：#05 生圖路線順序改為 C（Codex CLI）→ B（OpenAI API）→ A（內建），四個 agent 一律適用，前一順位不可用時詢問才切換（guide v1.3）
 - 2026-12-11：#05 新增**路線 D：Google Gemini API（Nano Banana）**——`skills/draw/gemini.py` 走 google-genai 的 Interactions API、預設 `gemini-nano-banana-3`＋1K，金鑰放 `~/.gemini.env`（`GEMINI_API_KEY`）；順序改為 C → B → D → A，點名 Gemini／Nano Banana 直接走 D；v1 API 只回 JPEG，生圖已實測、改圖未實測（guide v1.5）
+- 2026-12-12：#05 生圖路線順序改為 B（OpenAI API）→ D（Gemini API）→ A（內建）→ C（Codex CLI），Codex CLI 代為生圖降為最後順位；路線 A 由「agent 內建生圖」改為呼叫 **Antigravity CLI**（`agy -p`）代畫，實測 1024×1024 JPEG 約 42 秒，`agy` 自己複製會被權限檢查擋下、改由呼叫端複製（guide v1.6）
 
 ## 目標與路線圖
 
@@ -111,7 +112,7 @@ agent-setup-guide/
 │   ├── setup-github/SKILL.md
 │   ├── setup-obsidian/SKILL.md
 │   ├── setup-firebase/SKILL.md
-│   ├── draw/SKILL.md ＋ draw.py、gemini.py（路線 D：Gemini API）、cover.py（封面裁切與疊字）、references/（路線 C：Codex CLI 代為生圖；gemini-api.md：路線 D；cover.md：做封面）
+│   ├── draw/SKILL.md ＋ draw.py、gemini.py（路線 D：Gemini API）、cover.py（封面裁切與疊字）、references/（antigravity-cli.md：路線 A；codex-cli.md：路線 C；gemini-api.md：路線 D；cover.md：做封面）
 │   ├── setup-cloudflare/SKILL.md ＋ references/（D1、自動部署比較與路線 A、路線 B，隨技能安裝）、scripts/resource-name.mjs（資源名稱）
 │   ├── comfyui/SKILL.md ＋ models/（各模型筆記）、references/（背景啟動、補模型、腳本與批次、發布前清除、Windows on ARM），隨技能安裝
 │   ├── blender/SKILL.md ＋ scripts/、templates/、references/（官方 MCP＋背景 runner）
@@ -142,8 +143,8 @@ agent-setup-guide/
 > **Antigravity 一律指 Antigravity 2.0 桌面 App**（獨立的 agent 應用），**不是程式編輯器／IDE**。
 > 文件與技能都不得再以「IDE」稱呼它，也不要沿用舊版 IDE 的行為推論（例如內建生圖）。
 >
-> `~/.gemini/antigravity-cli/` 目前**刻意不納入文件**，只支援桌面 App。要支援 CLI 時，先查證它讀哪個技能／MCP 路徑再補，
-> **不得沿用桌面 App 的 `~/.gemini/config/`**。
+> `~/.gemini/antigravity-cli/` 目前**刻意不納入技能安裝**，只支援桌面 App。要把技能裝進 CLI 時，先查證它讀哪個技能／MCP 路徑再補，
+> **不得沿用桌面 App 的 `~/.gemini/config/`**。例外：#05 路線 A 把 Antigravity CLI（`agy`）當成生圖工具呼叫，這不涉及安裝。
 
 完整差異（安裝指令、各 agent 注意事項）以 `agents.json` 為準，**不要在別處另存一份**。
 

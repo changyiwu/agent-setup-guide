@@ -1,6 +1,6 @@
 # 路線 D：Google Gemini API（Nano Banana）+ `gemini.py`
 
-> `SKILL.md`〈先選路線〉決定走路線 D 後才讀本檔：路線 C、B 都不可用且已設定 `GEMINI_API_KEY`，
+> `SKILL.md`〈先選路線〉決定走路線 D 後才讀本檔：路線 B 不可用且已設定 `GEMINI_API_KEY`，
 > 或使用者點名要用 Gemini／Nano Banana。每張圖都會從使用者的 Google AI Studio 帳單扣錢。
 
 ## 前置檢查

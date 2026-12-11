@@ -1,6 +1,6 @@
 ---
 name: draw
-description: 生圖與封面技能。當使用者要求「畫一張」、「生一張圖」、「做一張圖」、「產生圖片」、「畫個封面」、「畫插圖」、「畫示意圖」、「畫分鏡」，或要「改這張圖」、「把背景換成 XX」等任何需要 AI 生成或修改圖像的情境時，請一定要使用此技能。優先交由本機已登入、具內建生圖的 agent 命令列程式代為生圖；不可用時執行本 Skill 同目錄的 draw.py 以 gpt-image-2 生圖（預設 quality low），或 gemini.py 以 Google Gemini API（Nano Banana）生圖；都不可用才用 agent 內建生圖工具。使用者說「用 Gemini 生圖」「用 Nano Banana」時也使用此技能。圖片存到當前專案的 output/。也負責把底圖或影片的某一格做成 YouTube 縮圖、Reels 封面與貼文圖（同目錄的 cover.py：裁切、選用疊 6 字內大字、清 metadata）：使用者說「做封面」「做縮圖」「YouTube 封面」「Reels 封面」「幫這支片加封面字」「封面字要華麗一點」時也使用此技能。
+description: 生圖與封面技能。當使用者要求「畫一張」、「生一張圖」、「做一張圖」、「產生圖片」、「畫個封面」、「畫插圖」、「畫示意圖」、「畫分鏡」，或要「改這張圖」、「把背景換成 XX」等任何需要 AI 生成或修改圖像的情境時，請一定要使用此技能。優先執行本 Skill 同目錄的 draw.py 以 gpt-image-2 生圖（預設 quality low），其次 gemini.py 以 Google Gemini API（Nano Banana）生圖，都不可用時才依序交由本機已登入、具生圖能力的 agent 命令列程式代為生圖。使用者說「用 Gemini 生圖」「用 Nano Banana」時也使用此技能。圖片存到當前專案的 output/。也負責把底圖或影片的某一格做成 YouTube 縮圖、Reels 封面與貼文圖（同目錄的 cover.py：裁切、選用疊 6 字內大字、清 metadata）：使用者說「做封面」「做縮圖」「YouTube 封面」「Reels 封面」「幫這支片加封面字」「封面字要華麗一點」時也使用此技能。
 ---
 
 # 生圖與封面
@@ -11,34 +11,26 @@ description: 生圖與封面技能。當使用者要求「畫一張」、「生�
 
 依下列順序，**前一順位可用就走前一順位**（四個 agent 都一樣，包含 Codex 本身）：
 
-1. **路線 C：呼叫 Codex CLI 代為生圖** —— 這台電腦裝了 Codex 且以 ChatGPT 帳號登入、`image_generation` 為 `true` 時走這條：
-   扣的是 ChatGPT 訂閱額度，不需要 API Key。
-2. **路線 B：OpenAI API + 同目錄的 `draw.py`** —— 路線 C 不可用，且已設定 `OPENAI_API_KEY` 時走這條。
-3. **路線 D：Google Gemini API（Nano Banana）+ 同目錄的 `gemini.py`** —— 路線 C、B 都不可用，且已設定 `GEMINI_API_KEY` 時走這條；
+1. **路線 B：OpenAI API + 同目錄的 `draw.py`** —— 已設定 `OPENAI_API_KEY` 時走這條。
+2. **路線 D：Google Gemini API（Nano Banana）+ 同目錄的 `gemini.py`** —— 路線 B 不可用，且已設定 `GEMINI_API_KEY` 時走這條；
    使用者點名 Gemini／Nano Banana 時直接走。
-4. **路線 A：agent 內建生圖** —— 上面三條都不可用時才走。先確認介面**確實存在**內建生圖工具（Codex 有 `imagegen`；
-   Antigravity 2.0 桌面 App 視版本而定，要當場確認），**找不到就不要假裝有這個能力** —— 回報現況。
+3. **路線 A：呼叫 Antigravity CLI（`agy`）代為生圖** —— 路線 B、D 都不可用，且這台電腦裝了 `agy` 並已登入時走這條：
+   扣的是 Antigravity 帳號的 Gemini 額度，不需要 API Key。
+4. **路線 C：呼叫 Codex CLI 代為生圖** —— 上面三條都不可用，且這台電腦裝了 Codex、以 ChatGPT 帳號登入、
+   `image_generation` 為 `true` 時才走：扣的是 ChatGPT 訂閱額度，不需要 API Key。
 
 前一順位不可用時，**回報原因並詢問是否改走下一順位**，不要自動切換（路線 B、D 會產生 API 費用）；使用者指定路線就照指定。
 
-> ⚠️ 訂閱額度與 OpenAI API Platform 是**分開的兩套帳**。能用內建工具不代表 API 已開通。
+> ⚠️ 訂閱額度（Antigravity、ChatGPT）與 API 帳單是**分開的兩套帳**。CLI 能生圖不代表 API 已開通。
 
 ## 附屬檔
 
 | 情況 | 讀這個檔（相對於本技能資料夾） |
 |---|---|
-| 走路線 C（Codex CLI 代為生圖） | `references/codex-cli.md`：找 `codex.exe`、確認登入、`exec` 指令與逾時 |
 | 走路線 D（Gemini API） | `references/gemini-api.md`：前置檢查、`gemini.py` 指令與參數、費用、錯誤處理 |
+| 走路線 A（Antigravity CLI 代為生圖） | `references/antigravity-cli.md`：找 `agy`、確認額度、`agy -p` 指令與取圖 |
+| 走路線 C（Codex CLI 代為生圖） | `references/codex-cli.md`：找 `codex.exe`、確認登入、`exec` 指令與逾時 |
 | 做封面（裁切、疊字、輸出） | `references/cover.md`：上字方式怎麼選、`cover.py` 參數、錯字檢查關卡 |
-
-## 路線 C 流程（Codex CLI 代為生圖）
-
-**先讀 `references/codex-cli.md` 再動手**，照它找 `codex.exe` 並執行。不論附屬檔讀到哪裡，以下三點一律遵守：
-
-1. 未顯示 `Logged in using ChatGPT`、或 `image_generation` 不是 `true` 時，回報現況並改問是否走路線 B（下一順位）。
-2. 只用 `--sandbox workspace-write`，**不加** `--dangerously-bypass-approvals-and-sandbox`；
-   只找到要核准的 `canva_generate_image` 時**不要改用 Canva、不要加核准繞過**，改問是否走路線 B（下一順位）。
-3. **親自開圖檢查**後才回報，不要只信 Codex 的文字回報。
 
 ## 路線 B 流程（OpenAI API）
 
@@ -67,13 +59,22 @@ uv run --with openai python "<本 Skill 目錄>/draw.py" "<完整提示詞>" --n
 2. 金鑰由使用者自己寫進 `~/.gemini.env`，**不得請使用者把金鑰貼進對話**。
 3. **親自開圖檢查**後才回報。
 
-## 路線 A 流程
+## 路線 A 流程（Antigravity CLI 代為生圖）
 
-1. 先確認：用途、尺寸比例、主題、畫面內容、風格、色彩、文字、限制、輸出位置。
-2. 用自然語言請內建工具產圖。
-3. **回報完整絕對路徑**。圖片預設存在 agent 的暫存目錄
-   （Codex：`~/.codex/generated_images/<工作識別碼>/`）。
-4. 圖片複製到專案的 `output/` 或使用者指定位置，並回報新路徑 —— **不要只留在暫存目錄**。
+**先讀 `references/antigravity-cli.md` 再動手**。不論附屬檔讀到哪裡，以下三點一律遵守：
+
+1. `agy usage` 列不出額度或 Gemini 額度用完時，回報現況並改問是否走路線 C（下一順位）。
+2. 只叫 `agy` 生圖並回報路徑，**由你自己把圖複製到 `output/`**；**不加** `--dangerously-skip-permissions`。
+3. **親自開圖檢查**後才回報，不要只信 `agy` 的文字回報。
+
+## 路線 C 流程（Codex CLI 代為生圖）
+
+**先讀 `references/codex-cli.md` 再動手**，照它找 `codex.exe` 並執行。不論附屬檔讀到哪裡，以下三點一律遵守：
+
+1. 未顯示 `Logged in using ChatGPT`、或 `image_generation` 不是 `true` 時，回報現況：四條路線都不可用，請使用者設定 API Key 或改用其他工具。
+2. 只用 `--sandbox workspace-write`，**不加** `--dangerously-bypass-approvals-and-sandbox`；
+   只找到要核准的 `canva_generate_image` 時**不要改用 Canva、不要加核准繞過**，回報現況、停止。
+3. **親自開圖檢查**後才回報，不要只信 Codex 的文字回報。
 
 ## 做封面
 
@@ -114,5 +115,5 @@ uv run --with openai python "<本 Skill 目錄>/draw.py" "<完整提示詞>" --n
 
 確認圖片存在、可開啟、尺寸與格式符合需求。**中文文字需人工檢查**，重要文字建議後製。
 
-回報：使用路線（C／B／D／A；C 另報 `codex.exe` 路徑與版本）、API Key 已設定／未設定（不顯示內容）、腳本是否存在、
+回報：使用路線（B／D／A／C；A 另報 `agy` 版本，C 另報 `codex.exe` 路徑與版本）、API Key 已設定／未設定（不顯示內容）、腳本是否存在、
 模型、品質（D 為 `1K`／`2K`／`4K`）、尺寸、測試結果、**完整輸出檔案路徑**。
