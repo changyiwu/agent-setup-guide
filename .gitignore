@@ -5,6 +5,8 @@ __pycache__/
 *.pyc
 .env
 .elevenlabs.env
+.openai.env
+.gemini.env
 *.key
 credentials.*
 

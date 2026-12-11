@@ -52,7 +52,7 @@ powershell -ExecutionPolicy Bypass -File "scripts/install.ps1" -Agent claude -To
 | 02 | 連接 GitHub | [教學](guides/02-連接-GitHub.md) | `skills/setup-github` |
 | 03 | 連接 Obsidian 第二大腦 | [教學](guides/03-連接-Obsidian.md) | `skills/setup-obsidian` |
 | 04 | 連接 Firebase 資料庫 | [教學](guides/04-連接-Firebase.md) | `skills/setup-firebase` |
-| 05 | 生圖 | [教學](guides/05-生圖.md) | `skills/draw`（含 `draw.py`、封面用的 `cover.py`） |
+| 05 | 生圖 | [教學](guides/05-生圖.md) | `skills/draw`（含 `draw.py`、Gemini 用的 `gemini.py`、封面用的 `cover.py`） |
 | 06 | 連接 Cloudflare | [教學](guides/06-連接-Cloudflare.md) | `skills/setup-cloudflare` |
 | 07 | 連接 ComfyUI | [教學](guides/07-連接-ComfyUI.md) | `skills/comfyui` |
 | 08 | 連接 Blender 做 3D 建模 | [教學](guides/08-連接-Blender.md) | `skills/blender` |
