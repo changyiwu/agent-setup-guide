@@ -70,7 +70,7 @@ tags:
 Windows 在本專案根目錄執行下列指令，將 `setup-elevenlabs`（含 `SKILL.md`、`references/api.md`、`scripts/elevenlabs_api.py`）裝到這台電腦已安裝的 agent：
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1 -Agent all -Topic elevenlabs -Force
+powershell -ExecutionPolicy Bypass -File ./scripts/install.ps1 -Agent all -Topic elevenlabs -Force
 ```
 
 ---
@@ -125,10 +125,10 @@ python "<技能目錄>/scripts/elevenlabs_api.py" voices --page-size 20
 python "<技能目錄>/scripts/elevenlabs_api.py" tts --voice-id "<voice_id>" --text "你好，這是一段測試旁白。" --model eleven_v4 --name demo
 
 # 2. 既有音訊轉錄並輸出逐字元時間碼（存出 .stt.json）
-python "<技能目錄>/scripts/elevenlabs_api.py" stt --file ".\output\elevenlabs\demo.mp3" --model scribe_v3 --granularity character --language zh
+python "<技能目錄>/scripts/elevenlabs_api.py" stt --file "./output/elevenlabs/demo.mp3" --model scribe_v3 --granularity character --language zh
 
 # 3. 既有音訊＋純文字逐字稿強制對齊（存出 .align.json）
-python "<技能目錄>/scripts/elevenlabs_api.py" align --file ".\output\elevenlabs\demo.mp3" --text "你好，這是一段測試旁白。"
+python "<技能目錄>/scripts/elevenlabs_api.py" align --file "./output/elevenlabs/demo.mp3" --text "你好，這是一段測試旁白。"
 ```
 
 預設輸出位置為專案根目錄的 `output/elevenlabs/`（Windows PowerShell 傳中文建議改用 `--text-file` 讀 UTF-8 文字檔，避免主控台編碼失真）。若需音樂歌詞詞級時間碼，直接呼叫 REST API `POST /v1/music/detailed` 並傳入 `"with_timestamps": true`，會於回傳 JSON 中提供 `words_timestamps`。

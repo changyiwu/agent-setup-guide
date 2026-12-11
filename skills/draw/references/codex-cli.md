@@ -5,7 +5,7 @@
 
 1. **找 `codex.exe`**（依序，找到即停；版本資料夾會隨更新改名，不可寫死）：
    - Windows Codex App 實際使用的：`~/.codex/config.toml` 裡的 `CODEX_CLI_PATH`（`%LOCALAPPDATA%\OpenAI\Codex\bin\<雜湊>\codex.exe`）
-   - Windows Codex App 安裝目錄：`Join-Path (Get-AppxPackage OpenAI.Codex).InstallLocation 'app\resources\codex.exe'`
+   - Windows Codex App 安裝目錄：`Join-Path (Get-AppxPackage OpenAI.Codex).InstallLocation 'app/resources/codex.exe'`
    - App 附帶的舊副本：`~/.codex/.sandbox-bin/codex.exe`（版本可能落後）
    - 獨立安裝的 CLI：`Get-Command codex`（macOS／Linux：`which codex`）
 2. **確認可用**：`& $cx login status` 要顯示 `Logged in using ChatGPT`；

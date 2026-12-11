@@ -40,7 +40,7 @@ description: 連接 ElevenLabs 官方遠端 MCP（OAuth 免金鑰）與 REST API
 
    - **OpenCode V2** 可用 `opencode mcp add elevenlabs --global --url https://api.elevenlabs.io/v1/mcp`；若參數不符，在 `~/.config/opencode/opencode.json`（或 `.jsonc`）的 `mcp.servers` 加入 `"elevenlabs": {"type": "remote", "url": "https://api.elevenlabs.io/v1/mcp"}`。
    - **OpenCode V1** 在同檔 `mcp` 底下加入 `"elevenlabs": {"type": "remote", "url": "https://api.elevenlabs.io/v1/mcp", "enabled": true}`（限專案則改專案目錄下的 `opencode.json`／`.jsonc`）。
-   - **Windows CLI 路徑**：Claude 桌面版可用 `Get-Process -Name claude* | Select-Object -ExpandProperty Path -Unique` 找 `claude.exe`；Codex 桌面版可用 `Join-Path (Get-AppxPackage OpenAI.Codex).InstallLocation 'app\resources\codex.exe'` 或 `~/.codex/.sandbox-bin/codex.exe`。
+   - **Windows CLI 路徑**：Claude 桌面版可用 `Get-Process -Name claude* | Select-Object -ExpandProperty Path -Unique` 找 `claude.exe`；Codex 桌面版可用 `Join-Path (Get-AppxPackage OpenAI.Codex).InstallLocation 'app/resources/codex.exe'` 或 `~/.codex/.sandbox-bin/codex.exe`。
 3. **🖐️ 授權**。請使用者親自在各 agent 完成上述瀏覽器 OAuth 登入與工作區確認（不代辦、不索取 token）。完成後開新 session 載入工具。若出現 client registration 錯誤，檢查網址、客戶端版本與 OAuth CIMD 支援。
 4. **不扣點驗收**：確認 `elevenlabs` 工具清單已載入；已授權 ElevenAgents 讀取時呼叫 `agents_list`（空清單亦算成功），並可呼叫 `account_get_usage` 查額度。驗收不生成音訊、不建立 Flow。
 
