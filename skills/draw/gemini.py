@@ -24,6 +24,11 @@ import argparse
 from pathlib import Path
 from datetime import datetime
 
+# Windows 上輸出被導向（CI、管線）時 stdout 會用系統編碼（如 cp1252），中文說明會讓 --help 當掉
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+
 DEFAULT_MODEL = "gemini-nano-banana-3"
 DEFAULT_ASPECT = "1:1"
 DEFAULT_SIZE = "1K"
