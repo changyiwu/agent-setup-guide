@@ -19,6 +19,15 @@
 - Boolean 後檢查法線、非流形邊與退化面。要交付列印模型時，額外檢查封閉性、厚度與實際單位。
 - 不直接解析或修改 `.blend` 二進位格式；一律由相符版本的 Blender／`bpy` 讀寫。
 
+## 多場景與逐格算圖
+
+- 背景模式下 `scene.frame_set()` 只會對目前視窗的場景求值動畫；一個 `.blend` 有多個 Scene 時，算圖或量測前先
+  `bpy.context.window.scene = sc`，否則其他場景的攝影機與物件會停在預設位置。
+- 逐格算圖腳本跳過已存在的格以便續算時，場景改過就先刪掉舊格（比對格圖與 `.blend` 的修改時間），抽樣時先算的格也算。
+- Boolean 挖孔後平面出現楔形暗痕：Bevel 關 `harden_normals`，再加 Edge Split 與 Weighted Normal（keep sharp）。
+- 面光在玻璃、亮面上反射成一片白：柔光關 `visible_glossy`，或用燈光連結（`light_linking.receiver_collection`，
+  成員的 `link_state = "EXCLUDE"`）把該物件排除。
+
 ## 材質與資產
 
 - 材質用 nodes 並直接取得命名節點，不靠節點順序。顏色傳入 Blender 時使用 RGBA 四值。
