@@ -62,6 +62,7 @@ python "<技能目錄>/scripts/elevenlabs_api.py" tts --voice-id "<voice_id>" --
 - 可用 `--text-file <文字檔.txt>` 傳入 UTF-8 長稿（Windows PowerShell 下比直接 `--text` 更能避免中文編碼失真）、用 `--language zh` 指定語言碼、用 `--output-format mp3_44100_128` 指定音質。
 - 預設輸出至 `./output/elevenlabs/<name>_<時間戳>.mp3` 與 `.alignment.json`。
 - **繁中實測發現（`eleven_v4`，`Chen - Warm & Clear`）**：每個漢字都有獨立起迄秒數；但遇「空白＋阿拉伯數字」（如 ` 3 `）時數字本體時長會變 `0`、發音區間吸附進前一個空白，且 `normalized_alignment` 未將 `3` 展開成「三」，句尾標點亦可能略超出音檔結尾。若要做逐字高亮字幕，含數字文稿建議先寫成中文數字或改跑 `align` 校正。
+- **數學變數送小寫（`eleven_v4`，`Chen - Warm & Clear`）**：數字後面緊接大寫 `X`（「五 X」「負五 X」）會被當成乘號念成「叉」，送小寫 `x`（「五 x」）就念成字母。文稿裡的代數變數一律送小寫，字幕照常寫；換聲音或模型時先試聽一句含「數字＋變數」的句子（media-video-specs〈解一元一次不等式〉，2026-12-14）。
 
 ### 2. 語音轉錄並切到逐字元時間碼（STT `scribe_v3`）
 

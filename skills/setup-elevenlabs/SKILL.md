@@ -53,7 +53,7 @@ description: 連接 ElevenLabs 官方遠端 MCP（OAuth 免金鑰）與 REST API
 ### 使用與交付
 
 8. **依需求使用**。⚠️ 任何會消耗點數或字元額度的生成、轉錄、強制對齊前，必須先說明操作、模型、份數／字數與計費方式並取得本次同意；已有任務先查狀態，避免重複送出。成品存至專案 `output/elevenlabs/`；MCP 簽名網址約兩小時過期，過期可重取。
-   - **繁中逐字時間碼要點**（見 `references/api.md`）：Windows 建議用 `--text-file` 傳 UTF-8 文稿避開終端編碼問題；`eleven_v4` TTS 遇「空白＋阿拉伯數字」會吸附時間；`scribe_v3` STT 仍回簡體；`align` 最準且保留繁體與標點。
+   - **繁中逐字時間碼要點**（見 `references/api.md`）：Windows 建議用 `--text-file` 傳 UTF-8 文稿避開終端編碼問題；`eleven_v4` TTS 遇「空白＋阿拉伯數字」會吸附時間；數字後的代數變數送小寫 `x`（大寫 `X` 會念成「叉」）；`scribe_v3` STT 仍回簡體；`align` 最準且保留繁體與標點。
 
 ## 安全規則
 
