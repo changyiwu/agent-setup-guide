@@ -105,7 +105,9 @@ agent-setup-guide/
 │   ├── 07-連接-ComfyUI.md
 │   ├── 08-連接-Blender.md
 │   ├── 09-連接-Suno.md
-│   └── 10-連接-ElevenLabs.md
+│   ├── 10-連接-ElevenLabs.md
+│   ├── 附錄A-外部工具選路.md     沒有技能的附錄，登記在 agents.json 的 extraGuides
+│   └── 附錄B-建置第二大腦.md
 ├── skills/              agent 執行的精簡步驟，一主題一份（資料夾名＝安裝名，以下照章號 00–10 列出）
 │   ├── setup-env/SKILL.md
 │   ├── setup-gemini-notebook/SKILL.md
@@ -159,6 +161,11 @@ agent-setup-guide/
   **名稱必須四家相同** —— 改成各自的 `claude-`／`codex-` 前綴會讓 OpenCode 同時看到三份同主題技能。
 - **`skills/` 的資料夾名一律等於 `skillName`，不帶編號**（`skills/setup-github`）。主題順序只記在 `agents.json`
   每個 topic 的 `no`（陣列也照 `no` 排）；`guides/` 的檔名仍帶編號。新增主題時給下一個 `no`，不要在資料夾名加編號。
+- **附錄（`guides/附錄*.md`）只有教學、沒有技能**，登記在 `agents.json` 的 `extraGuides`，README 要有連結（`validate.ps1` 會查）。
+  不要為附錄補 `SKILL.md`，也不要把該進技能的執行步驟放進附錄。2026-12-24 由 `agent-tools-map`、`agent-second-brain` 併入，那兩個 repo 已不存在，不要再引用。
+- **附錄 A 的服務快查表每一列都要有查證日期與來源**；沒重查過的標「未查證」，不可用推測補齊。各 agent 的 MCP 設定寫法只放各篇的〈依你的 Agent〉，不在附錄 A 再寫一份。
+- **附錄 B 的 agent 對照表只收查證過的**（規則檔放錯位置不會報錯，寫錯比留白糟）。vault 結構全 repo 只用一套說法：五個資料夾，其中 `01`→`02`→`03` 是三層；
+  vault 的筆記規則只維護 `AGENTS.md` 一份，其他檔名一律是只有 import 的橋接檔。Antigravity 讀不讀 vault 根的 `AGENTS.md` 仍是「待實測」，實測前不要把話說死。
 - **根目錄不可出現 `SKILL.md`** —— `npx skills` 會把整個 repo 當成單一 Skill，
   導致 `skills/` 底下的項目列不出來。入口固定用 `INSTALL.md`。
 - **執行必需的指令與參數一律寫在 `SKILL.md` 本文**，不可只寫「見 guide」。安裝只複製 `skills/<skillName>/`，
