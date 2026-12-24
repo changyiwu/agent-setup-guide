@@ -1,18 +1,12 @@
 # AI Agent 通用懶人包
 
 > 一份懶人包，四個 agent 通用：**Claude Code / Codex / OpenCode / Antigravity**。
->
-> 取代原本各自維護的 `agent-setup-claude`、`agent-setup-codex`、
-> `agent-setup-opencode`、`agent-setup-antigravity`。
 
 ---
 
-## 為什麼合併
+## 設計
 
-原本四份懶人包講的是同樣 6 個主題，共 23 份教學 MD、26 份 SKILL.md，改一次要改四遍。
-
-實際上 agent 之間的差異只有兩件事：**全域技能目錄、安裝方式**。
-這是一張表就能表達的，不需要四份文件。所以本 repo 的做法是：
+四個 agent 之間的差異其實只有兩件事：**全域技能目錄、安裝方式**。一張表就能表達，不需要四份文件。所以：
 
 - 內容只留**一份**，放在 `guides/`（人看的教學）與 `skills/`（agent 執行的步驟）
 - 差異全部集中在 **`agents.json`**
@@ -68,10 +62,6 @@ powershell -ExecutionPolicy Bypass -File "scripts/install.ps1" -Agent claude -To
 
 > 兩份附錄於 2026-12-24 由 `agent-tools-map`、`agent-second-brain` 併入，那兩個 repo 不再維護。
 
-> 六個原始主題全部搬移完成，2026-08-18 新增 #06 Cloudflare、2026-09-10 新增 #07 ComfyUI、
-> 2026-09-21 新增 #08 Blender，2026-09-22 升級為 Blender Lab 官方 MCP＋背景 runner 雙軌，2026-11-23 新增 #09 Suno。
-> 2026-11-27 新增 #10 ElevenLabs（2026-11-28 補入 API Key 路線與逐字時間碼腳本），目前有 11 份教學與 11 份技能（#11 Google Flow 於 2026-12-06 新增、2026-12-09 移除）。
-
 ---
 
 ## Repo 結構
@@ -84,8 +74,11 @@ agent-setup-guide/
 ├── TEMPLATE.md          # 懶人包寫作規範
 ├── guides/              # 人看的完整教學，一主題一份；另有不對應技能的附錄 A、B
 ├── skills/              # Agent 執行的精簡步驟，一主題一份
-└── scripts/
-    └── install.ps1      # 讀 agents.json，裝到各 agent 的正確目錄
+├── scripts/
+│   ├── install.ps1      # 讀 agents.json，裝到各 agent 的正確目錄
+│   └── validate.ps1     # 驗證結構、命名、編碼與三處清單一致（CI 跑 -Strict）
+├── tests/               # draw 技能 cover.py 的回歸測試
+└── .github/workflows/   # CI：每次 push 與 PR 用 Windows PowerShell 5.1 跑 validate.ps1 與測試
 ```
 
 **兩層設計**：`guides/` 給人看（含背景、註冊引導、常見問題），`skills/` 給 agent 執行
@@ -120,15 +113,9 @@ agent-setup-guide/
 
 ---
 
-## 目前狀態：已安裝（2026-08-02）
+## 重新安裝或更新
 
-最初六個主題（#00–#05）全部搬移完成，並已切換到四個 agent 的全域目錄；之後陸續新增至 11 個主題（#00–#10）。
-**#06 Cloudflare 於 2026-08-18、#07 ComfyUI 於 2026-09-10、#08 Blender 於 2026-09-21、#09 Suno 於 2026-11-23、
-#10 ElevenLabs 於 2026-11-27 新增。全域技能目錄不在雲端硬碟裡，
-每台電腦都要各自跑一次安裝或同步技能**（見下方重新安裝指令）。
-舊 repo 留下的 24 個各自前綴技能（`claude-*`／`codex-*`／`opencode-*`／`antigravity-*`）已清除。
-
-重新安裝或更新：
+技能裝在每台電腦的家目錄裡，換一台電腦就要各自跑一次安裝：
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File "scripts/install.ps1" -Agent all -Force
@@ -137,13 +124,6 @@ powershell -ExecutionPolicy Bypass -File "scripts/install.ps1" -Agent all -Force
 > 改名要同時改 `agents.json` 的 `skillName` 與該 `SKILL.md` 的 `name`（兩者不符會被腳本擋下），
 > 改完重裝，並記得清掉舊名稱的資料夾
 > ——名稱不同的技能**不會互相覆蓋**，舊的會變成孤兒留在原地。
-
----
-
-## 舊 repo 怎麼辦
-
-四個舊 repo **不刪除**，README 改為指向本 repo 的 stub。
-`agent-setup-claude` 是公開 repo，直接刪除會斷掉他人既有連結。
 
 ---
 

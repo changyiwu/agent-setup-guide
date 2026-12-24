@@ -88,21 +88,7 @@ powershell -ExecutionPolicy Bypass -File "scripts/install.ps1" -Agent all -ListO
 
 更新已存在的項目要加 `-Force`（預設不覆蓋，只回報「已存在」）。
 
-### 為什麼四家名稱都一樣
-
-關鍵是**四家用同一個名字**，而不是「有沒有前綴」。
-
-**OpenCode 會同時掃描 `~/.claude/skills` 與 `~/.agents/skills`**，所以裝給
-Claude Code 與 Codex 的副本它也看得到。若像舊 repo 那樣用**各自**的前綴，
-`claude-github`／`codex-github`／`opencode-github` 是三個不同名字，
-會在 OpenCode 裡同時出現三份、全部命中「連接 GitHub」。
-**四家同名之後，OpenCode 會自動去重成一份**（first-match-wins）。
-
-連接／安裝類加 `setup-`，是因為純 slug（`github`、`firebase`）太泛用、容易誤觸發；
-`draw`、`comfyui`、`blender` 是日常工具，名稱本身就夠明確，所以不帶前綴。
-
-> 實測（2026-08-02，opencode 1.17.11）：四個技能目錄共 64 個資料夾，
-> OpenCode 只載入 35 個技能且名稱全不重複。詳見 `agents.json` 的 `skillDiscovery.dedup`。
+四家的技能名稱相同，是為了讓會多路掃描的 OpenCode 自動去重成一份（原因見 `README.md`〈Agent 差異對照〉）。安裝時不要替任何一家加自己的前綴。
 
 腳本會驗證來源 frontmatter 的 `name` 等於 `agents.json` 的 `skillName`，不一致就報錯要求改來源，
 然後原樣複製整個資料夾（副本與原始檔逐位元組相同，`skill-sync` 的 hash 比對才會過）。
