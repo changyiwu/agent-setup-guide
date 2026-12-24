@@ -1,8 +1,8 @@
 ---
 title: 'AI Agent 懶人包 #03：連接 Obsidian 第二大腦'
-date: '2026-08-02'
+date: '2026-12-24'
 type: 懶人包
-version: v1.0
+version: v1.1
 status: 合併版（實作後更新）
 tags:
   - 懶人包
@@ -13,8 +13,8 @@ tags:
 
 # 懶人包 #03：連接 Obsidian 第二大腦
 
-> 版本：v1.0（合併版）
-> 更新日期：2026-08-02
+> 版本：v1.1
+> 更新日期：2026-12-24
 > 適用：Claude Code / Codex / OpenCode / Antigravity
 
 > 📌 **本懶人包可獨立執行**：會自動檢查並安裝所需工具。
@@ -126,18 +126,14 @@ Google Drive 桌面版會在電腦上建立同步資料夾，vault 存在這裡�
 
 > 🖐️ 詢問使用者想要的 vault 名稱（建議：`secondbrain`）
 
-在同步資料夾內建立：
+在同步資料夾內建立一個空資料夾，這就是 Obsidian 的 vault：
 
 ```
 Google Drive/
-  └── [vault名稱]/          ← 這就是 Obsidian 的 vault
-      ├── 教學素材/
-      ├── 影片筆記/
-      ├── 每日筆記/
-      └── Templates/
+  └── [vault名稱]/
 ```
 
-記錄 vault 的**完整路徑**，後續步驟會用到。
+記錄 vault 的**完整路徑**，後續步驟會用到。裡面的資料夾結構先不用建，連線完成後照[附錄 B：建置第二大腦](附錄B-建置第二大腦.md)做。
 
 ## 步驟四：用 Obsidian 開啟 Vault
 
@@ -506,43 +502,16 @@ CLI 結束 session 再啟動。先用 `codex mcp list` 檢查。
 
 ---
 
-# 階段三：建立基礎知識結構（選用）
+# 階段三：建置第二大腦（選用）
 
-## 步驟八：建立 vault 的規則檔
+## 步驟八：建立資料夾結構與規則檔
 
-在 vault 根目錄建立 agent 規則檔，每次對話都會自動讀取。
-檔名依 agent 而定：Claude Code 用 `CLAUDE.md`，Codex / OpenCode / Antigravity 用 `AGENTS.md`
-（Claude Code 也讀得到 `AGENTS.md`，可以兩份都放，或放一份再建橋接檔）。
+連線只讓 agent 讀寫得到 vault。要讓它知道筆記該放哪、怎麼寫，照[附錄 B：建置第二大腦](附錄B-建置第二大腦.md)做：五個資料夾、兩層規則檔、模板、剪藏流程與每週重整。
 
-> 🖐️ 詢問使用者：
-> 1. 你教什麼科目？什麼年級？
-> 2. 希望 agent 用什麼語言回答？
-> 3. 有沒有其他偏好？（回答要簡潔、要附教學建議等）
+兩件事先記住：
 
-範例結構：
-
-```markdown
-# 我的 Obsidian 第二大腦
-
-## 關於我
-- 我是[科目][年級]老師
-- 這個 vault 是我的教學第二大腦
-
-## 語言偏好
-- 所有回應請使用繁體中文
-
-## 工作規則
-- 新增筆記時自動加上 frontmatter（title、date、tags）
-- 搜尋筆記時優先搜尋教學素材相關內容
-```
-
-> 若 vault 根目錄已經有 `AGENTS.md`，**先讀取並遵守既有規則**，不要覆蓋。
-
-## 步驟九：建立第一篇正式筆記
-
-> 🖐️ 詢問使用者想建立什麼主題的第一篇筆記。
-
-例如「本學期教學計畫」、「我的教學工具清單」，或任何他想記錄的內容。
+- vault 的筆記規則**只維護一份**，放 vault 根目錄的 `AGENTS.md`；只讀別的檔名的 agent 另放一個只有 import 的橋接檔，不要兩份各寫各的。
+- 若 vault 根目錄已經有 `AGENTS.md`，**先讀取並遵守既有規則**，不要覆蓋。
 
 ---
 
@@ -636,6 +605,7 @@ MCP 連線：已連線 / 失敗
 
 | 日期 | 版本 | 更新內容 |
 |------|------|---------|
+| 2026-12-24 | v1.1 | vault 的資料夾結構與規則檔改由[附錄 B](附錄B-建置第二大腦.md)說明：步驟三只建空資料夾，階段三改為指向附錄 B，拿掉與它不一致的舊結構與「兩份規則檔都放」的說法 |
 | 2026-08-02 | v1.0 | 合併版：整併四份 Obsidian 懶人包，保留 Claude 版的 vault 建置階段與路徑踩坑、Codex 版的雙連線方式與 AGENTS.md、OpenCode 版的免安裝 npx、Antigravity 版的合併流程與安全規則 |
 
 ---
@@ -645,4 +615,5 @@ MCP 連線：已連線 / 失敗
 - [mcpvault GitHub](https://github.com/bitbonsai/mcpvault)
 - [Obsidian 官網](https://obsidian.md)
 - [Codex MCP 官方文件](https://developers.openai.com/codex/mcp)
+- [附錄 B：建置第二大腦](附錄B-建置第二大腦.md)
 - [懶人包索引](../README.md)
