@@ -8,7 +8,7 @@
     "note": "各 agent 實際會掃描的全域技能目錄（依官方文件）。只有 OpenCode 是多路掃描：它同時讀 ~/.claude/skills 與 ~/.agents/skills，所以裝給其他 agent 的副本它也看得到。因為本 repo 四份同名，OpenCode 會自動去重成一份（見 dedup）。",
     "dedup": {
       "finding": "OpenCode 對同名技能自動去重（first-match-wins）。四個目錄同名只會載入一份。",
-      "evidence": "2026-08-02 於 PC-YI-FY 實測 opencode 1.17.11：四個技能目錄共 64 個資料夾，opencode debug skill 只載入 35 個技能，且 35 個名稱全不重複；file-toolkit、rdq、skill-sync、startup 這類四處同名的技能各只出現 1 次。",
+      "evidence": "2026-08-02 實測 opencode 1.17.11：四個技能目錄共 64 個資料夾，opencode debug skill 只載入 35 個技能，且 35 個名稱全不重複；file-toolkit、rdq、skill-sync、startup 這類四處同名的技能各只出現 1 次。",
       "implication": "重複是「各自前綴」造成的，不是多路掃描造成的。改為四家同名後，六個主題在 OpenCode 從 18 份收斂為 6 份（實測：載入數 35 → 23）。名稱帶不帶前綴不影響去重，只要四家同名。"
     },
     "openCodeEnvVars": {
@@ -177,7 +177,7 @@
       "nativeInstall": "npx skills add . --skill <skill> -g -y",
       "notes": [
         "所有操作預設在 Claude Code 桌面版的 Code 分頁內完成，使用者不需另開 PowerShell。",
-        "Windows 的 Claude 桌面版是 MSIX 套件：它開出的程式寫進 %APPDATA%／%LOCALAPPDATA% 會被導向 Packages\\Claude_*\\LocalCache，其他 agent 看不到。uv 的 Python 與 tool 目錄要改到家目錄、不要 npm install -g（見 setup-env）；家目錄底下的技能與 MCP 設定檔不受影響（2026-10-27 於 LT-YI-RS 確認）。",
+        "Windows 的 Claude 桌面版是 MSIX 套件：它開出的程式寫進 %APPDATA%／%LOCALAPPDATA% 會被導向 Packages\\Claude_*\\LocalCache，其他 agent 看不到。uv 的 Python 與 tool 目錄要改到家目錄、不要 npm install -g（見 setup-env）；家目錄底下的技能與 MCP 設定檔不受影響（2026-10-27 於一台 Windows on ARM 筆電確認）。",
         "nativeInstall 的 <skill> 一律傳技能名稱（topics 的 skillName，例如 setup-env），不是 slug（env-setup）：npx skills 以 frontmatter 的 name 比對，來源資料夾名也與它相同。"
       ]
     },
@@ -187,7 +187,7 @@
       "skillsDir": "~/.agents/skills",
       "nativeInstall": "npx skills add . --skill <skill> --full-depth --agent codex -g -y",
       "notes": [
-        "偵測看 ~/.codex、技能裝 ~/.agents/skills（官方 USER 範圍）：Codex App 只建 ~/.codex，不會自動建 ~/.agents，新電腦以 ~/.agents 偵測會被略過（2026-10-27 於 LT-YI-RS 確認）。",
+        "偵測看 ~/.codex、技能裝 ~/.agents/skills（官方 USER 範圍）：Codex App 只建 ~/.codex，不會自動建 ~/.agents，新電腦以 ~/.agents 偵測會被略過（2026-10-27 於一台新裝的電腦確認）。",
         "只使用本地 repo 當安裝來源，不得改用 GitHub URL 或內建 skill-installer 的 GitHub helper。",
         "--full-depth 在根目錄有 SKILL.md 時不可省略；本 repo 入口改為 INSTALL.md 後已無此限制，保留參數仍安全。",
         "GitHub CLI 與 GitHub App（connector）是兩條不同連線，見 guides/02-連接-GitHub.md。"

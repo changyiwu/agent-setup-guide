@@ -182,7 +182,7 @@ description: <觸發語句>。說「XXX」時載入。
   一般用 `references/`；內容有明確單位時可取專用名稱（如 #07 的 `models/`）。
 - 附屬檔一樣要 commit、同步技能與逐檔驗證；只改附屬檔也要同步。
 
-> **為什麼可以這樣拆**：2026-09-15 在 PC-YI-SL 實測，給一段只有 `models/minimax-h3.md` 才答得出的提問（檔案的 SHA256），
+> **為什麼可以這樣拆**：2026-09-15 實測，給一段只有 `models/minimax-h3.md` 才答得出的提問（檔案的 SHA256），
 > 在空資料夾執行，三家都從**各自的全域技能目錄**讀到正確內容：
 > Codex（App 附帶的 CLI 0.147 alpha、`gpt-5.5`，讀 `~/.agents/skills/…/models/`）、
 > OpenCode 1.18.16（技能資料夾內的檔案自動允許讀取，讀 `~/.config/opencode/skills/…/models/`）、

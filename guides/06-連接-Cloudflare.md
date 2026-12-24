@@ -794,7 +794,7 @@ D1 免費方案的額度：
 |------|------|------|
 | v0.1 | 2026-08-18 | 初版。流程與所有踩坑紀錄來自一次實際的網站遷移（Netlify → Cloudflare Workers，含首次部署與接上 Workers Builds），尚未以技能形式重跑驗證 |
 | v0.2 | 2026-09-14 | 新增步驟十「加上 D1 資料庫與 API」：建立資料庫、遷移檔、`run_worker_first` 分流的 API Worker、本機與正式環境的套用順序。確立同意點：建立與正式遷移由 agent 在當下同意後執行（Wrangler 在非互動環境會自動跳過自己的確認），刪除與還原由使用者執行；建立資源與改結構走 Wrangler、MCP 只用來查看（兩者授權帳號可能不同）；D1 不主動提議。補免費額度、復原與常見問題。依官方文件撰寫，尚未實測 |
-| v0.3 | 2026-09-15 | 教學內容不變，**技能結構調整**：只在特定情況才走的內容從 `SKILL.md` 移到技能資料夾的附屬檔——D1（步驟十）→ `references/d1.md`，自動部署路線 B 與「從 B 換回 A」→ `references/github-actions.md`，隨技能安裝。`SKILL.md` 由 129 行降為 106 行，保留路線取捨表、路線 A、D1 兩個同意點與全部安全規則，並加上附屬檔索引表。依據是同日在 PC-YI-SL 實測 Codex、OpenCode、Antigravity 都讀得到技能資料夾裡的附屬檔（通則寫入 `TEMPLATE.md`〈附屬檔〉） |
+| v0.3 | 2026-09-15 | 教學內容不變，**技能結構調整**：只在特定情況才走的內容從 `SKILL.md` 移到技能資料夾的附屬檔——D1（步驟十）→ `references/d1.md`，自動部署路線 B 與「從 B 換回 A」→ `references/github-actions.md`，隨技能安裝。`SKILL.md` 由 129 行降為 106 行，保留路線取捨表、路線 A、D1 兩個同意點與全部安全規則，並加上附屬檔索引表。依據是同日實測 Codex、OpenCode、Antigravity 都讀得到技能資料夾裡的附屬檔（通則寫入 `TEMPLATE.md`〈附屬檔〉） |
 | v0.4 | 2026-09-24 | Cloudflare 正式部署改為使用者授權本次發布後可由 agent 執行；Workers Builds 連接 GitHub 後，推送到 production branch 可自動部署，agent 的 push 同樣要有發布授權並查核結果。同一批變更不重複手動部署。 |
 | v0.5 | 2026-11-01 | 新增步驟二之一「自動產生資源名稱」與步驟零「做到一半重跑」，技能加入 `scripts/resource-name.mjs`。構想來自三師爸的 [agent-connect-lazy-pack](https://github.com/mathruffian-dot/agent-connect-lazy-pack)（該 repo 未附授權條款，故未複製其文字與腳本，由本專案重寫）；與上游不同處：名稱完全不用 Email（固定 `cf-` 加隨機數字），避免帳號名稱進公開網址與 repo；重跑不產生新名稱由腳本保證；子網域仍由使用者設定。依 Wrangler 4.156 原始碼補兩點：agent 環境部署時會不經確認用專案名註冊子網域、`migrations list --remote` 會寫入正式資料庫。尚未以真實帳號跑過 |
 
