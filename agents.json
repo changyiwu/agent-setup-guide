@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-11",
+  "updated": "2026-12-24",
   "description": "四個 AI Agent 的懶人包差異表。這是整個 repo 唯一記錄 agent 差異的地方，其餘文件一律通用。",
 
   "skillDiscovery": {
@@ -50,10 +50,22 @@
   "repoRules": {
     "entryFile": "INSTALL.md",
     "whyNotSkillMd": "根目錄若存在 SKILL.md，npx skills 會把整個 repo 視為單一 Skill，導致 skills/ 底下的項目無法被列出。入口因此固定使用 INSTALL.md。",
-    "topicOrder": "主題順序以 topics 每筆的 no（兩位數章號）為準，陣列也照 no 排。skills/ 的資料夾不帶編號，資料夾名等於 skillName（2026-12-11 由 skills/<編號-slug> 改名）；guides/ 的檔名仍帶編號。",
+    "extraGuides": "extraGuides 是只有教學、沒有技能的附錄（guides/附錄<字母>-<標題>.md）。不佔章號、不安裝，install.ps1 不讀它；validate.ps1 只檢查檔案存在且 README.md 有列出。",
+    "topicOrder":"主題順序以 topics 每筆的 no（兩位數章號）為準，陣列也照 no 排。skills/ 的資料夾不帶編號，資料夾名等於 skillName（2026-12-11 由 skills/<編號-slug> 改名）；guides/ 的檔名仍帶編號。",
     "sourceSkillName": "skills/<skillName>/SKILL.md 的 frontmatter name 一律寫安裝名，也就是該 topic 的 skillName（例如 setup-github），與來源資料夾名相同。install.ps1 原樣複製、不改寫內容，只驗證 name == skillName，不一致就報錯要求改來源。2026-08-03 從「安裝時加前綴」改成「來源就帶前綴」，因為 skill-sync 以來源 frontmatter 的 name 決定安裝名並逐檔比對 hash，安裝時改寫會讓來源（github）與副本（setup-github）對不起來而報錯。",
     "whySharedPrefix": "前綴必須「四家相同」，不能「每家不同」。2026-08-02 先移除各自前綴（claude-／codex-／opencode-／antigravity-），因為 OpenCode 多路掃描會讓同一主題出現三個不同名字、無法去重；同日再改為四家共用的 agent-，原因是純中性名稱（github、draw）在全域目錄裡按字母排序會散落各處不易判讀，且泛用名較容易誤觸發。agent- 同時滿足兩者：四家同名所以 OpenCode 仍會去重，共用前綴又讓本專案的技能在清單裡集中成一區。2026-10-20 全 agents/ 改名時改為：連接／安裝類 setup-<slug>，日常工具類（draw、comfyui、blender）不帶前綴；名稱不再能由 slug 推出，改由每個 topic 的 skillName 登記。"
   },
+
+  "extraGuides": [
+    {
+      "title": "附錄 A：外部工具選路",
+      "guide": "guides/附錄A-外部工具選路.md"
+    },
+    {
+      "title": "附錄 B：建置第二大腦",
+      "guide": "guides/附錄B-建置第二大腦.md"
+    }
+  ],
 
   "topics": [
     {

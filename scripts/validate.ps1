@@ -12,7 +12,8 @@
     檢查項目：
       1. agents.json 可解析、每個 topic 都有合法的 skillName 且不重複
          （第 9 節起的逐檔檢查以 git ls-files 列檔，不掃 .gitignore 排除的 output/ 等）
-      2. topics 與 guides/、skills/ 雙向對齊（沒有孤兒檔、沒有缺檔、章號不重複）
+      2. topics 與 guides/、skills/ 雙向對齊（沒有孤兒檔、沒有缺檔、章號不重複）；
+         extraGuides（沒有技能的附錄）檔案存在且 README.md 有連結
       3. 三處清單同步（agents.json topics / README.md / INSTALL.md；INSTALL.md 逐列比對來源路徑與安裝名）
       4. SKILL.md 的 frontmatter：name == skillName、格式合法、description 不得提特定 agent
       5. SKILL.md 行數（目標 120／上限 150，見 TEMPLATE.md）
@@ -180,6 +181,24 @@ foreach ($topic in $Topics) {
     }
 }
 
+# 附錄（extraGuides）：只有教學、沒有技能，不佔章號也不安裝；檔案要存在，README 清單在第 3 節檢查
+$ExtraGuides = @()
+if ($Config.PSObject.Properties.Name -contains 'extraGuides') {
+    $ExtraGuides = @($Config.extraGuides)
+}
+foreach ($extra in $ExtraGuides) {
+    $hasGuide = ($extra.PSObject.Properties.Name -contains 'guide') -and $extra.guide
+    $hasTitle = ($extra.PSObject.Properties.Name -contains 'title') -and $extra.title
+    if (-not $hasGuide -or -not $hasTitle) {
+        Add-Failure 'extraGuides 有一筆缺少 title 或 guide'
+        continue
+    }
+    $ExpectedGuides += $extra.guide
+    if (-not (Test-Path -LiteralPath (Resolve-RepoPath $extra.guide))) {
+        Add-Failure "extraGuides 指向不存在的檔案：$($extra.guide)"
+    }
+}
+
 # 章號重複（只比對兩位數章號）
 $NumberedTopics = @($Topics | Where-Object { $_.no -and $_.no -match '^\d{2}$' })
 foreach ($group in ($NumberedTopics | Group-Object no | Where-Object { $_.Count -gt 1 })) {
@@ -219,6 +238,12 @@ if (Test-Path -LiteralPath $ReadmePath) {
     foreach ($topic in $Topics) {
         if ($topic.title -and -not $ReadmeText.Contains($topic.title)) {
             Add-Failure "README.md 的清單缺少主題：$($topic.title)"
+        }
+    }
+    foreach ($extra in $ExtraGuides) {
+        $hasGuide = ($extra.PSObject.Properties.Name -contains 'guide') -and $extra.guide
+        if ($hasGuide -and -not $ReadmeText.Contains("($($extra.guide))")) {
+            Add-Failure "README.md 的清單缺少附錄連結：$($extra.guide)"
         }
     }
 }

@@ -59,6 +59,15 @@ powershell -ExecutionPolicy Bypass -File "scripts/install.ps1" -Agent claude -To
 | 09 | 連接 Suno | [教學](guides/09-連接-Suno.md) | `skills/setup-suno`（歌詞時間碼優先用官方 MCP） |
 | 10 | 連接 ElevenLabs | [教學](guides/10-連接-ElevenLabs.md) | `skills/setup-elevenlabs`（含 `elevenlabs_api.py`，逐字時間碼優先用 API） |
 
+### 附錄（只有教學，沒有技能）
+
+| 附錄 | 用途 |
+|------|------|
+| [附錄 A：外部工具選路](guides/附錄A-外部工具選路.md) | 要接的服務沒有專篇時，照這裡訪談、選通道與授權、驗收、記錄；附 Supabase、Notion、Padlet、Google Workspace 快查 |
+| [附錄 B：建置第二大腦](guides/附錄B-建置第二大腦.md) | 接上 Obsidian（#03）之後，把 vault 整理成五個資料夾、兩層規則檔、模板與每週重整流程 |
+
+> 兩份附錄於 2026-12-24 由 `agent-tools-map`、`agent-second-brain` 併入，那兩個 repo 不再維護。
+
 > 六個原始主題全部搬移完成，2026-08-18 新增 #06 Cloudflare、2026-09-10 新增 #07 ComfyUI、
 > 2026-09-21 新增 #08 Blender，2026-09-22 升級為 Blender Lab 官方 MCP＋背景 runner 雙軌，2026-11-23 新增 #09 Suno。
 > 2026-11-27 新增 #10 ElevenLabs（2026-11-28 補入 API Key 路線與逐字時間碼腳本），目前有 11 份教學與 11 份技能（#11 Google Flow 於 2026-12-06 新增、2026-12-09 移除）。
@@ -73,7 +82,7 @@ agent-setup-guide/
 ├── INSTALL.md           # AI Agent 讀的安裝入口（不可改名為 SKILL.md）
 ├── agents.json          # ★ 四個 agent 的差異表，唯一的差異來源
 ├── TEMPLATE.md          # 懶人包寫作規範
-├── guides/              # 人看的完整教學，一主題一份
+├── guides/              # 人看的完整教學，一主題一份；另有不對應技能的附錄 A、B
 ├── skills/              # Agent 執行的精簡步驟，一主題一份
 └── scripts/
     └── install.ps1      # 讀 agents.json，裝到各 agent 的正確目錄
