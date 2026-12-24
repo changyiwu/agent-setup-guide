@@ -54,7 +54,7 @@ Claude Code / Codex / OpenCode / Antigravity 四個 agent，不用再維護四�
 - 2026-12-11：#05 新增**路線 D：Google Gemini API（Nano Banana）**——`skills/draw/gemini.py` 走 google-genai 的 Interactions API、預設 `gemini-nano-banana-3`＋1K，金鑰放 `~/.gemini.env`（`GEMINI_API_KEY`）；順序改為 C → B → D → A，點名 Gemini／Nano Banana 直接走 D；v1 API 只回 JPEG，生圖已實測、改圖未實測（guide v1.5）
 - 2026-12-12：#05 生圖路線順序改為 B（OpenAI API）→ D（Gemini API）→ A（內建）→ C（Codex CLI），Codex CLI 代為生圖降為最後順位；路線 A 由「agent 內建生圖」改為呼叫 **Antigravity CLI**（`agy -p`）代畫，實測 1024×1024 JPEG 約 42 秒，`agy` 自己複製會被權限檢查擋下、改由呼叫端複製（guide v1.6）
 
-## 目標與路線圖
+## 待辦
 
 - [x] 階段一：建立差異表（`agents.json`）、寫作規範（`TEMPLATE.md`）、安裝腳本（`scripts/install.ps1`）
 - [x] 階段二：#02 GitHub 試作並驗證四個 agent 都能正確安裝
@@ -124,14 +124,6 @@ agent-setup-guide/
     ├── install.ps1      讀 agents.json，裝到各 agent 的正確目錄
     └── validate.ps1     讀 agents.json，驗證結構、命名、編碼與三處清單一致（-Strict 連警告都當失敗）
 ```
-
-## 同步層級（本專案初始化至第三層級）
-
-| 層級 | 平台 | 位置 | 讀取時機 |
-|------|------|------|---------|
-| L1 | 本地（GDrive） | `AGENTS.md`＋`handoff.md`＋`CLAUDE.md`（橋接） | 每個 session |
-| L2 | GitHub | [changyiwu/agent-setup-guide](https://github.com/changyiwu/agent-setup-guide)（**公開**） | 指定時 |
-| L3 | Obsidian | `agent-setup-guide/專案工作流程.md` | 有需要時 |
 
 ## 四個 Agent 差異對照
 
@@ -218,6 +210,7 @@ agent-setup-guide/
 
 ## 工作約定
 
+- 同步：GitHub `changyiwu/agent-setup-guide`（公開）；Obsidian 筆記 `agent-setup-guide/專案工作流程.md`。
 - 任何 Agent、任何電腦：**開工先讀 `handoff.md`，收工必更新 `handoff.md`**
 - 修改共用檔案前先讀最新內容，避免覆蓋其他 Agent 的變更
 - 所有回應與文件使用繁體中文
