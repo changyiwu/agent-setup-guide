@@ -90,24 +90,7 @@ Windows 的 `~` 對應使用者家目錄（`%USERPROFILE%`）。
 
 ### 跨 agent 共用的做法
 
-如果你會用不只一種 agent 讀同一個 vault，建議：
-
-1. Vault 根目錄**只放一份** `AGENTS.md`（這是目前較多工具共用的檔名）作為唯一真實來源。
-2. 若某個 agent 只讀別的檔名，就在 vault 根另外放一個極短的**橋接檔**，不重複規則內容，只把 `AGENTS.md` 帶進來。
-
-若該 agent 支援 import 語法（例如 Claude Code 的 `@`），橋接檔第一行直接匯入：
-
-```markdown
-@AGENTS.md
-```
-
-若不支援 import，就退而求其次寫一句指路：
-
-```markdown
-本 vault 的筆記規則請讀取 `AGENTS.md`。
-```
-
-這樣規則只需要維護一份，不會出現兩份規則互相矛盾。詳細做法見階段三的 3-3。
+如果你會用不只一種 agent 讀同一個 vault：vault 根目錄**只放一份** `AGENTS.md` 當唯一真實來源；只讀別的檔名的 agent，另外放一個只有 import 或一句指路的**橋接檔**。做法與範例見階段三的 3-3。
 
 > [!warning]
 > 這一步很容易被跳過，因為**漏掉不會報錯**——只是那個 agent 安靜地不套用任何筆記規則，而其他 agent 一切正常。
@@ -815,25 +798,7 @@ tags: [Secondbrain, guide]
 
 ## 踩坑筆記
 
-### 踩坑 1：不要假設 Google Drive 路徑
-
-使用者可能用 OneDrive、Obsidian Sync、iCloud、本機資料夾。
-
-解法：全篇使用 `<VAULT_PATH>`，執行前先請使用者確認實際路徑。
-
-### 踩坑 2：不要猜規則檔的檔名與位置
-
-`CLAUDE.md`、`AGENTS.md`、`GEMINI.md` 放錯位置都不會報錯，只是安靜地不生效，事後很難察覺。
-
-解法：見階段〇，先確認再寫；不確定就問使用者或查官方文件。
-
-### 踩坑 3：多個 agent 共用同一個 vault 時，規則要單一來源
-
-兩份規則檔各寫各的，遲早互相矛盾——一個 agent 說要加 frontmatter，另一個不加，筆記格式就散掉了。
-
-解法：vault 根只維護一份規則檔，其他檔名一律做成橋接檔。
-
-### 踩坑 4：橋接檔漏建不會報錯，只會安靜地少一個 agent
+### 橋接檔漏建不會報錯，只會安靜地少一個 agent
 
 實測遇過：vault 根有 `AGENTS.md`，Codex 與 OpenCode 都正常吃到規則，唯獨 Claude Code 完全不套用——因為它只讀 `CLAUDE.md`，那份 `AGENTS.md` 對它等於不存在。整套設定看起來「有做完」，實際上少了一個 agent，而且沒有任何徵兆。
 

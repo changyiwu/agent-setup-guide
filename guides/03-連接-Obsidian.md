@@ -2,7 +2,7 @@
 title: 'AI Agent 懶人包 #03：連接 Obsidian 第二大腦'
 date: '2026-12-24'
 type: 懶人包
-version: v1.1
+version: v1.2
 status: 合併版（實作後更新）
 tags:
   - 懶人包
@@ -378,19 +378,7 @@ npm.cmd --version
 Codex Desktop、CLI 與 IDE 擴充**共用 `~/.codex/config.toml`**（受信任的專案也可用 `.codex/config.toml`）。
 
 **先讓 Codex 記得 vault 在哪** —— 讀取既有 `~/.codex/AGENTS.md`（Windows：`C:\Users\<你>\.codex\AGENTS.md`），
-確認後合併這段，不覆蓋其他規則：
-
-```markdown
-## Obsidian 筆記本固定路徑
-
-主要 Obsidian Vault：
-
-`<VAULT_PATH>`
-
-當我說「Obsidian」、「Secondbrain」、「我的筆記本」或「第二大腦」時，預設指這個資料夾。
-
-涉及筆記整理時，先讀取 Vault 根目錄的 `AGENTS.md`；實際讀寫透過已授權的資料夾或 Obsidian MCP。
-```
+確認後合併[附錄 B 的 3-1](附錄B-建置第二大腦.md) 那段「Obsidian 第二大腦」區塊，不覆蓋其他規則。
 
 > ⚠️ **`AGENTS.md` 只讓 Codex 知道 vault 在哪裡，不會自動取得讀寫權限。**
 > 真正的讀寫能力來自工作區／資料夾授權或 MCP。
@@ -605,6 +593,7 @@ MCP 連線：已連線 / 失敗
 
 | 日期 | 版本 | 更新內容 |
 |------|------|---------|
+| 2026-12-24 | v1.2 | Codex 的「vault 固定路徑」區塊與附錄 B 的 3-1 重複，改為指向附錄 B，只留一份 |
 | 2026-12-24 | v1.1 | vault 的資料夾結構與規則檔改由[附錄 B](附錄B-建置第二大腦.md)說明：步驟三只建空資料夾，階段三改為指向附錄 B，拿掉與它不一致的舊結構與「兩份規則檔都放」的說法 |
 | 2026-08-02 | v1.0 | 合併版：整併四份 Obsidian 懶人包，保留 Claude 版的 vault 建置階段與路徑踩坑、Codex 版的雙連線方式與 AGENTS.md、OpenCode 版的免安裝 npx、Antigravity 版的合併流程與安全規則 |
 
