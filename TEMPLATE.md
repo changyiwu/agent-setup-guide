@@ -131,7 +131,7 @@ description: <觸發語句>。說「XXX」時載入。
 >
 > **名稱四家必須相同**：OpenCode 會同時掃描 `~/.claude/skills` 與 `~/.agents/skills`，
 > 用**各自**的前綴會讓同一主題出現三份不同名的技能；四家同名才會被自動去重。
-> 詳見 `agents.json` 的 `skillDiscovery` 與 `repoRules.whySharedPrefix`。
+> 詳見 `agents.json` 的 `skillDiscovery` 與 `repoRules.naming`。
 
 ### 必備區塊
 

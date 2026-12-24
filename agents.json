@@ -53,7 +53,7 @@
     "extraGuides": "extraGuides 是只有教學、沒有技能的附錄（guides/附錄<字母>-<標題>.md）。不佔章號、不安裝，install.ps1 不讀它；validate.ps1 只檢查檔案存在且 README.md 有列出。",
     "topicOrder":"主題順序以 topics 每筆的 no（兩位數章號）為準，陣列也照 no 排。skills/ 的資料夾不帶編號，資料夾名等於 skillName（2026-12-11 由 skills/<編號-slug> 改名）；guides/ 的檔名仍帶編號。",
     "sourceSkillName": "skills/<skillName>/SKILL.md 的 frontmatter name 一律寫安裝名，也就是該 topic 的 skillName（例如 setup-github），與來源資料夾名相同。install.ps1 原樣複製、不改寫內容，只驗證 name == skillName，不一致就報錯要求改來源。2026-08-03 從「安裝時加前綴」改成「來源就帶前綴」，因為 skill-sync 以來源 frontmatter 的 name 決定安裝名並逐檔比對 hash，安裝時改寫會讓來源（github）與副本（setup-github）對不起來而報錯。",
-    "whySharedPrefix": "前綴必須「四家相同」，不能「每家不同」。2026-08-02 先移除各自前綴（claude-／codex-／opencode-／antigravity-），因為 OpenCode 多路掃描會讓同一主題出現三個不同名字、無法去重；同日再改為四家共用的 agent-，原因是純中性名稱（github、draw）在全域目錄裡按字母排序會散落各處不易判讀，且泛用名較容易誤觸發。agent- 同時滿足兩者：四家同名所以 OpenCode 仍會去重，共用前綴又讓本專案的技能在清單裡集中成一區。2026-10-20 全 agents/ 改名時改為：連接／安裝類 setup-<slug>，日常工具類（draw、comfyui、blender）不帶前綴；名稱不再能由 slug 推出，改由每個 topic 的 skillName 登記。"
+    "naming": "安裝名必須「四家相同」，不能「每家不同」：OpenCode 多路掃描會讓各自前綴（claude-／codex-／opencode-／antigravity-）的同一主題出現三個不同名字、無法去重（見 skillDiscovery.dedup）。連接／安裝類用 setup-<slug>，因為純 slug（github、firebase）太泛用、容易誤觸發；日常工具類（draw、comfyui、blender）不帶前綴。名稱不能由 slug 推出，所以由每個 topic 的 skillName 登記。"
   },
 
   "extraGuides": [
@@ -199,7 +199,6 @@
       "skillsDir": "~/.config/opencode/skills",
       "nativeInstall": "npx skills add . --skill <skill> --agent opencode --global --copy --yes",
       "notes": [
-        "舊 repo 的 npx 來源指向 mathruffian-dot/opencode-lazy-packs（原作者），合併後已改為本地 repo。",
         "gh auth login 等互動式登入需由使用者在互動式終端完成。",
         "OpenCode 會同時掃描 ~/.claude/skills 與 ~/.agents/skills，所以裝給其他 agent 的副本它也看得到。因為四份同名，OpenCode 會自動去重成一份（見 skillDiscovery.dedup）。"
       ]
@@ -209,34 +208,15 @@
       "productNote": "本 repo 的 Antigravity 一律指 Antigravity 2.0 桌面 App（獨立的 agent 應用），不是程式編輯器／IDE。文件中不得再以「IDE」稱呼它；設定與技能都在 ~/.gemini/config/（mcp_config.json、skills/）。",
       "detectDir": "~/.gemini",
       "skillsDir": "~/.gemini/config/skills",
-      "nativeInstall": "scripts/install.ps1 -Agent antigravity -Topic <slug>（本 repo 沒有 Antigravity 專用安裝腳本；舊 repo 的 install-skills.ps1 不在此）",
+      "nativeInstall": "scripts/install.ps1 -Agent antigravity -Topic <slug>（本 repo 沒有 Antigravity 專用安裝腳本）",
       "notes": [
-        "舊 repo 已於 2026-08-02 重新編號對齊（03 Obsidian / 04 Firebase / 05 生圖），仍無 00 環境建置（App 本體與登入由 App 自行處理）。",
         "05 生圖依 B（OpenAI API）→ D（Gemini API）→ A（Antigravity CLI `agy`）→ C（Codex CLI）順序，四個 agent 相同；路線 A 只把 `agy` 當生圖工具呼叫，不代表本 repo 支援把技能裝進 Antigravity CLI。",
         "預設只做唯讀驗收，建立／刪除遠端資源需另外取得授權。"
       ]
     }
   },
 
-  "rollout": {
-    "status": "已完成（2026-08-02）",
-    "history": [
-      "六個主題全部搬移完成前不安裝，避免「02 是合併版、其他五個是舊版」的混用期。",
-      "2026-08-02 一次切換：安裝 7 技能 × 4 agent，並移除舊 repo 留下的 24 個各自前綴技能（claude-*／codex-*／opencode-*／antigravity-*）。",
-      "2026-08-02 再把安裝名加上共用前綴 agent-，讓本專案技能在全域目錄裡集中成一區。",
-      "2026-10-20 安裝名改為 setup-*／draw／comfyui／blender，agents.json 由 agents 的 prefix 改為 topics 的 skillName。"
-    ],
-    "reinstall": "scripts/install.ps1 -Agent all（更新既有安裝加 -Force）"
-  },
+  "reinstall": "scripts/install.ps1 -Agent all（更新既有安裝加 -Force）",
 
-  "legacyRepos": {
-    "note": "舊 repo 不刪除，README 改為指向本 repo 的 stub。agent-setup-claude 為公開 repo，直接刪除會斷他人連結。",
-    "paths": [
-      "../agent-setup-claude",
-      "../agent-setup-codex",
-      "../agent-setup-opencode",
-      "../agent-setup-antigravity"
-    ],
-    "attribution": "本專案改編自原作者三師爸的 claude-code-lazy-packs（MIT）。致謝須保留於 README.md。"
-  }
+  "attribution": "本專案改編自原作者三師爸（mathruffian-dot）的 claude-code-lazy-packs（MIT）。致謝須保留於 README.md。"
 }
