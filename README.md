@@ -72,6 +72,7 @@ agent-setup-guide/
 ├── INSTALL.md           # AI Agent 讀的安裝入口（不可改名為 SKILL.md）
 ├── agents.json          # ★ 四個 agent 的差異表，唯一的差異來源
 ├── TEMPLATE.md          # 懶人包寫作規範
+├── docs/rules/          # 維護者改這個 repo 時讀的規則，分工作放（索引在 AGENTS.md）
 ├── guides/              # 人看的完整教學，一主題一份；另有不對應技能的附錄 A、B
 ├── skills/              # Agent 執行的精簡步驟，一主題一份
 ├── scripts/
