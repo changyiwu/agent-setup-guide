@@ -50,7 +50,8 @@ description: 連接 Suno 官方 MCP，讓 agent 生成歌曲、翻唱、延長�
 | 歌曲庫、搜尋、播放清單、工作區 | `library-list`／`library-search`／`playlists-*`／`workspaces-*` | 免費 |
 | 下載 | `audio-download`（`mp3`／`wav`） | 可能扣下載額度 |
 
-- **模型**：沒指定就用方案預設，並告訴使用者用的是哪個；可用清單看 `account-usage` 的 `allowed_models`。
+- **模型**：預設 `v6.1`（使用者 2026-12-29 決定）；專案文件另有指定就照專案。`model` 要明確填，並告訴使用者用的是哪個。
+  **每次送生成前先呼叫 `account-usage` 看 `allowed_models`**：有比預設更新的模型，先查它改了什麼、告訴使用者，問要不要改用，再送；帳號沒有 `v6.1` 就用清單裡能用的最新版。
 - **下載**：先不帶 `confirm` 呼叫；回 `requires_credit` 就問使用者，同意後才帶 `confirm: true`。
   回 `processing` 就再呼叫一次 `audio-download`（不要改用 `audio-wait`）。
   拿到的 `url` 存到專案 `output/suno/`，檔名用歌名。
