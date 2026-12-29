@@ -58,7 +58,7 @@ python "<技能目錄>/scripts/elevenlabs_api.py" voices --search "chinese" --pa
 python "<技能目錄>/scripts/elevenlabs_api.py" tts --voice-id "<voice_id>" --text "你好，這是測試旁白。" --model eleven_v4 --name demo
 ```
 
-- 預設模型 `eleven_v4`（可改 `eleven_v3`、`eleven_multilingual_v2`、`eleven_turbo_v2_5`、`eleven_flash_v2_5`）。若使用 `eleven_v4`／`eleven_v3` 的 `[laughing]` 等 audio tags，後製字幕時注意過濾對齊陣列中的標籤字元。
+- 預設模型 `eleven_v4`（可改 `eleven_v4_turbo`、`eleven_v3`、`eleven_multilingual_v2`、`eleven_flash_v2_5`；`eleven_turbo_v2_5` 已棄用，官方以 `eleven_flash_v2_5` 取代。[模型清單](https://elevenlabs.io/docs/overview/models)，2026-12-29 查）。若使用 `eleven_v4`／`eleven_v4_turbo`／`eleven_v3` 的 `[laughing]` 等 audio tags，後製字幕時注意過濾對齊陣列中的標籤字元。
 - 可用 `--text-file <文字檔.txt>` 傳入 UTF-8 長稿（Windows PowerShell 下比直接 `--text` 更能避免中文編碼失真）、用 `--language zh` 指定語言碼、用 `--output-format mp3_44100_128` 指定音質。
 - 預設輸出至 `./output/elevenlabs/<name>_<時間戳>.mp3` 與 `.alignment.json`。
 - **繁中實測發現（`eleven_v4`，`Chen - Warm & Clear`）**：每個漢字都有獨立起迄秒數；但遇「空白＋阿拉伯數字」（如 ` 3 `）時數字本體時長會變 `0`、發音區間吸附進前一個空白，且 `normalized_alignment` 未將 `3` 展開成「三」，句尾標點亦可能略超出音檔結尾。若要做逐字高亮字幕，含數字文稿建議先寫成中文數字或改跑 `align` 校正。
