@@ -52,6 +52,7 @@ powershell -ExecutionPolicy Bypass -File "scripts/install.ps1" -Agent claude -To
 | 08 | 連接 Blender 做 3D 建模 | [教學](guides/08-連接-Blender.md) | `skills/blender` |
 | 09 | 連接 Suno | [教學](guides/09-連接-Suno.md) | `skills/setup-suno`（歌詞時間碼優先用官方 MCP） |
 | 10 | 連接 ElevenLabs | [教學](guides/10-連接-ElevenLabs.md) | `skills/setup-elevenlabs`（含 `elevenlabs_api.py`，逐字時間碼優先用 API） |
+| 11 | 連接 Fish Audio | [教學](guides/11-連接-Fish-Audio.md) | `skills/setup-fish-audio`（含 `fish_audio_api.py`，配音附時間碼與轉錄） |
 
 ### 附錄（只有教學，沒有技能）
 
@@ -78,7 +79,7 @@ agent-setup-guide/
 ├── scripts/
 │   ├── install.ps1      # 讀 agents.json，裝到各 agent 的正確目錄
 │   └── validate.ps1     # 驗證結構、命名、編碼與三處清單一致（CI 跑 -Strict）
-├── tests/               # draw 技能 cover.py 的回歸測試
+├── tests/               # cover.py 與 fish_audio_api.py 的回歸測試
 └── .github/workflows/   # CI：每次 push 與 PR 用 Windows PowerShell 5.1 跑 validate.ps1 與測試
 ```
 
@@ -100,7 +101,7 @@ agent-setup-guide/
 
 技能名稱四個 agent 相同：`setup-github`、`setup-obsidian`、
 `setup-firebase`、`draw`、`setup-env`、`setup-gemini-notebook`、`setup-cloudflare`、
-`comfyui`、`blender`、`setup-suno`、`setup-elevenlabs`。
+`comfyui`、`blender`、`setup-suno`、`setup-elevenlabs`、`setup-fish-audio`。
 
 > **重點是「四家同名」，不是「有沒有前綴」。** OpenCode 會同時掃描 `~/.claude/skills`
 > 與 `~/.agents/skills`，所以用**各自**的前綴（`claude-github`／`codex-github`／

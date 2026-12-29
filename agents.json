@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-24",
+  "updated": "2026-12-29",
   "description": "四個 AI Agent 的懶人包差異表。這是整個 repo 唯一記錄 agent 差異的地方，其餘文件一律通用。",
 
   "skillDiscovery": {
@@ -166,6 +166,15 @@
       "guide": "guides/10-連接-ElevenLabs.md",
       "skillDir": "skills/setup-elevenlabs",
       "status": "實測中（Antigravity 2.0 MCP OAuth 與 API 唯讀／逐字時間碼已實測；其餘三家待實測）。逐字時間碼優先用 API。"
+    },
+    {
+      "no": "11",
+      "slug": "fish-audio",
+      "skillName": "setup-fish-audio",
+      "title": "連接 Fish Audio",
+      "guide": "guides/11-連接-Fish-Audio.md",
+      "skillDir": "skills/setup-fish-audio",
+      "status": "初版（API 金鑰驗收、聲音查詢與免費模型配音已實測；付費模型、轉錄與 MCP 待實測）"
     }
   ],
 

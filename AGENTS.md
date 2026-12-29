@@ -4,11 +4,11 @@
 
 ## 專案簡介
 
-給初學者的 AI Agent 懶人包，Claude Code／Codex／OpenCode／Antigravity 四家共用一份：`guides/` 是人看的教學（#00–#10 與附錄 A、B），`skills/` 是 11 個全域技能的正本（`setup-*`、`draw`、`comfyui`、`blender`）。四家的差異只記在 `agents.json`，`scripts/install.ps1` 照它把同一份技能原樣裝到各家的全域目錄。別的專案直接依賴這裡的 `setup-*` 技能。
+給初學者的 AI Agent 懶人包，Claude Code／Codex／OpenCode／Antigravity 四家共用一份：`guides/` 是人看的教學（#00–#11 與附錄 A、B），`skills/` 是 12 個全域技能的正本（`setup-*`、`draw`、`comfyui`、`blender`）。四家的差異只記在 `agents.json`，`scripts/install.ps1` 照它把同一份技能原樣裝到各家的全域目錄。別的專案直接依賴這裡的 `setup-*` 技能。
 
 ## 待辦
 
-- [ ] 逐項實機驗證各主題流程：#06 仍標「初版（未實測）」，#09、#10 的生成與另外幾家 agent 還沒測（各主題現況看 `agents.json` 的 `status`）
+- [ ] 逐項實機驗證各主題流程：#06 仍標「初版（未實測）」，#09～#11 的生成與另外幾家 agent 還沒測（各主題現況看 `agents.json` 的 `status`）
 
 ## 動手前先讀
 
@@ -34,6 +34,7 @@
 - 需要瀏覽器 OAuth 的登入一律標 🖐️ 手動（`wrangler login`、`gh auth login`、`firebase login`…）。四家 agent 的內建執行環境都不是互動式終端，代跑會卡住；也不得改用「請把 token 貼給我」的做法。
 - #09 Suno 會扣使用者的點數：每次生成、翻唱、延長、混搭、分軌、轉 MIDI 前都要說明次數與成本並取得同意；`max_mode` 只在使用者點名時開；下載回 `requires_credit` 先問。這些同意點必須留在 `SKILL.md` 本文。
 - #10 ElevenLabs 會扣點數／字元額度：MCP 與 REST API 兩條路線的生成、轉錄、強制對齊前，都要說明操作、模型、份數／字數與計費方式並取得本次同意；驗收只用不扣點的查詢（`account_get_usage`、`elevenlabs_api.py check`）。API Key 由使用者自己寫進本機設定檔，不得請使用者貼進對話。這些同意點必須留在 `SKILL.md` 本文。
+- #11 Fish Audio 會扣 API credit 或方案點數：付費配音、轉錄與 MCP 的生成前，都要說明操作、模型、用量與費用並取得本次同意；腳本的付費請求必須帶 `--confirm-cost` 才送出，這道關卡不可拿掉。API Key 由使用者自己寫進本機設定檔，不得請使用者貼進對話。這些同意點必須留在 `SKILL.md` 本文。
 
 **各主題的取捨**（改動前先確認取捨還成立）
 

@@ -68,7 +68,7 @@ API Key 不一定全權，實際能力看服務端的權限、scope 與安全規
 
 | 服務 | 優先通道 | 授權與注意事項 | 查證 |
 |------|----------|----------------|------|
-| Gemini Notebook、GitHub、Obsidian、Firebase、Cloudflare、Suno、ElevenLabs | 見各自專篇 | 見各自專篇 | 各篇自己的日期 |
+| Gemini Notebook、GitHub、Obsidian、Firebase、Cloudflare、Suno、ElevenLabs、Fish Audio | 見各自專篇 | 見各自專篇 | 各篇自己的日期 |
 | Supabase | 官方遠端 MCP `https://mcp.supabase.com/mcp` | 預設 OAuth，不需要 PAT（PAT 留給 CI）。網址加 `project_ref=<id>` 限定單一專案、`read_only=true` 唯讀。正式專案只在任務需要時才接，接之前先限定專案並開唯讀 | 2026-12-24 官方文件 |
 | Notion | 官方遠端 MCP `https://mcp.notion.com/mcp` | 一般走 OAuth，各方案都能用，訪客帳號不行。**權限等同你本人**：你看得到的它都能存取，也能建立、修改、刪除頁面；官方文件沒提到唯讀或限定頁面的設定，所以要在 agent 端開啟寫入前確認。Business／Enterprise 的工作區擁有者可以在 Developer portal 建 MCP token，免瀏覽器登入 | 2026-12-26 官方文件 |
 | Padlet | 官方 Public API（`https://api.padlet.dev`） | 需要付費訂閱；金鑰放 `x-api-key` 標頭，綁個人帳號。端點只有讀看板、建立貼文、讀附件與使用者資訊，**沒有建立看板**；建板用產品介面 | 2026-12-24 官方文件 |
